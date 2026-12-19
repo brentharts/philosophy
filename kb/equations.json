@@ -5949,5 +5949,182 @@
       "with the retarded condition the dilaton at the bifurcation surface is phi(0) = -int (-U) T dU < 0 for any positive flux: focusing, delta A = -4 G S_rel",
       "the homogeneous solutions are 1 and U (the sl(2,R) zero modes restricted to the horizon); choosing the sign of delta A is choosing which admixture of them the boundary conditions allow"
     ]
+  },
+  {
+    "key": "cor_particle_time",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "Whose thirty-three million years: the reduction time of a lone particle",
+    "latex": "\\tau=\\frac{\\hbar\\sqrt\\pi\\,a}{Gm^2}:\\quad m_N,\\ a=\\SI{1}{fm}:\\ 3.2\\times10^{7}\\ \\text{yr};\\qquad m_e:\\ 1.1\\times10^{14}\\ \\text{yr};\\qquad a=0.54\\,\\text{\\AA}:\\ \\times5.4\\times10^{4}",
+    "source": "derived: the saturated Diosi-Penrose self-energy of one smeared particle, as in calculations/dp_phonon.py",
+    "notes": "The figure of tens of millions of years that circulates for 'a single electron' is Penrose's figure for a nucleon smeared over its own radius. An electron, lighter by 1836, takes 3.4 million times longer. At the smearing length the Gran Sasso test allows, even the nucleon takes a hundred ages of the universe. A spin superposition displaces no mass and never reduces.",
+    "cites": [
+      "Penrose1996",
+      "Diosi1987",
+      "Donadi2021"
+    ],
+    "see": [
+      "cor_sphere"
+    ],
+    "verified": [
+      "a nucleon smeared over 1 fm and fully separated from its copy: tau = hbar sqrt(pi) a / (G m_N^2) = 1.00e+15 s = 3.2e+07 yr, the 'thirty-three million years' of the brainstorm",
+      "an electron on the same assumptions takes (m_N/m_e)^2 = 3.37e+06 times longer: 1.1e+14 yr at a = 1 fm, 5.8e+18 yr at the Gran Sasso bound",
+      "at the Gran Sasso bound the nucleon's time is 1.7e+12 yr, 5.4e+04 times longer: a hundred ages of the universe",
+      "a superposition of two spin states of the same electron displaces no mass: E_G = 0 and tau is infinite; the coherence that crystal defects protect is of the wrong kind for objective reduction",
+      "a 70 nm carbonaceous grain of 1e14 nuclei, displaced as a whole by more than a, reduces in 0.07 s at a = 1 fm (the brainstorm's 90 ms) and in 3.8e+03 s, about an hour, at the Gran Sasso bound; its zero-point acoustic mode takes 1.4e+03 s and 2.2e+17 s"
+    ]
+  },
+  {
+    "key": "cor_cmb_rate",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "textbook",
+    "title": "How often a free particle in deep space meets a photon of the microwave background",
+    "latex": "\\Gamma=n_\\gamma\\sigma_T c,\\qquad n_\\gamma=16\\pi\\zeta(3)\\Big(\\frac{k_BT}{hc}\\Big)^3=411\\ \\text{cm}^{-3}:\\quad \\Gamma_e^{-1}=3.9\\times10^{3}\\ \\text{yr},\\quad \\Gamma_p^{-1}=1.3\\times10^{10}\\ \\text{yr}",
+    "source": "textbook: the Thomson cross-section and the blackbody photon density; Rybicki and Lightman",
+    "notes": "An electron is struck every four thousand years and cannot last the nucleon's thirty-three million; the nucleon itself, whose cross-section is smaller by (m_e/m_p)^2, is struck once in ten billion years and is not disturbed by the background at all. The particle that owns the long reduction time is the one that survives.",
+    "cites": [
+      "rybicki-lightman"
+    ],
+    "see": [
+      "cor_thermal_photons"
+    ],
+    "verified": [
+      "n_gamma(2.7255 K) = 16 pi zeta(3) (kT/hc)^3 = 411 cm^-3",
+      "a free electron Thomson-scatters a CMB photon every 1/(n sigma_T c) = 3868 yr, and expects 8200 hits in the nucleon's 3.2e7 yr: survival exp(-8200)",
+      "a free proton, with the cross-section scaled by (m_e/m_p)^2, scatters one every 1.3e+10 yr: it expects 2.4e-03 hits in 3.2e7 yr and is not disturbed by the CMB at all"
+    ]
+  },
+  {
+    "key": "cor_thermal_photons",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "Colder walls, and when the universe will supply them",
+    "latex": "n_\\gamma\\propto T^3:\\ \\ \\text{hits in }3.2\\times10^{7}\\text{ yr}=8.2\\times10^{3}\\,(T/2.7\\,\\text{K})^3;\\qquad T_{\\rm CMB}=0.1\\,\\text{K at }t_0+60\\ \\text{Gyr},\\ 0.01\\,\\text{K at }t_0+100\\ \\text{Gyr}",
+    "source": "derived: blackbody scaling; flat Lambda-CDM with H_0 = 67.4 and Omega_m = 0.315",
+    "notes": "Inside walls at 0.1 K a free electron expects 0.4 hits in the nucleon's time; at 0.01 K, 0.0004. But nothing left to itself in the present universe is colder than the background, so the cold cavity is a far-future object: the expansion reaches those temperatures sixty and a hundred billion years from now. A dust grain in a cloud core at 10 K is decohered by gas collisions, not photons, and a long-wavelength scatterer resolves a displacement d only as (d/lambda)^2.",
+    "cites": [
+      "planck-2018"
+    ],
+    "see": [
+      "cor_cmb_rate"
+    ],
+    "verified": [
+      "inside walls at 0.1 K an electron expects 0.41 hits in 3.2e7 yr (survival 67%); at 0.01 K 4.1e-04 (99.960%)",
+      "in flat LambdaCDM (H0 = 67.4, Omega_m = 0.315) the CMB reaches 1 K 16 Gyr from now, 0.1 K 57 Gyr, 0.01 K 97 Gyr; nothing left to itself in the present universe is colder than 2.7 K",
+      "a free 70 nm grain at 10 K has a thermal coherence length of 1.6e-17 m and its wavepacket spreads past 0.54 A in 1.6e-05 s; in a cloud core of 1e5 H2 cm^-3 collisions resolve a 0.54 A superposition every 104 s but a 1 fm one only every 9.6e+03 yr (long-wavelength scatterers see a displacement only as (d/lambda)^2)"
+    ]
+  },
+  {
+    "key": "cor_sphere",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "The Diosi-Penrose energy of a uniform sphere displaced against itself",
+    "latex": "E_G(b)=\\frac{GM^2}{R}\\Big[\\frac{\\lambda^2}{2}-\\frac{3\\lambda^3}{16}+\\frac{\\lambda^5}{160}\\Big]\\ (\\lambda=b/R\\le2),\\qquad E_G\\to\\frac65\\frac{GM^2}{R}-\\frac{GM^2}{b};\\qquad E_G\\simeq\\frac{8\\pi^2}{9}G\\rho^2R^3b^2\\ (b\\ll R)",
+    "source": "derived: Penrose (1996) for the overlapping spheres; checked against the double integral of the Coulomb kernel",
+    "notes": "For matter whose density is uniform at the smearing scale the smearing drops out, so this is the one case in which the Gran Sasso bound does not enter: a nanometre of CFL quark matter displaced as a whole by a picometre reduces in a nanosecond on any value of a. The energy goes as the square of the density, which is why nuclear matter is twenty-eight orders of magnitude ahead of rock.",
+    "cites": [
+      "Penrose1996"
+    ],
+    "see": [
+      "cor_breathing",
+      "cor_particle_time"
+    ],
+    "verified": [
+      "the overlapping and separated branches agree at b = 2R, where both equal G M^2/(2R)",
+      "and so do their slopes: the energy is C^1 at the point of separation",
+      "for b << R, E_G = G M^2 b^2/(2R^3) = (8 pi^2/9) G rho^2 R^3 b^2: quadratic in the displacement and in the density (the brainstorm's 4 pi/3 is this coefficient to within a factor 2.1)",
+      "far apart, E_G -> (6/5) G M^2/R, twice the sphere's own binding energy",
+      "numerical double integral of the Coulomb kernel for b/R = 0.1 to 4 agrees with the closed form to 9.2e-10",
+      "a 1 nm nugget of CFL matter (1.72e-09 kg) displaced as a whole by a picometre reduces in 1.07e-09 s, independently of a"
+    ]
+  },
+  {
+    "key": "cor_breathing",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "A phonon is light: the zero-point breathing mode of a nugget",
+    "latex": "E_G=32\\pi^2G\\rho^2R^3\\,\\delta R^2,\\qquad \\delta R_{\\rm zp}=\\sqrt{\\frac{\\hbar}{2M\\omega}},\\ \\omega=\\frac{\\pi c_s}{R}:\\quad R=\\SI{1}{nm}\\ \\Rightarrow\\ \\tau=5\\times10^{8}\\ \\text{s}",
+    "source": "derived: the shell between two branches of a breathing mode, and the zero-point amplitude",
+    "notes": "The same nugget that reduces in a nanosecond when displaced as a whole takes sixteen years to reduce the zero-point superposition of its lowest collective mode. The cell chapter found the same for a microtubule: a collective mode moves very little mass, and gravity is not what ends it.",
+    "cites": [
+      "Penrose1996",
+      "HartshornPhonon2026"
+    ],
+    "see": [
+      "cor_sphere"
+    ],
+    "verified": [
+      "a breathing mode whose two branches have radii R +/- dR differ by a shell of mass 8 pi R^2 rho dR, whose self-energy is G (dM)^2/(2R) = 32 pi^2 G rho^2 R^3 dR^2",
+      "but the zero-point superposition of its lowest breathing mode reduces in 5.27e+08 s (17 yr): a phonon is light, a displacement is heavy, as in the cell chapter"
+    ]
+  },
+  {
+    "key": "cor_line_pair",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "A vortex that hops: two line masses",
+    "latex": "E_G=2G\\lambda_m^2L\\ln\\frac{b}{\\xi},\\qquad \\lambda_m=f\\rho\\pi\\xi^2:\\ \\ f=0.02,\\ \\xi=\\SI{10}{fm},\\ b=\\SI{50}{fm}:\\quad \\tau=\\frac{\\SI{8e-2}{s\\,m}}{L\\,n^2}",
+    "source": "derived: the self-energy of the difference of two parallel line masses, from the logarithmic potential",
+    "notes": "A superfluid vortex in the inner crust whose core is depleted by a few per cent over ten fermi carries a mass per length of order 1e-12 kg/m. One centimetre of it superposed across two pinning sites reduces in seconds; a kilometre in a tenth of a millisecond; a bundle of n moving together n^2 times faster. Which of these the star does is not known, and the chapter tags it so.",
+    "cites": [
+      "Penrose1996",
+      "link-epstein-1991"
+    ],
+    "see": [
+      "cor_vortex_hops"
+    ],
+    "verified": [
+      "two parallel line masses of density lambda and length L >> b have E_G = 2 G lambda^2 L ln(b/xi): the derivative in b is the force per unit length between the lines, 2 G lambda^2/b, times L",
+      "a vortex core depleted by 2% over 10 fm carries 2.6e-12 kg per metre; a centimetre of it hopping to a pinning site 50 fm away reduces in 7.4e+00 s, a kilometre in 7.4e-05 s, and a bundle of n such vortices moving together n^2 times faster"
+    ]
+  },
+  {
+    "key": "cor_vortex_hops",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "How often the vortices of a spinning-down star hop",
+    "latex": "n_v=\\frac{2\\Omega}{\\kappa},\\quad v_r=\\frac{r|\\dot\\Omega|}{2\\Omega}\\ \\Rightarrow\\ \\dot N_{\\rm hop}=\\frac{2\\pi R^3|\\dot\\Omega|}{3\\kappa\\ell}:\\quad \\text{Vela }6\\times10^{22}\\,\\text{s}^{-1},\\ \\text{a 1 s pulsar of 10 Myr }6\\times10^{18},\\ \\text{a dead star }10^{16}",
+    "source": "derived: the Feynman-Onsager relation and the continuity of the vortex array under spin-down",
+    "notes": "The rate is independent of the spin: a slower star has fewer vortices and each must move further. Even a dead star moves ten million billion pinning-site hops a second. Whether a hop is a quantum tunnelling event, as the quantum-creep literature argues at low temperature, and whether gravity or the lattice ends the superposition, are the two open questions of the census.",
+    "cites": [
+      "link-epstein-1991",
+      "anderson-itoh-1975"
+    ],
+    "see": [
+      "cor_line_pair",
+      "cor_census"
+    ],
+    "verified": [
+      "with n_v = 2 Omega/kappa vortices per area and the outward drift v_r = r |Omega_dot|/(2 Omega) that spin-down requires, the number of pinning-site hops per second over the star is 2 pi R^3 |Omega_dot|/(3 kappa ell), independent of the spin rate",
+      "for R = 10 km, kappa = h/2m_n and ell = 50 fm: Vela 4e+22 hops per second, a 1 s pulsar of age 10 Myr 4e+18, a 5 s star of age 1 Gyr 8e+15"
+    ]
+  },
+  {
+    "key": "cor_census",
+    "entry": "",
+    "model": "census_or",
+    "source_kind": "derived",
+    "title": "The census: reductions per second in the observable universe against every human brain",
+    "latex": "8.2\\times10^{9}\\times40\\,\\text{Hz}=3\\times10^{11}\\,\\text{s}^{-1};\\quad 10^{19}\\ \\text{neutron stars}\\times10^{10\\text{--}16}=10^{29\\text{--}35};\\quad 10^{56}\\ \\text{grains}\\times(3\\times10^{-4}\\text{--}14)=10^{52\\text{--}57};\\quad 10^{55}\\ \\text{nuggets}\\times10^{4}=10^{59};\\quad 10^{14}\\ \\text{patches}\\times10^{21}=10^{35}",
+    "source": "derived: the chapter's rates times standard abundances",
+    "notes": "On every reading of the parameter and every count of what moves, the cosmos is ahead of humanity by seventeen to forty-seven orders of magnitude; the thought experiment's single mind, at 1e35 per second, equals every neutron star in the observable universe on the most generous reading. What the census cannot count is orchestration, which is the whole of the difference between a reduction and a thought.",
+    "cites": [
+      "HameroffPenrose2014"
+    ],
+    "see": [
+      "cor_vortex_hops"
+    ],
+    "verified": [
+      "even if only one vortex hop in a million is a gravitational reduction, 1e19 cooling neutron stars give 1e+29 reductions per second, 3e+17 times the 3.3e+11 conscious moments per second of 8.2e9 humans at 40 Hz",
+      "8e+55 shielded 70 nm grains reduce 2e+52 times per second at the Gran Sasso bound and 1e+57 at a = 1 fm: on either reading the dust outnumbers humanity by about forty orders of magnitude",
+      "the thought experiment's single mind, 1e14 coherent patches at 1e21 Hz, matches every neutron star in the observable universe on the most generous reading: the fiction and the census meet at 1e35 per second"
+    ]
   }
 ]
