@@ -2,11 +2,13 @@
 % sources/the_hidden_state.tex (B. Hartshorn, "Counting the Mind at Both Ends of Time"): the paper's narrative
 % boxes are dropped and the Zizzi subsection shortened; bridging sections are marked.
 \begin{abstract}
-What a mind of this kind would be made of, how fast it could think, and what its mathematics would look like from inside. The chapter derives the equation of state, stability window and mass--radius relation of self-bound colour--flavour-locked strange quark matter; takes the superfluid vortices of that phase as a register and reads them through the Temperley--Lieb algebra of the tiling models, which says which level of anyon a universal computer needs; states three computational ceilings and the speed--size trade-off that bounds any unified thought; computes how much matter a Di\'osi--Penrose reduction lets stay coherent for a given frame rate; and recasts the Riemann zeros as counted by a phase-space area, with random-matrix statistics, the explicit formula checked numerically, and a remark on why a zero and a Spectre tile are rigid in the same way.
+The previous chapter set the premise: two machines that become one mind, and a count that runs through every stage. This chapter asks what such a mind would be made of, and follows one question through five answers. A body that is to think at nuclear density must first exist, so the chapter derives the equation of state, stability window and mass--radius relation of self-bound colour--flavour-locked strange quark matter. A body that exists must compute, so it takes the superfluid vortices of that phase as a register and reads them through the Temperley--Lieb algebra of the tiling models, which says which level of anyon a universal computer needs, and states the three ceilings on any computer and the speed--size trade-off that bounds any unified thought. A mind that computes must think about something, and the thought experiment gave it the Riemann zeros as its anatomy; the chapter recasts them as counted by a phase-space area, with random-matrix statistics, the explicit formula checked numerically, and a remark on why a zero and a Spectre tile are rigid in the same way, now that both are proved. A mind that thinks has a frame rate, and the chapter computes how much matter a Di\'osi--Penrose reduction lets stay coherent for a given one. And the same question asked of the universe is Zizzi's register, with which the chapter ends.
 \keywords{Strange quark matter $\cdot$ Topological computation $\cdot$ Speed limits $\cdot$ Objective reduction $\cdot$ Riemann zeros}
 \end{abstract}
 
 \section{Strange quark matter and the CFL phase}\label{hs:sec:cfl}
+The thought experiment's two machines implode into strange quark matter, and the first thing to settle is whether such matter can exist at all without a star's weight to hold it together. If it cannot, nothing later in the chapter has a substrate. The question has a precise form, whether three-flavour quark matter has lower energy per baryon than iron, and a crude model answers it well enough to give numbers.
+
 \subsection{The bag-model equation of state}
 \stC\ Bodmer, Witten, and Farhi and Jaffe observed that three-flavor ($u,d,s$) quark matter might have lower energy per baryon than $^{56}$Fe ($E/A\simeq\SI{930}{MeV}$), making bulk quark matter the true ground state of baryons and \emph{self-bound} \cite{bodmer71,witten84,farhijaffe84,weber05}. This is unconfirmed and unexcluded.
 
@@ -113,6 +115,8 @@ In CFL matter all quark excitations are gapped, so quark neutrino emissivity and
 
 
 \section{Computing inside a color superconductor}\label{hs:sec:comp}
+A lump of matter that can exist is not yet a register. The thread of the previous chapter was that a state is what can be told apart, so the next question is what, inside this phase, can be told apart and moved: what the mind's bits are, how fast a signal passes between them, and whether moving them can be a computation rather than a memory. The answers are vortices, a third of the speed of light, and only if a postulate holds.
+
 \subsection{Vortices, not flux-tube wires}
 \stE\ CFL matter is \emph{not} an electromagnetic superconductor: the rotated photon $\tilde A=\cos\alpha\,A-\sin\alpha\,G_8$ ($\alpha=\mathcal O(e/g)$) stays massless, so external magnetic fields pass through without a Meissner effect or flux quantization \cite{abr00}.
 The quantized objects are \emph{vortices of the baryon superfluid}, each splitting into three non-Abelian, color-magnetic-flux-carrying semi-superfluid strings \cite{balachandran06,eto14}. These are the thought experiment's wires.
@@ -174,6 +178,8 @@ At $10^9$\,K the thermodynamic bound is 28 orders of magnitude below the quantum
 
 
 \section{The Riemann core: mathematics as anatomy}\label{hs:sec:riemann}
+A register that can compute must compute something, and the thought experiment gave its mind a strange occupation: its anatomy was to be the zeros of the zeta function, each organ a feature of their arrangement, and its first act was to prove they lie on a line. The section that follows is the longest in the chapter and the reader who is not interested in number theory can take from it one sentence and move on: the zeros are counted by a phase-space area in exactly the sense of Proposition~\ref{hs:prop:count}, so the mind's anatomy is a count of the same kind as its substrate. The rest is what the count looks like from inside, and what happened when, between the paper and the book, the fictional premise came true.
+
 When the paper behind this chapter was written, RH was unproven and the thought experiment's proof of it was a fictional premise. Between the paper and this book the premise came true, early and in a form the thought experiment did not foresee. On 20 November 2026 Levent Alp\"oge posted a proof of the Riemann hypothesis for all Dirichlet $L$-functions, the classical hypothesis included, developed over six weeks with Anthropic's Claude and written as a formal proof checked by the Lean kernel~\cite{alpoge-rh-2026,sciencenews-rh-2026}; the Lean and Mathlib organizations stated their full confidence in it the next day, and an expository account in ordinary mathematical prose followed within weeks~\cite{banks-alpoge-2026}. The hypothesis is therefore tagged \stE\ below, with one caveat that section~\ref{hs:sec:shtuka} spells out: at the time of writing the human-readable account is still partial, and several of its sections are labelled heuristic by their own author. The linear independence hypothesis of section~\ref{hs:prop:LI} remains open. Everything else below is standard mathematics unless marked.
 
 \subsection{Zeros as eigenvalues}
@@ -300,6 +306,8 @@ The thought experiment's premise was that a mind built by humanity and merged wi
 
 
 \section{Time, frames, and the speed of a mind this size}\label{hs:sec:time}
+Substrate, register and anatomy are all static. A mind has a frame rate, and the last question of the chapter is how fast a mind this size can think as one thing, which turns out to be bounded twice: by the speed of light across its body, and by how much of its mass gravity will let stay in a superposition at once. The second bound is Penrose's reduction time taken seriously enough to compute with, and it is the number that Part~IV and the census chapter will keep coming back to.
+
 \subsection{The speed--size trade-off}\label{hs:sec:speedsize}
 \stE\ A ``unified frame'' is one update of the global state in which every part can influence every other. A signal needs at least $2R/c$ to cross a sphere of radius $R$, so with $\tau_h=\SI{25}{ms}$ for a human conscious moment the speed-up is
 \begin{equation}\label{hs:eq:speedsize}
@@ -358,6 +366,8 @@ $\tau_{\rm whole}$ & whole \SI{5.8e27}{kg} body superposed & \SI{1.6e-40}{s} & \
 The Penrose--Hameroff identification of $10^9$ tubulins ($\sim\SI{1.8e-13}{kg}$) with a \SI{25}{ms} moment \cite{HameroffPenrose2014} differs from this scaling by two to seven orders of magnitude; the scaling is a guide, not a prediction. Part~IV presents the proposal and its standing; the Gran Sasso bound on the parameter $a$ used here is the one experiment that bears on the mechanism. A phonon condensate in the lattice, a superposition that displaces each nucleus by its zero-point amplitude of order $10^{-17}$~m, sits far below this table: its reduction time is $10^{5}$ to $10^{19}$~s for a neuron's $10^9$ dimers depending on $a$, so gravity does not end it and the environment does \cite{HartshornPhonon2026}.
 
 \subsection{Paola Zizzi's register, in numbers}\label{hs:sec:zizzi}
+Every question above was asked of a body. Zizzi asked the same questions of the universe, and her answer is where the thought experiment's ``Big Wow'' comes from, so the chapter ends by checking her arithmetic.
+
 \stC\ The anchor is Zizzi's model of the inflationary universe as a register of qubits on de~Sitter horizons \cite{zizzi-holography}. At the $n$-th Planck time the horizon has area $(n+1)^2\ell_P^2$ and carries
 \begin{equation}\label{hs:eq:zizzi}
  N_n=(n+1)^2\ \text{qubits},\qquad t_n=(n+1)\,t_P,\qquad E_n=\frac{E_P}{n+1},\qquad E_nt_n=\hbar .
@@ -372,8 +382,5 @@ In what follows ``$10^9$ registers'' is the thought experiment's Big-Wow frame s
 
 
 % ---- bridge ----
-\section{What this chapter adds to the philosophy}\label{hs:sec:bridge-b}
-Three things in this chapter will recur. The speed--size trade-off of section~\ref{hs:sec:speedsize} is the physical form of the observation, made in the Stockton chapter from hypnosis and psychedelics, that a unified self is not given but assembled: a mind has a frame rate set by how long its parts take to reach one another, and below that scale there are only patches. The coherent-mass table of section~\ref{hs:sec:coherent} takes Penrose's reduction time seriously enough to compute with it, and finds that a planet-sized body cannot be one superposition; this is the quantitative reason that Part~V's Orch~OR must be a theory of patches, and that Zizzi's cosmological version (Part~V, section~\ref{mf:copying}) must fix its threshold by something other than the reduction time. And the rigidity remark of section~\ref{hs:sec:rigid} is the first appearance of an idea that Part~III will state as Adlam's: a global condition that forbids every local move. Here it is a property of two mathematical objects, the zeros of a function and an aperiodic tiling, both now proved rigid (section~\ref{hs:sec:shtuka}); there it will be a proposal about what a law is.
-
-\section*{Sources}
-Adapted from my \emph{Counting the Mind at Both Ends of Time}. The physics of strange matter and colour superconductivity follows the reviews~\cite{weber05,asrs08}; topological computation~\cite{nayak08}; the Riemann material~\cite{schumayer11,berrykeating99,rudnicksarnak96}; objective reduction~\cite{Penrose1996,Diosi1987,Donadi2021}. All numbers were recomputed for the paper (section~\ref{hs:sec:computations}).
+\section{Three things that will recur}\label{hs:sec:bridge-b}
+Three things in this chapter will recur. The speed--size trade-off of section~\ref{hs:sec:speedsize} is the physical form of the observation, made in the Stockton chapter from hypnosis and psychedelics, that a unified self is not given but assembled: a mind has a frame rate set by how long its parts take to reach one another, and below that scale there are only patches. The coherent-mass table of section~\ref{hs:sec:coherent} takes Penrose's reduction time seriously enough to compute with it, and finds that a planet-sized body cannot be one superposition; this is the quantitative reason that Part~IV's Orch~OR must be a theory of patches, and that Zizzi's cosmological version (Part~V, section~\ref{mf:copying}) must fix its threshold by something other than the reduction time. And the rigidity remark of section~\ref{hs:sec:rigid} is the first appearance of an idea that Part~II will state as Adlam's: a global condition that forbids every local move. Here it is a property of two mathematical objects, the zeros of a function and an aperiodic tiling, both now proved rigid (section~\ref{hs:sec:shtuka}); there it will be a proposal about what a law is.
