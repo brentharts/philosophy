@@ -1,0 +1,8 @@
+population,count,rate_each,total
+"all human brains, 40 Hz",8200000000.0,40.0,328000000000.0
+"neutron stars, one vortex hop in 10^6 a reduction",1e+19,10000000000.0,1e+29
+"neutron stars, every vortex hop a reduction",1e+19,1e+16,1e+35
+"dark-cloud carbon grains, a = 0.54 A",7.527675937188278e+55,0.00026255576309363855,1.976434700010089e+52
+"dark-cloud carbon grains, a = 1 fm",7.527675937188278e+55,14.178011207056478,1.0672747380054479e+57
+"0.1 nm CFL nuggets, if strange matter is stable",1.1578347427680772e+55,9329.999237650894,1.080259726735188e+59
+the closure chapter's mind: 10^14 patches at 10^21 Hz,1.0,1e+35,1e+35
