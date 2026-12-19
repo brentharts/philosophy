@@ -6126,5 +6126,90 @@
       "8e+55 shielded 70 nm grains reduce 2e+52 times per second at the Gran Sasso bound and 1e+57 at a = 1 fm: on either reading the dust outnumbers humanity by about forty orders of magnitude",
       "the thought experiment's single mind, 1e14 coherent patches at 1e21 Hz, matches every neutron star in the observable universe on the most generous reading: the fiction and the census meet at 1e35 per second"
     ]
+  },
+  {
+    "key": "tr_outline_recurrence",
+    "entry": "",
+    "model": "tile_register",
+    "source_kind": "derived",
+    "title": "The outline of a Spectre patch grows by 2 + sqrt 5 per level",
+    "latex": "B_{n+3}=5B_{n+2}-3B_{n+1}-B_n,\\quad (x-1)(x^2-4x-1),\\qquad B_n=14,46,182,758,3198,13534,57318",
+    "source": "derived: exact outline-edge counts of the level-0..6 patches from spectre-monotile-py (spectre_fractal.py); recurrence checked symbolically",
+    "notes": "Three counts fit the recurrence and the fourth, the level-6 count computed independently, confirms it. The growth rate 2 + sqrt 5 is a unit of Z[sqrt 5]; the area's growth rate 4 + sqrt 15 is a unit of Z[sqrt 15]. Both are the integer recurrences the substrate chapter set beside the explicit formula.",
+    "cites": [
+      "hr-gauging-monotile",
+      "smith-spectre"
+    ],
+    "see": [
+      "tr_boundary_scaling"
+    ],
+    "verified": [
+      "the characteristic polynomial (x - 1)(x^2 - 4x - 1) is x^3 - 5x^2 + 3x + 1, i.e. B(n+3) = 5B(n+2) - 3B(n+1) - B(n)",
+      "the recurrence holds for all four equations the seven exact counts 14, 46, 182, 758, 3198, 13534, 57318 give (three fit it, the fourth, level 6, is the repository's independent 80-second count)",
+      "its roots are 1, 2 + sqrt 5 and 2 - sqrt 5; the outline grows by 2 + sqrt 5 = 4.2361 per level"
+    ]
+  },
+  {
+    "key": "tr_boundary_scaling",
+    "entry": "",
+    "model": "tile_register",
+    "source_kind": "derived",
+    "title": "The readable bits of a patch grow as (area)^0.70",
+    "latex": "S(R)\\le(B_n-1)\\ln2\\propto A_n^{D/2},\\qquad D=\\frac{\\ln(2+\\sqrt5)}{\\ln\\sqrt{4+\\sqrt{15}}}=1.3993",
+    "source": "derived: the Gauss-law count of the tilings chapter applied to the outline counts",
+    "notes": "Under the Gauss law the free bits of a region are those on its boundary. For a Spectre patch the boundary is fractal, so the readable bits grow faster than the area law of a smooth boundary and slower than a volume law: at level 5, 13,533 bits for some thirty thousand tiles, more than half the register unreadable from outside. This is the tilings' version of the self-horizon chapter's bound, with a number for the exponent.",
+    "cites": [
+      "hr-gauging-monotile"
+    ],
+    "see": [
+      "tr_outline_recurrence",
+      "tr_porod",
+      "slf_boundary_bound"
+    ],
+    "verified": [
+      "the area grows by 4 + sqrt 15 per level (the inflation factor, the fundamental unit of Z[sqrt 15]), so the outline has box dimension D = ln(2 + sqrt 5)/ln sqrt(4 + sqrt 15) = 1.3993",
+      "the Gauss-law bits on the boundary, (B_n - 1) ln 2, grow as (area)^0.698, i.e. D/2 = 0.700: faster than the area law of a smooth boundary (1/2) and slower than a volume law (1)",
+      "the patches have [1, 9, 71, 559, 4401, 34649] tiles at levels 0 to 5, a ratio tending to 4 + sqrt 15 = 7.873; at level 5, 13533 boundary bits for 34649 tiles, so 61% of the register is unreadable from outside, and the fraction falls as (area)^(D/2 - 1)"
+    ]
+  },
+  {
+    "key": "tr_porod",
+    "entry": "",
+    "model": "tile_register",
+    "source_kind": "textbook",
+    "title": "Porod's law: the tail of the diffraction is the perimeter",
+    "latex": "\\lim_{k\\to\\infty}k^3\\,\\langle|F(\\mathbf k)|^2\\rangle_{\\theta}=2P:\\quad 28.0\\ \\text{(straight tile)},\\ 33.2\\ \\text{(curved)}",
+    "source": "textbook: Porod (1951); computed with the form factor of spectre-monotile-py",
+    "notes": "What a diffraction experiment reads of a tile at large k is its perimeter, and of a patch its outline: the boundary, which is also where the register's free bits are. The two tiles, which tile the plane the same way, are told apart by their tails.",
+    "cites": [
+      "porod-1951"
+    ],
+    "see": [
+      "tr_boundary_scaling"
+    ],
+    "verified": [
+      "the angular mean of k^3 |F|^2 for |k| in [20, 44] is 28.23 for the straight tile (2P = 28.00) and 34.18 for the curved one (2P = 33.19): the tail of the diffraction measures the perimeter, and tells the two tiles apart"
+    ]
+  },
+  {
+    "key": "tr_vortices",
+    "entry": "",
+    "model": "tile_register",
+    "source_kind": "derived",
+    "title": "The folds of the form factor: phase vortices that repel and alternate in sign",
+    "latex": "F(\\mathbf k)=\\int_{\\rm tile}\\ee^{\\ii\\mathbf k\\cdot\\mathbf x}\\,\\dd^2x:\\quad \\sum_j q_j=0,\\quad \\mathrm{Var}(s_{\\rm same})\\ll\\tfrac4\\pi-1,\\quad P(q_{\\rm nn}=-q)>\\tfrac12",
+    "source": "derived: phase winding on a grid (spectre_fractal.py), nearest-neighbour statistics against a Poisson process in the plane",
+    "notes": "The brain-like folds of the tile's diffraction pattern are valleys between isolated zeros of a complex entire function, with net charge zero. Zeros of the same charge repel, with spacings far more even than chance; zeros of opposite charge pair up, as for the phase singularities of random waves. The substrate chapter read the Riemann zeros as a mind's organs kept apart by repulsion; the resemblance of the picture to a cortex is only a resemblance, but the repulsion is computed.",
+    "cites": [
+      "berry-dennis-2000"
+    ],
+    "see": [
+      "tr_porod"
+    ],
+    "verified": [
+      "on [-10, 10]^2 in k the form factor of the curved tile has 124 phase vortices, 62 of charge +1 and 62 of -1, net charge 0, 0.31 per unit area of k",
+      "the nearest neighbour of a vortex has the opposite charge 94% of the time (chance: 50%), at a mean distance 0.95 against 1.76 to the nearest of the same charge: the folds run between tight pairs of opposite sign, as for the phase singularities of a random wave",
+      "vortices of the same charge repel: their unit-mean spacings have variance 0.056 against 0.273 for a Poisson process in the plane and none closer than 0.3 of the mean, a rigidity of the kind the substrate chapter found for the Riemann zeros; opposite charges attract (variance 0.499, 16% of spacings below 0.3)"
+    ]
   }
 ]

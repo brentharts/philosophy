@@ -16,6 +16,7 @@ araki-1976
 banks-observers
 barnum-broadcasting
 bender-boettcher-1998
+berry-dennis-2000
 bousso-hawking-1998
 carcassi-boosts
 carcassi-derivation
@@ -57,9 +58,11 @@ pearl-1988
 penington-2020
 penrose-reduction
 planck-2018
+porod-1951
 rovelli-partial-observables
 rybicki-lightman
 schlatter-kastner
+smith-spectre
 spectre-monotile-py
 tsiokos-chair44
 wootters-zurek-cloning
