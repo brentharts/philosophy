@@ -273,6 +273,15 @@ By \eqref{hs:eq:vonM}, a zero with real part $\beta$ adds a term of size $x^\bet
 \begin{remark}[two rigid bodies]\label{hs:rem:rigid}\label{hs:sec:rigid}
 The zero set and the Spectre tiling are rigid in the same way. A zero cannot move off the line alone (it drags a quadruple and shifts $\psi(x)$ at every scale), and a Spectre tile cannot be rearranged alone (every change is a ribbon across the whole region, section~\ref{hs:sec:count-tilings}). In both, a \emph{local} defect is forbidden by a \emph{global} condition, and both are counted the same way: $N(T)$ is a phase-space area in the sense of Proposition~\ref{hs:prop:count}(b), and the inflation factor $4+\sqrt{15}$ is the fundamental unit of $\mathbb Z[\sqrt{15}]$ (the smallest solution of $x^2-15y^2=1$), so tile counts at successive levels obey an integer recurrence as primes obey the explicit formula. The same unit closes the Kasner orbit of section~\ref{mf:kasner}, and the same rigidity is what Part~II will call a constraint on a whole mosaic.
 The analogy is structural \stC: nothing in the tiling produces the zeros. It does suggest the right picture of the mind's ``homeostasis'': error correction by a constraint that has no local moves, the feature that makes topological memories robust.
+
+There is one more place where the tile has zeros of its own, and it is worth a glance because it looks, to the eye, like what this section is about. The Fourier transform of a single Spectre, $F(\mathbf k)=\int_{\rm tile}\ee^{\ii\mathbf k\cdot\mathbf x}\dd^2x$, is an entire function of $\mathbf k$, and the plot of $|F|^2$ is folded like a cortex (Figure~\ref{hs:fig:vortices}). The folds are not zeros: a complex function on the plane vanishes at isolated points, the phase vortices, and the valleys run between them. The vortices have net charge zero, 124 of them on a window of $20\times20$, and they obey the two rules that the phase singularities of a random wave obey~\cite{berry-dennis-2000}: vortices of the same charge repel, with spacings far more even than a Poisson process would give, and vortices of opposite charge pair up, so that the nearest neighbour of a vortex has the opposite sign 94 per cent of the time \checked{Eq.~\eqref{ceq:tr_vortices}}. The GUE repulsion of the zeta zeros and the same-sign repulsion of the form factor's zeros are both the statement that zeros of a rigid function do not crowd; the picture's resemblance to a brain is a resemblance and nothing more, and the chapter says so.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/tile_vortices.png}
+\caption{The zeros of a tile's form factor. Left: $\log|F(\mathbf k)|^2$ for one curved Spectre, with its phase vortices marked by charge. Right: the nearest-neighbour spacing of vortices of the same and of the opposite charge, scaled to unit mean, against a Poisson process in the plane. \texttt{models/tile\_register.py}.}
+\label{hs:fig:vortices}
+\end{figure}
 \end{remark}
 
 \begin{table}[ht]

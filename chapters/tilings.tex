@@ -186,6 +186,15 @@ reading: a deterministic and reversible evolution preserves the inner product an
 repository says the same: the map relates two descriptions of one model and is not a time evolution. What it means for a
 bit to be readable only relative to a marked place is taken up in section~\ref{mf:discernibility}.
 
+\paragraph{How many bits a patch shows, and how an X-ray reads them.} \stE\ The count $2^{|\partial R|-1}$ says that what a region has to show is its boundary, and for a Spectre patch the boundary can be counted level by level. The outline of the level-$n$ supertile has $B_n=14,46,182,758,3198,13534,57318$ edges, which obey the integer recurrence $B_{n+3}=5B_{n+2}-3B_{n+1}-B_n$ with characteristic polynomial $(x-1)(x^2-4x-1)$, so the outline grows by $2+\sqrt5$ per level while the area grows by the inflation factor $4+\sqrt{15}$ \checked{Eq.~\eqref{ceq:tr_outline_recurrence}}. The free bits of a patch therefore scale as $(\text{area})^{D/2}$ with $D=\ln(2+\sqrt5)/\ln\sqrt{4+\sqrt{15}}=1.399$: faster than the area law of a smooth boundary and slower than a volume law, so that at level 5 a patch of $34{,}649$ tiles shows $13{,}533$ bits and keeps three fifths of itself unreadable from outside, a fraction that grows with the patch \checked{Eq.~\eqref{ceq:tr_boundary_scaling}}. This is the self-horizon chapter's bound (section~\ref{eh:sec:bound}) with an exponent. It is also, literally, what an experiment reads. Porod's law says that the large-$k$ tail of a diffraction pattern, $k^3\langle|F(\mathbf k)|^2\rangle$, tends to twice the perimeter of the scatterer, and the form factor of the Spectre, computed exactly along its fourteen edges in the companion repository, returns $28.0$ for the straight tile and $33.2$ for the curved one, their perimeters doubled \checked{Eq.~\eqref{ceq:tr_porod}}. An X-ray sent at a register comes back with a count of its boundary, which is the count the Gauss law says is there to be had (Figure~\ref{mm:fig:register}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/tile_register.png}
+\caption{What an observer outside a register can read of it. Left: the free bits of a Spectre patch under the Gauss law against its number of tiles, growing as $(\text{area})^{0.70}$ between the area law of a smooth boundary and a volume law. Right: Porod's law for one tile, the angular mean of $k^3|F|^2$ tending to twice the perimeter, $28.0$ for the straight and $33.2$ for the curved tile. \texttt{models/tile\_register.py}, with the code of the Spectre repository~\cite{hr-gauging-monotile}.}
+\label{mm:fig:register}
+\end{figure}
+
 
 \section{A hand, and no arrow}\label{mm:arrow}
 The Spectre tiling has a handedness; the quantised model has another, the sign of a flux. Mirror reflection reverses
