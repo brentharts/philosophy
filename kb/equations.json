@@ -6545,5 +6545,124 @@
       "with the fork's assumptions the 25 ms length of one vortex moved by its spacing is 0.74 mm, its published 0.73 mm",
       "the factor 1/2 doubles it to 1.5 mm, a 1% core depletion multiplies it by 1e4 to 15 m, and a hop of one pinning site instead of one spacing, ln(b/2s) falling from 21.6 to 1.2, takes it to 267 m: the two estimates agree once their assumptions do"
     ]
+  },
+  {
+    "key": "hcol_two_readings",
+    "entry": "",
+    "model": "collapse_heating",
+    "source_kind": "derived",
+    "title": "Neutron-star heating and the two smearing lengths",
+    "latex": "P\\propto a^{-3},\\quad T_{\\rm eq}\\propto a^{-3/4};\\quad a\\gtrsim10^{-13}\\,\\mathrm{m}",
+    "source": "derived: the scaling of Tilloy and Stace (2019) applied to a = 1 fm and a = 0.54 A",
+    "notes": "Excludes Penrose's a = 1 fm in the dynamical DP model; leaves the Gran Sasso reading untouched by eight orders of magnitude in heating.",
+    "cites": [
+      "TilloyStace2019"
+    ],
+    "see": [],
+    "verified": [
+      "the neutron-star heating bound r_c >~ 1e-13 m lies between the two readings: it excludes a = 1 fm in Diosi's dynamical model, as the Gran Sasso bound a >= 0.54 A already does, and is weaker than Gran Sasso by 540 times",
+      "at a = 0.54 A the collapse heating is 6e-09 of what the coldest neutron star allows; radiated as a black body it would hold an otherwise cold old neutron star at about 2500 K, far below any observed surface temperature",
+      "at a = 1 fm it is 1e+06 times that allowance, and the same balance gives 9e+06 K: old neutron stars would glow at millions of kelvin"
+    ]
+  },
+  {
+    "key": "gbr_units",
+    "title": "Mapping the unit disk onto Vela",
+    "latex": "\\Delta N_i=\\Delta w_i\\,A_i\\,\\frac{\\Omega R^2}{\\kappa}\\,\\frac{\\epsilon}{S},\\qquad E_G=\\frac G2\\sum_{ij}\\frac{M_iM_jK_{ij}}{L_iL_j},\\quad M_i=-\\lambda\\,\\Delta N_i L_i",
+    "notes": "The simulation supplies the pattern on a 32 x 32 merged grid; Vela supplies Omega, R and the amplitude eps; the line kernel supplies the third dimension.",
+    "entry": "",
+    "model": "glitch_bridge",
+    "source_kind": "derived",
+    "source": "derived: vo_vela's two-field glitch runs at three resolutions and two seeds",
+    "cites": [
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "the model's vorticity, w = 2 at the start, maps onto Vela's n_v = 2 Omega/kappa = 7.1e+08 per m^2: the unit disk at R = 12 km holds 3.16e+17 vortices against pi R^2 n_v = 3.22e+17",
+      "merged 2 x 4, the 64 x 128 grid resolves the redistribution in cells of 375 m in radius and 2356 m in azimuth at the surface: nothing below that is computed",
+      "with the slab geometry and 2 x 4 merging this reproduces glitch_rd's coarse-grained times for the whole crust to 0.0%: 9.2e-29 to 3.9e-27 s"
+    ]
+  },
+  {
+    "key": "gbr_geometry",
+    "title": "Slab or crust shell",
+    "latex": "L(s)=2\\big[\\sqrt{R^2-s^2}-\\sqrt{R_{\\rm in}^2-s^2}\\big]\\ (s<R_{\\rm in}),\\ 2\\sqrt{R^2-s^2}\\ (s>R_{\\rm in})",
+    "notes": "Lines cut by the crust shell are longer than the 1 km slab, so the slab gives the longer time.",
+    "entry": "",
+    "model": "glitch_bridge",
+    "source_kind": "derived",
+    "source": "derived: vo_vela's two-field glitch runs at three resolutions and two seeds",
+    "cites": [
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "cutting each line to the part of it that lies in a 1 km crust shell, 2 to 9.3 km long instead of a uniform 1 km, shortens the time by a factor 5.0 to 6.4: the slab is the conservative bracket"
+    ]
+  },
+  {
+    "key": "gbr_resolution",
+    "title": "Grid, merging and self-terms",
+    "latex": "\\tau_{\\rm crust}\\ \\text{changes by a factor of order unity with grid and merging}",
+    "notes": "Unresolved structure adds energy; the coarse-grained time is an upper bound at fixed dynamics.",
+    "entry": "",
+    "model": "glitch_bridge",
+    "source_kind": "derived",
+    "source": "derived: vo_vela's two-field glitch runs at three resolutions and two seeds",
+    "cites": [
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "merging the 64 x 128 cells 1 x 2, 2 x 4, 4 x 8 or 8 x 16 before summing changes the whole-crust time by at most a factor 2.0, finer merging giving shorter times: unresolved structure adds energy, so the coarse result is an upper bound on the time",
+      "taking the mean separation inside a cell as 0.25, 0.5 or 1 times its square root changes the time by at most 23%: the result is not carried by the self-terms",
+      "rerunning the dynamics at 32 x 64, 64 x 128 and 128 x 256 changes the median E_G per squared glitch size by a factor 1.4, against 1.1 between two 64 x 128 runs from different seeds; whole-crust times 4e-29 to 4e-27 s (3, 4 and 4 glitches; C_J 0.75 to 0.99)"
+    ]
+  },
+  {
+    "key": "gbr_amplitude",
+    "title": "Rescaling the amplitude",
+    "latex": "E_G\\propto S^2\\ \\text{at fixed pattern}",
+    "notes": "Tested by the spread of E_G/S^2 across simulated glitches.",
+    "entry": "",
+    "model": "glitch_bridge",
+    "source_kind": "derived",
+    "source": "derived: vo_vela's two-field glitch runs at three resolutions and two seeds",
+    "cites": [
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "across 19 simulated glitches of size 0.006 to 0.040, in both regimes and at every resolution, E_G / S^2 varies by a factor 12 and falls with size as S^-1.03: smaller glitches are, if anything, relatively more concentrated, so rescaling a pattern of size ~0.02 to Vela's 1e-4 at fixed shape, if anything, overestimates the time. The sizes span a factor 7; the rescaling spans two and a half decades, and that extrapolation is the bridge's largest assumption"
+    ]
+  },
+  {
+    "key": "gbr_crossover",
+    "title": "Coherent against per-core: the embedded patch",
+    "latex": "E_{\\rm coh}(\\rho)=\\frac G2(\\lambda\\,\\Delta n\\,\\pi\\rho^2L)^2\\frac{\\langle K\\rangle_\\rho}{L^2},\\quad E_{\\rm core}(\\rho)=n_v\\pi\\rho^2L\\,E_1(d_v)",
+    "notes": "The model resolves nothing below a cell; inside one, the redistribution is taken uniform.",
+    "entry": "",
+    "model": "glitch_bridge",
+    "source_kind": "derived",
+    "source": "derived: vo_vela's two-field glitch runs at three resolutions and two seeds",
+    "cites": [
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "embedded in the star, where the redistribution is densest (2e+05 to 2e+06 vortices per m^2 gained or lost, 3e-04 to 3e-03 of n_v), the coherent term overtakes the per-core term of every vortex moved past its spacing at a patch radius of 1 to 15 cm; at the rms density, 8 to 69 cm",
+      "below that the per-core term carries the reduction, and it alone takes a millimetre patch, 2233 vortices each shifted by a non-integer number of spacings over 1 km, to 2e-07 s, inside 25 ms; the self-similar reading, which puts the star's pattern into the millimetre, is not needed for that statement and is not supported by the model"
+    ]
   }
 ]
