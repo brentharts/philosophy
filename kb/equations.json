@@ -6307,5 +6307,159 @@
       "read backwards with the two turns exchanged, 99.8% of the longest level-7 word's 20-letter factors occur in the ribbon network (a factor of 538 letters does); reversed without the exchange the longest factor found is 9 letters, exchanged without reversal 7",
       "the two turns are equally frequent, so the exchange is invisible to every count and visible only in the order of the letters"
     ]
+  },
+  {
+    "key": "gor_line_energy",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "The Diosi-Penrose energy of a displaced vortex line, smeared",
+    "latex": "E_G=2G\\lambda^2L\\,I(b,s),\\quad I=\\tfrac12\\big[\\gamma+\\ln x+E_1(x)\\big],\\ x=\\frac{b^2}{4s^2},\\ s^2=\\xi^2+a^2;\\qquad \\lambda=f\\rho\\pi\\xi^2=3.1\\times10^{-13}\\ \\text{kg/m}",
+    "source": "derived: Fourier form of the self-energy of the difference of two Gaussian line masses; checked by quadrature",
+    "notes": "The exact form interpolates between the b^2/(4s^2) suppression of a hop shorter than the smearing and the logarithm of two separated lines. The core depletion f is the least known input; every time scales as f^-2 rho^-2.",
+    "cites": [
+      "Penrose1996",
+      "Diosi1987"
+    ],
+    "see": [
+      "gor_coherent_length"
+    ],
+    "verified": [
+      "I(b, s) = int (1 - J0(kb)) exp(-k^2 s^2) dk/k equals (gamma + ln x + E1(x))/2 with x = b^2/4s^2 to 3e-12 (numerical quadrature for b/s = 0.3 to 40)",
+      "for b << s, I = x/2 = b^2/(8 s^2), so E_G = G lambda^2 L b^2/(4 s^2): a hop shorter than the smearing is suppressed by its square",
+      "for b >> s, I = ln(b/2s) + gamma/2: the logarithm of two parallel line masses",
+      "the Bernoulli dip of the circulating flow at the core edge, kappa^2/(8 pi^2 xi^2 c_s^2) with c_s = v_F/sqrt 3 = 4.4e+07 m/s, is 2.6e-03 of the density; the halo it carries out to b adds a logarithm, so f = 1e-2 is taken with a range 1e-3 to 1e-1, and every time below scales as f^-2 rho^-2",
+      "lambda = f rho pi xi^2 = 3.14e-13 kg per metre of vortex for f = 1e-2, rho = 1e17 kg m^-3, xi = 10 fm"
+    ]
+  },
+  {
+    "key": "gor_coherent_length",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "How much of a vortex must hop coherently for gravity to end it",
+    "latex": "L(\\tau)=\\frac{\\hbar}{\\tau\\,E_1(\\ell)}:\\quad a=\\SI{1}{fm}:\\ L(\\SI{25}{ms})\\approx\\SI{270}{m},\\ L(t_{\\rm hop}=\\SI{5e-16}{s})\\approx10^{16}\\ \\text{m};\\qquad a=0.54\\,\\text{\\AA}:\\ L(\\SI{25}{ms})\\approx10^{9}\\ \\text{m}",
+    "source": "derived from gor_line_energy with a pinning-site spacing of 50 fm",
+    "notes": "A single tunnelling event moves nanometres of line and would take centuries to reduce: creep hops are not individually ended by gravity. A coherent 270 m of one vortex reduces in a gamma period, an object far simpler than the 2e10 tubulins Orch OR needs for the same time.",
+    "cites": [
+      "HameroffPenrose2014",
+      "link-epstein-baym-1993"
+    ],
+    "see": [
+      "gor_line_energy",
+      "gor_glitch_tau"
+    ],
+    "verified": [
+      "at a = 1 fm a vortex segment hopping one 50 fm site reduces in 25 ms, the Orch OR gamma period, if 267 m of it is in the superposition: a fraction of one vortex line, where Orch OR needs 2e10 tubulins",
+      "a nanometre segment, the scale of a single tunnelling event, takes 211 yr, while the hop itself takes a femtosecond: no single creep hop is ended by gravity",
+      "at the Gran Sasso bound the hop is 1000 times shorter than the smearing and the length needed for 25 ms is 3e+09 m, 1e+07 times longer: under that reading gravity does not end creep",
+      "for gravity to decide within the 5e-16 s an unpinned vortex takes to cross one site at 100 m/s, 1e+16 m of line must move together at a = 1 fm"
+    ]
+  },
+  {
+    "key": "gor_glitch_vortices",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "What a Vela glitch moves",
+    "latex": "\\Delta\\Omega_s=\\frac{I_c}{I_s}\\Delta\\Omega_c,\\quad \\delta r=\\frac{R\\,\\Delta\\Omega_s}{2\\Omega}=0.1\\text{--}0.6\\ \\text{m},\\quad \\Lambda_{\\rm crust}=1.2\\times10^{21}\\ \\text{m},\\quad N_{\\rm out}=\\frac{2\\pi R^2\\Delta\\Omega_s}{\\kappa}=6\\times10^{12}\\text{--}3\\times10^{13}",
+    "source": "derived: angular momentum balance of the 2016 glitch with a crustal reservoir of 1.4-7% of the moment of inertia",
+    "notes": "Every crust vortex moves out by 0.1 to 0.6 m, three thousand to sixteen thousand times its spacing; the vorticity of trillions to tens of trillions of vortices leaves the superfluid altogether.",
+    "cites": [
+      "palfreyman-2018",
+      "link-epstein-lattimer-1999",
+      "andersson-2012"
+    ],
+    "see": [
+      "gor_glitch_tau"
+    ],
+    "verified": [
+      "the line-length integral over the crust, with unit density, returns the volume of the shell to 6e-15",
+      "Vela's inner crust is threaded by 1.2e+21 m of vortex line (n_v = 2 Omega/kappa = 7.1e+08 per m^2, spacing d_v = 38 micrometres)",
+      "a glitch of dOmega/Omega = 1.431e-6 draws on a crustal superfluid holding 1.4% to 7% of the moment of inertia, which slows by 1.3e-03 to 7.1e-03 rad/s; every crust vortex then moves out by 0.1 to 0.6 m at the surface, far more than its spacing",
+      "the vorticity released is that of 6e+12 to 3e+13 vortices, of the 3e+17 in the star"
+    ]
+  },
+  {
+    "key": "gor_glitch_tau",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "A glitch is never in superposition",
+    "latex": "\\tau_{\\rm glitch}=\\frac{\\hbar}{E_1(d_v)\\,\\Lambda_{\\rm moved}}=3\\times10^{-22}\\text{--}6\\times10^{-18}\\ \\text{s}\\ \\ll\\ t_{\\rm hop}\\ll t_{\\rm rise}<\\SI{12.6}{s}",
+    "source": "derived from gor_line_energy and gor_glitch_vortices",
+    "notes": "On either reading of the smearing the alternatives 'glitch' and 'no glitch' differ by so much displaced mass that a superposition of them would end before a single vortex crossed a single pinning site. If the trigger is quantum, gravity decides at the trigger.",
+    "cites": [
+      "ashton-2019"
+    ],
+    "see": [
+      "gor_glitch_vortices",
+      "gor_crust_planck"
+    ],
+    "verified": [
+      "the vortex line a Vela glitch moves, 1e+17 to 1e+21 m (from a fraction moving across the whole crust to every crust vortex moving its few metres), would reduce a superposition of glitch and no glitch in 3e-22 to 6e-18 s on either reading of a: eighteen to twenty-two orders of magnitude inside the 12.6 s rise time, and faster than a vortex crosses one site",
+      "on the least favourable count the glitch moves 8 times the 1e+16 m needed for gravity to decide within one hop"
+    ]
+  },
+  {
+    "key": "gor_crust_planck",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "A kilometre of crust is decided within a Planck time",
+    "latex": "E_G=\\frac{8\\pi^2}{9}G\\rho^2R^3b^2:\\quad \\rho=10^{17},\\ R=\\SI{1}{km}:\\ \\ \\tau<t_P\\iff b>6\\times10^{-13}\\ \\text{m}",
+    "source": "derived: the small-displacement form of the uniform-sphere energy, in which the smearing drops out",
+    "notes": "Any starquake or crust readjustment whose alternatives differ by more than half a picometre is decided within one Planck time.",
+    "cites": [
+      "Penrose1996"
+    ],
+    "see": [
+      "gor_glitch_tau"
+    ],
+    "verified": [
+      "a kilometre of crust at 1e17 kg m^-3 displaced by b has E_G = (8 pi^2/9) G rho^2 R^3 b^2; it reduces within one Planck time once b exceeds 5.8e-13 m, less than a hundredth of a lattice spacing, and within the rise time once b exceeds 3.8e-35 m, 2.3 Planck lengths: no starquake can be in superposition"
+    ]
+  },
+  {
+    "key": "gor_frame_rate",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "The frame rate of a creeping star",
+    "latex": "H_L=\\frac{\\pi^2R^4|\\dot\\Omega|}{4\\kappa\\ell}\\ (\\text{whole star}),\\qquad f_*=\\sqrt{\\frac{E_1(\\ell)\\,H_L^{\\rm crust}}{\\hbar}}:\\quad \\text{dead star: }2\\times10^{9}\\ \\text{s}^{-1}\\ (a=\\SI{1}{fm}),\\ 6\\times10^{5}\\ \\text{s}^{-1}\\ (a=0.54\\,\\text{\\AA})",
+    "source": "derived: the creep rate of the vortex array under spin-down, and the DP time of the creep accumulated in t",
+    "notes": "This replaces the convention that one hop is one reduction. Creep accumulates displaced mass at a steady rate; a superposition of it reduces when E_1 H_L t^2 = hbar. If coherence lasts longer than 1/f_* gravity ends the creep at least f_* times a second; if not, never.",
+    "cites": [
+      "link-epstein-baym-1993",
+      "larson-link-1999"
+    ],
+    "see": [
+      "gor_census"
+    ],
+    "verified": [
+      "over the whole star the rate of (vortex length x pinning-site hops) is H_L = pi^2 R^4 |Omega_dot|/(4 kappa ell): n_v = 2 Omega/kappa lines per area, each of length 2 sqrt(R^2 - s^2), drifting out at s |Omega_dot|/(2 Omega)",
+      "creep produces vortex length x hops at H_L = 1e+26 m/s in Vela's crust and 3e+19 m/s in a dead star (P = 5 s, characteristic age 1 Gyr); a superposition of the creep reduces only when E_1 H_L t^2 = hbar, so if gravity ends creep at all it does so at least f_* = (E_1 H_L/hbar)^(1/2) = 5e+12 times a second in Vela and 2e+09 in the dead star, at a = 1 fm",
+      "at the Gran Sasso bound the floor falls to 6e+05 per second in the dead star; the coherence it requires, 1/f_*, is 5e-10 s at a = 1 fm and 2e-06 s at the bound, and if the crust decoheres the creep faster than that, gravity never acts"
+    ]
+  },
+  {
+    "key": "gor_census",
+    "entry": "",
+    "model": "glitch_or",
+    "source_kind": "derived",
+    "title": "The census on the creep floor",
+    "latex": "10^{19}\\times f_*:\\quad 2\\times10^{28}\\ \\text{s}^{-1}=6\\times10^{16}\\times\\text{humanity}\\ (a=\\SI{1}{fm});\\qquad 6\\times10^{24}\\ \\text{s}^{-1}=2\\times10^{13}\\times\\text{humanity}\\ (a=0.54\\,\\text{\\AA})",
+    "source": "derived: gor_frame_rate times the number of neutron stars in the observable universe",
+    "notes": "The hundred million billion of the subtitle is the ratio on Penrose's nucleon-scale smearing (6e16 for 1e19 stars, 4e17 for 7e19); at the Gran Sasso bound it is twenty thousand billion. Both are conditional on gravity, not the crust, ending the superpositions of creep.",
+    "cites": [
+      "HameroffPenrose2014",
+      "sartore-2010"
+    ],
+    "see": [
+      "gor_frame_rate"
+    ],
+    "verified": [
+      "with 1e19 neutron stars, the creep floor gives 2e+28 reductions per second at a = 1 fm, 6e+16 times humanity's 3.3e11 conscious moments per second at 40 Hz, and 6e+24 (2e+13 times humanity) at the Gran Sasso bound"
+    ]
   }
 ]
