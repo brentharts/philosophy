@@ -51,14 +51,23 @@ Two models added in v14 use the code of the companion repository [spectre-monoti
 
 ## A paper: pulsar glitches as mass displacements
 
-[*From Before the Big Bang to the Quantum Minds of Dead Stars*](papers/dead_stars/dead_stars.pdf) (10 pages, self-contained, [`papers/dead_stars/`](papers/dead_stars/)) takes the book's census and its neutron-star vortices and asks what a pulsar glitch is in Penrose's currency. The numbers are in `models/glitch_or.py` (20 checks, 7 checked equations in `kb/equations.json` under `gor_`).
+[*From Before the Big Bang to the Quantum Minds of Dead Stars*](papers/dead_stars/dead_stars.pdf) (13 pages, six figures, self-contained, [`papers/dead_stars/`](papers/dead_stars/)) takes the book's census and its neutron-star vortices and asks what a pulsar glitch is in Penrose's currency. The numbers are in `models/glitch_or.py` (20 checks) and `models/glitch_rd.py` (10 checks), which analyses the two-field glitch simulation of [vo_vela](https://github.com/brentharts/vo_vela) (clone it beside this one, or set `VO_VELA_REPO` and `VO_RUNS`); checked equations are in `kb/equations.json` under `gor_` and `grd_`.
+
+| | |
+|:--:|:--:|
+| [![From before the hot Big Bang to the dead stars](papers/dead_stars/fig_ladder.png)](figures/fig_paper_ladder.py) | [![A simulated glitch, scaled to Vela 2016](papers/dead_stars/fig_tau_patch.png)](figures/fig_paper_tauR.py) |
+| *The ladder.* Diósi–Penrose times from the end of inflation (5×10⁻³⁵ s) to a lone nucleon (3×10⁷ yr), on both smearing lengths. | *A glitch, decided.* The simulated vortex redistribution scaled to Vela 2016: the coherent part falls as R⁻⁴ and over the whole crust gives 10⁻²⁸ s. |
+
+[![The two-field glitch model](papers/dead_stars/fig_regimes.png)](figures/fig_paper_regimes.py)
 
 [![When gravity could decide a vortex's position](papers/dead_stars/fig_glitch.png)](figures/fig_paper_glitch.py)
 
 - **A vortex is a single quantum object, and 270 m of one is enough.** The Diósi–Penrose energy of a displaced vortex line has a closed form, E_G = 2Gλ²L·½[γ + ln x + E₁(x)] with x = b²/4s², in which the smearing length enters only through s² = ξ² + a². At Penrose's nucleon-scale smearing, 270 m of one vortex hopping one 50 fm pinning site reduces in 25 ms, Orch OR's gamma period, for which Orch OR needs 2×10¹⁰ coherent tubulins.
 - **A single creep hop is never ended by gravity.** A tunnelling event moves nanometres of line, which would take two centuries to reduce; at the Gran Sasso bound the hop is shorter than the smearing and is suppressed by its square. The book's census counted each hop as a reduction; the paper replaces that convention.
-- **A glitch is never in superposition.** The 2016 Vela glitch (Δν/ν = 1.431×10⁻⁶, rise under 12.6 s) moved 10¹⁷ to 10²¹ m of vortex line by far more than its 38 µm spacing. A superposition of "glitch" and "no glitch" would end in 3×10⁻²² to 6×10⁻¹⁸ s on either smearing, faster than a vortex crosses one pinning site; a kilometre of crust is decided within one Planck time once its alternatives differ by 0.6 pm. If the trigger is quantum, gravity decides at the trigger, and because glitch dynamics are chaotic (Perkins, Wood & Igoshev 2026) that decision sets the glitch the telescopes see.
+- **A glitch is never in superposition.** The 2016 Vela glitch (Δν/ν = 1.431×10⁻⁶, rise under 12.6 s) moved 10¹⁷ to 10²¹ m of vortex line by far more than its 38 µm spacing. Counting each vortex separately, a superposition of "glitch" and "no glitch" would end in 3×10⁻²² to 6×10⁻¹⁸ s; adding their coherent redistribution, simulated with the Perkins–Wood–Igoshev two-field model and scaled to Vela, shortens it to 9×10⁻²⁹ to 4×10⁻²⁷ s. In the simulation 10–26% of vortices unpin per glitch with angular-momentum coherence 0.86–0.98: the orchestration of a glitch, measured; a kilometre of crust is decided within one Planck time once its alternatives differ by 0.6 pm. If the trigger is quantum, gravity decides at the trigger, and because glitch dynamics are chaotic (Perkins, Wood & Igoshev 2026) that decision sets the glitch the telescopes see.
 - **A floor that needs no convention.** Creep produces vortex length × hops at H_L = π²R⁴|Ω̇|/(4κℓ), so if gravity ends creep at all it does so at least f* = (E₁H_L/ħ)^½ times a second: 2×10⁹ in a dead star at a = 1 fm. With 10¹⁹ neutron stars that is 6×10¹⁶ times humanity's 3.3×10¹¹ conscious moments a second (the subtitle's hundred million billion), and 2×10¹³ at the Gran Sasso bound.
+
+- **One length under four assumptions.** vo_vela's 0.73 mm of vortex for 25 ms and the paper's 270 m are the same physics: ×2 for Penrose's factor ½ (1.5 mm), ×10⁴ for a 1% core depletion (15 m), and a 50 fm pinning-site hop instead of a 38 µm move (270 m).
 
 ## Introduction by Hocbigg
 
