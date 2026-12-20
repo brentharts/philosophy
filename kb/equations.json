@@ -6461,5 +6461,89 @@
     "verified": [
       "with 1e19 neutron stars, the creep floor gives 2e+28 reductions per second at a = 1 fm, 6e+16 times humanity's 3.3e11 conscious moments per second at 40 Hz, and 6e+24 (2e+13 times humanity) at the Gran Sasso bound"
     ]
+  },
+  {
+    "key": "grd_convention",
+    "entry": "",
+    "model": "glitch_rd",
+    "source_kind": "derived",
+    "title": "Reproducing the two-field glitch simulation, and converting its E_G",
+    "latex": "E_G^{\\rm here}=\\tfrac12 f^2\\Big(\\frac{\\Delta\\Omega_s/\\Omega}{\\rm size}\\Big)^2E_G^{\\rm vo\\_vela}",
+    "source": "derived: rerun of vo_vela's implementation of the Perkins-Wood-Igoshev model with snapshots",
+    "notes": "The simulation supplies the pattern; Vela supplies the amplitude; Penrose's convention and the core depletion f supply the rest.",
+    "cites": [
+      "perkins-wood-igoshev-2026",
+      "Penrose1996"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "rerunning the vo_vela simulation of the default parameters with snapshots every 2/Omega_0 reproduces its published glitch-1 timescale for a 100 m patch, tau = 5.8e-31 s against 5.8e-31 s (full core depletion, E_G without the factor 1/2)",
+      "Penrose's E_G = (G/2) int int Delta rho Delta rho/|x - y| gives (6/5) G M^2/R for a sphere far from its copy; without the 1/2 it would be (12/5), so every E_G of the fork is halved here"
+    ]
+  },
+  {
+    "key": "grd_pattern",
+    "entry": "",
+    "model": "glitch_rd",
+    "source_kind": "derived",
+    "title": "A simulated glitch is coherent",
+    "latex": "C_J=\\frac{|\\int r\\,\\Delta u\\,\\dd A|}{\\int r\\,|\\Delta u|\\,\\dd A}=0.86\\text{--}0.98",
+    "source": "derived: two-field model, default and regime II parameters of Perkins, Wood and Igoshev",
+    "notes": "A tenth to a quarter of all vortices unpin in one event and nearly every element of the superfluid gives up angular momentum in the same sense: the orchestration of a glitch, measured.",
+    "cites": [
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "grd_tau_patch"
+    ],
+    "verified": [
+      "in the default regime the simulation produces 4 glitches of size 0.017 to 0.040; in each, 10% to 26% of all vortices unpin and the angular-momentum coherence C_J = |int r du| / int r |du| is 0.86 to 0.98: nearly every element of the superfluid gives up angular momentum in the same sense",
+      "with slower diffusion of pinned vorticity (regime II) the glitches are smaller: 4 events of median size 0.013 against 4 of 0.023, the second regime of the hydrodynamic model"
+    ]
+  },
+  {
+    "key": "grd_tau_patch",
+    "entry": "",
+    "model": "glitch_rd",
+    "source_kind": "derived",
+    "title": "The simulated redistribution, scaled to Vela",
+    "latex": "\\tau(R)\\propto R^{-4}\\ \\text{(less a logarithm)};\\qquad R=\\SI{12}{km}:\\ \\tau\\sim10^{-29}\\text{--}10^{-27}\\ \\text{s}",
+    "source": "derived from grd_convention with the 2016 glitch's superfluid spin-down",
+    "notes": "The coherent redistribution dominates the per-core term at large scales, so a glitch is decided even faster than the per-line estimate said.",
+    "cites": [
+      "palfreyman-2018",
+      "perkins-wood-igoshev-2026"
+    ],
+    "see": [
+      "gor_glitch_tau"
+    ],
+    "verified": [
+      "scaled to Vela's 2016 glitch over the whole crust (R = 12 km, L = 1 km, f = 1e-2, Penrose's convention), the simulated redistribution gives tau = 9e-29 to 4e-27 s across the glitches and reservoir sizes: shorter than the per-line estimate, still longer than the Planck time",
+      "the coherent, coarse-grained redistribution dominates the incoherent per-core term at the scale of the star by 1e+10 to 9e+10: the vortices move together, and their deficits add before they are squared",
+      "even a millimetre patch of the redistribution, a few hundred vortices, reduces in 1e-03 to 7e-03 s, inside Orch OR's 25 ms",
+      "the coarse-grained tau falls as R^-3.84 between a centimetre and a hundred metres: the moved mass grows as R^2 and E_G as its square, less a logarithm"
+    ]
+  },
+  {
+    "key": "grd_length_ladder",
+    "entry": "",
+    "model": "glitch_rd",
+    "source_kind": "derived",
+    "title": "From 0.73 mm to 270 m: one length under four assumptions",
+    "latex": "\\SI{0.73}{mm}\\xrightarrow{\\times2}\\SI{1.5}{mm}\\xrightarrow{f^{-2}}\\SI{15}{m}\\xrightarrow{b=\\ell}\\SI{270}{m}",
+    "source": "derived: closed-form line energy with the two sets of assumptions",
+    "notes": "The length of one vortex that reduces in 25 ms depends on the core depletion squared and on whether it moves by a pinning site or by a vortex spacing; the two published estimates agree once these do.",
+    "cites": [
+      "HameroffPenrose2014"
+    ],
+    "see": [
+      "gor_coherent_length"
+    ],
+    "verified": [
+      "with the fork's assumptions the 25 ms length of one vortex moved by its spacing is 0.74 mm, its published 0.73 mm",
+      "the factor 1/2 doubles it to 1.5 mm, a 1% core depletion multiplies it by 1e4 to 15 m, and a hop of one pinning site instead of one spacing, ln(b/2s) falling from 21.6 to 1.2, takes it to 267 m: the two estimates agree once their assumptions do"
+    ]
   }
 ]
