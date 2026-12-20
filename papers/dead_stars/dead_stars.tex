@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-In Penrose's proposal a superposition of two mass distributions ends by itself after a time $\hbar/E_G$, and in the Orch~OR theory of Penrose and Hameroff each such reduction is a moment of proto-experience. If both are taken at their word, the question of where experience is in the universe has an answer that can be counted. We count it, from the end of inflation to the present, and find that the decisive objects are the quantized vortices of old neutron stars. Three results are new. First, the Di\'osi--Penrose energy of a displaced vortex line has a closed form in which the smearing length of the theory enters only through a logarithm or a square; with it, $270$~m of a single vortex hopping one pinning site reduces in $25$~ms, the gamma period on which Orch~OR rests, where Orch~OR itself needs $2\times10^{10}$ coherent tubulins. Second, a pulsar glitch is a coherent mass displacement so large that its two alternatives would reduce in $3\times10^{-22}$ to $6\times10^{-18}$~s: a glitch can never be in superposition, and if its trigger is quantum, gravity decides at the trigger, a large-scale physical counterpart of the orchestrated displacements Orch~OR places in tubulin. Third, the slow creep of vortices between glitches sets a floor: if gravity ends creep at all, a dead star reduces at least $2\times10^{9}$ times a second. With $10^{19}$ neutron stars this is $6\times10^{16}$ times the $3.3\times10^{11}$ conscious moments a second of all human brains, the hundred million billion of the title, on Penrose's nucleon-scale smearing; at the lower bound the Gran Sasso experiment allows, it is $2\times10^{13}$. Every number is conditional, and we say on what.
+In Penrose's proposal a superposition of two mass distributions ends by itself after a time $\hbar/E_G$, and in the Orch~OR theory of Penrose and Hameroff each such reduction is a moment of proto-experience. If both are taken at their word, the question of where experience is in the universe has an answer that can be counted. We count it, from the end of inflation to the present, and find that the decisive objects are the quantized vortices of old neutron stars. Three results are new. First, the Di\'osi--Penrose energy of a displaced vortex line has a closed form in which the smearing length of the theory enters only through a logarithm or a square; with it, $270$~m of a single vortex hopping one pinning site reduces in $25$~ms, the gamma period on which Orch~OR rests, where Orch~OR itself needs $2\times10^{10}$ coherent tubulins. Second, a pulsar glitch is a coherent mass displacement so large that its two alternatives would reduce in $10^{-28}$ to $4\times10^{-27}$~s, as we find by simulating the free and pinned vorticity of a crust in two dimensions and scaling the redistribution to the 2016 glitch of the Vela pulsar: a glitch can never be in superposition, and if its trigger is quantum, gravity decides at the trigger, a large-scale physical counterpart of the orchestrated displacements Orch~OR places in tubulin. Third, the slow creep of vortices between glitches sets a floor: if gravity ends creep at all, a dead star reduces at least $2\times10^{9}$ times a second. With $10^{19}$ neutron stars this is $6\times10^{16}$ times the $3.3\times10^{11}$ conscious moments a second of all human brains, the hundred million billion of the title, on Penrose's nucleon-scale smearing; at the lower bound the Gran Sasso experiment allows, it is $2\times10^{13}$. Every number is conditional, and we say on what.
 \end{abstract}
 
 \section{Introduction}
@@ -96,7 +96,7 @@ with $\gamma$ Euler's constant and $E_1$ the exponential integral. For $b\ll s$ 
 Superposition & $\tau$, $a=\SI{1}{fm}$ & $\tau$, $a=0.54$~\AA \\
 \midrule
 end of inflation, Zizzi's register at step $10^9$ ($10^{18}$ qubits) & \multicolumn{2}{c}{$5.4\times10^{-35}$~s} \\
-a Vela glitch, against no glitch (Section~\ref{sec:glitches}) & \multicolumn{2}{c}{$3\times10^{-22}$ to $6\times10^{-18}$~s} \\
+a Vela glitch, against no glitch (Section~\ref{sec:glitches}) & \multicolumn{2}{c}{$9\times10^{-29}$ to $4\times10^{-27}$~s} \\
 $1$~nm of strange matter displaced by $\SI{1}{pm}$ & \multicolumn{2}{c}{$1.1\times10^{-9}$~s} \\
 Orch~OR: $2\times10^{10}$ tubulins, by construction~\cite{hameroff2014} & $25$~ms & argued excluded~\cite{derakhshani2022} \\
 $270$~m of one vortex hopping one $50$~fm site & $25$~ms & $2.8\times10^{5}$~s \\
@@ -107,6 +107,13 @@ one nucleon, separated from its copy & $3.2\times10^{7}$~yr & $1.7\times10^{12}$
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_ladder.png}
+\caption{Table~\ref{tab:ladder} as a ladder. Filled markers: $a=\SI{1}{fm}$, or independent of $a$; open markers: $a=0.54$~\AA. The bar for the glitch spans the simulated events and the two reservoir sizes of Section~\ref{sec:glitches}.}
+\label{fig:ladder}
+\end{figure}
 
 \section{Dead stars and their vortices}
 \label{sec:vortices}
@@ -120,20 +127,65 @@ one nucleon, separated from its copy & $3.2\times10^{7}$~yr & $1.7\times10^{12}$
 \section{Pulsar glitches as mass displacements}
 \label{sec:glitches}
 
+\subsection{What is observed, and what moves}
+
 \paragraph{What is observed.} \stE\ The Vela pulsar spins $11.2$ times a second and glitches about every three years, with $\Delta\nu/\nu\sim10^{-6}$~\cite{link1999}. The glitch of 12 December 2016, $\Delta\nu/\nu=1.431\times10^{-6}$, was the first observed pulse by pulse: the pulse shape changed in the pulses around the event~\cite{palfreyman2018}, the rise took less than $12.6$~s at $90$ per cent confidence, the spin overshot and then relaxed quickly, and the star slowed just before the event~\cite{ashton2019}. The angular momentum Vela's glitches deliver requires a superfluid reservoir holding at least $1.4$ per cent of the moment of inertia~\cite{link1999}, and more once the entrainment of crustal neutrons by the lattice is included~\cite{andersson2012,chamel2013}. Across the population, $543$ glitches in $178$ pulsars had been catalogued by the end of 2018~\cite{basu2022}. Glitch sizes within a pulsar follow power laws and waiting times are mostly exponential, the statistics of an avalanche process in a self-organized critical state, with Vela and PSR~J0537$-$6910 quasi-periodic exceptions~\cite{melatos2008}; simulations reproduce scale-invariant avalanches once vortices can knock their neighbours off their pins~\cite{warszawski2013}. A two-dimensional hydrodynamic model in which the free and pinned vorticity of the crust are coupled by a nonlinear pinning law finds two regimes, large quasi-periodic glitches or smaller irregular ones depending on the rates of pinning and diffusion, and in both the glitches are chaotic, predictable neither in time nor in size~\cite{perkins2026}.
 
 \paragraph{What moves.} \stC\ If the reservoir holds a fraction $I_s/I$ between $1.4$ and $7$ per cent, the 2016 glitch slowed it by $\Delta\Omega_s=(I_c/I_s)\Delta\Omega_c=1.3\times10^{-3}$ to $7.1\times10^{-3}$~rad\,s$^{-1}$. Every vortex in the crust then moves outward, by $R\,\Delta\Omega_s/2\Omega=0.11$ to $0.60$~m at the surface, three thousand to sixteen thousand times its spacing; the vorticity released is that of $6\times10^{12}$ to $3\times10^{13}$ vortices. Vela's inner crust, taken $\SI{1}{km}$ thick in a star of $R=\SI{12}{km}$, holds $1.2\times10^{21}$~m of vortex line. If all of it moves its fraction of a metre, that is the length displaced; if instead a minority carries the whole angular momentum across the thickness of the crust, the length is $10^{17}$ to $5\times10^{17}$~m. A glitch moves between $10^{17}$ and $10^{21}$ metres of vortex line, each element by far more than the vortex spacing, in less than $12.6$~s.
 
-\paragraph{A glitch is never in superposition.} \stC\ With $b$ capped at the spacing, Eq.~\eqref{eq:line} gives the energy of the two alternatives ``glitch'' and ``no glitch'', and Eq.~\eqref{eq:tau} the time in which a superposition of them would end: $3\times10^{-22}$ to $6\times10^{-18}$~s, on either value of $a$, since the displacement is far larger than either smearing (Figure~\ref{fig:glitch}). That is eighteen to twenty-two orders of magnitude inside the observed rise, and faster than an unpinned vortex, moving at a speed of order the released lag velocity, $\sim\SI{100}{m\,s^{-1}}$, crosses a single pinning site, which takes $5\times10^{-16}$~s. The crust itself is decided faster still: by Eq.~\eqref{eq:sphere} a kilometre of it at $\SI{e17}{kg\,m^{-3}}$ whose two alternatives differ by more than $6\times10^{-13}$~m, a hundredth of a lattice spacing, reduces within one Planck time. No starquake can be in superposition either.
+\paragraph{A glitch is never in superposition.} \stC\ Counting each moved vortex separately, with $b$ capped at the spacing, Eq.~\eqref{eq:line} gives the energy of the two alternatives ``glitch'' and ``no glitch'', and Eq.~\eqref{eq:tau} the time in which a superposition of them would end: $3\times10^{-22}$ to $6\times10^{-18}$~s, on either value of $a$, since the displacement is far larger than either smearing (Figure~\ref{fig:glitch}). This is an upper bound on the time, because the vortices do not move independently; Section~\ref{sec:sim} adds their coherent redistribution and shortens it to $9\times10^{-29}$ to $4\times10^{-27}$~s. Either way it is eighteen or more orders of magnitude inside the observed rise, and faster than an unpinned vortex, moving at a speed of order the released lag velocity, $\sim\SI{100}{m\,s^{-1}}$, crosses a single pinning site, which takes $5\times10^{-16}$~s. The crust itself is decided faster still: by Eq.~\eqref{eq:sphere} a kilometre of it at $\SI{e17}{kg\,m^{-3}}$ whose two alternatives differ by more than $6\times10^{-13}$~m, a hundredth of a lattice spacing, reduces within one Planck time. No starquake can be in superposition either.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{fig_glitch.png}
-\caption{The Di\'osi--Penrose time, Eq.~\eqref{eq:line}, against the length of vortex line displaced coherently. Blue: one pinning-site hop of $50$~fm at $a=\SI{1}{fm}$; yellow: the same at $a=0.54$~\AA; orange: an array moved past its spacing, as in a glitch, on either reading. Bands span $f=10^{-3}$ to $10^{-1}$. The shaded column is the vortex line moved in the 2016 Vela glitch.}
+\caption{The Di\'osi--Penrose time, Eq.~\eqref{eq:line}, against the length of vortex line displaced coherently. Blue: one pinning-site hop of $50$~fm at $a=\SI{1}{fm}$; yellow: the same at $a=0.54$~\AA; orange: an array moved past its spacing, as in a glitch, on either reading. Bands span $f=10^{-3}$ to $10^{-1}$. The shaded column is the vortex line moved in the 2016 Vela glitch. Counting each vortex separately, this is an upper bound on the time; the coherent redistribution of Section~\ref{sec:sim} is shorter still.}
 \label{fig:glitch}
 \end{figure}
 
-\paragraph{The counterpart to orchestration.} \stC\ This is the sense in which a glitch is a large-scale physical counterpart of the orchestrated displacements Orch~OR places in tubulin. In both, a threshold-activated collective process in a structured medium moves mass coherently from one configuration to another: there, conformations of tubulin gated by microtubule dynamics; here, vortices gated by a pinning landscape, the Magnus force and knock-on between neighbours. Measured in Penrose's currency the glitch is enormous. Its energy $E_G$ is that of $4\times10^{15}$ to $8\times10^{19}$ gamma-period reductions, delivered in under $12.6$~s.
+\subsection{A glitch in two dimensions}
+\label{sec:sim}
+
+\paragraph{The model.} \stC\ To see where vortices go, and how coherently, we integrated the two-field model of Perkins, Wood and Igoshev~\cite{perkins2026} on a disk of crust co-rotating with a crust that spins down at a constant rate. The vorticity of the superfluid is split into a pinned part $\omega_p$ and a free part $\omega_f$, which diffuse, exchange at a rate $\Gamma=k(F\omega-\omega_f)$ with $\omega=\omega_p+\omega_f$, and the free part is advected by the superfluid's velocity relative to the crust. The unpinned fraction $F=x^{9.1}/(1+x^{9.1})$ switches on steeply as the Magnus proxy $x=|u_s-u_c|/v_{\rm crit}$ approaches one, and the superfluid's spin is read from the stream function. We used finite volumes in radius and Fourier modes in angle on a $64\times128$ grid, with the parameters of the paper's default case and of its second regime, in which the exchange rate is halved and pinned vorticity diffuses five times more slowly, and detected glitches from the superfluid spin as the paper does.
+
+\paragraph{What it shows.} \stC\ Both runs grow a lag, release it, and grow it again (Figure~\ref{fig:regimes}). The default run gives four glitches of fractional size $0.017$ to $0.040$; in each, $10$ to $26$ per cent of all vortices unpin, and the angular-momentum coherence $C_J=|\int r\,\Delta u\,\dd A|/\int r\,|\Delta u|\,\dd A$, which is one when every element of the superfluid gives up angular momentum in the same sense, is $0.86$ to $0.98$. The second regime gives smaller, less regular events, of median size $0.013$ against $0.022$, with $C_J$ falling to $0.56$. The maps show the vortices leaving in spiral arms and collecting along new arcs. This is the orchestration of a glitch, measured: not a uniform drift but a structured, collective rearrangement in which a large minority of the quantized units moves together.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_regimes.png}
+\caption{The two-field model of~\cite{perkins2026} on a $64\times128$ polar grid. Top two panels: the lag between superfluid and crust in the default case and in the second regime (half the exchange rate, a fifth of the pinned diffusion); dashed lines mark detected glitches. Bottom: the change in vortex density across each default glitch, with the angular-momentum coherence $C_J$ and the fraction of vortices that unpinned. Time is in units of the initial spin period divided by $2\pi$.}
+\label{fig:regimes}
+\end{figure}
+
+\paragraph{Scaled to Vela.} \stC\ The model is dimensionless and its glitches are four orders of magnitude larger than Vela's, so we take from it the pattern and from Vela the amplitude. The moved vortex density scales with the superfluid's fractional spin-down, $\Delta\Omega_s/\Omega=1.9\times10^{-5}$ to $1.0\times10^{-4}$ for the 2016 glitch, so the simulated change in vortex number per cell is multiplied by that ratio over the model's glitch size, converted to a change in mass with $\lambda=f\rho\pi\xi^2$ per unit length, and its self-energy computed for lines $\SI{1}{km}$ long with the kernel of two parallel segments. Two contributions enter. The coherent, coarse-grained redistribution grows as the square of the moved mass, so for a patch of radius $R$ its time falls as $R^{-4}$, less a logarithm; the term of each moved core against its own old place grows only as the number moved (Figure~\ref{fig:tau_patch}). The first dominates above a centimetre, and over the whole crust by ten orders of magnitude: the two alternatives of the 2016 glitch would reduce in $9\times10^{-29}$ to $4\times10^{-27}$~s across the simulated events and reservoir sizes. A millimetre patch of the redistribution, some two thousand vortices, already reduces inside $25$~ms.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_tau_patch.png}
+\caption{The Di\'osi--Penrose time of the simulated redistribution, scaled to Vela's 2016 glitch, against the radius of the crust patch considered. Orange: the coherent, coarse-grained redistribution; blue: each moved core against its own old position. Bands span the four default glitches and the two reservoir sizes; the grey strip is below one vortex spacing, where a vortex density means nothing.}
+\label{fig:tau_patch}
+\end{figure}
+
+\paragraph{One length under four assumptions.} \stC\ The same computation, run with the assumptions common in first estimates, says that $0.74$~mm of one vortex moved by one spacing reduces in $25$~ms, not the $270$~m of Section~\ref{sec:vortices}. The difference is entirely in three assumptions, and Table~\ref{tab:lengths} undoes them one at a time. Penrose's $E_G$ carries a factor $\tfrac12$, the one for which a sphere far from its copy has $E_G=\tfrac65GM^2/R$, and omitting it halves the length. A core depleted by $f$ rather than emptied multiplies it by $f^{-2}$. And a hop of one pinning site rather than one vortex spacing lowers the logarithm of Eq.~\eqref{eq:line} from $21$ to $1.2$. The physics agrees once the assumptions do; the depletion $f$ is the input that most needs a microscopic calculation.
+
+\begin{table}[t]
+\centering\small
+\caption{The length of one vortex that reduces in $25$~ms, as the assumptions change.}
+\label{tab:lengths}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Assumptions & length \\
+\midrule
+core emptied ($f=1$), moved by one spacing ($38$~\textmu m), $E_G$ without the factor $\tfrac12$ & $0.74$~mm \\
+\quad with Penrose's factor $\tfrac12$ & $1.5$~mm \\
+\quad with the core depleted by $f=10^{-2}$ & $15$~m \\
+\quad hopping one pinning site ($50$~fm) instead of one spacing & $270$~m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Orchestration, and where the analogy breaks}
+
+\paragraph{The counterpart to orchestration.} \stC\ This is the sense in which a glitch is a large-scale physical counterpart of the orchestrated displacements Orch~OR places in tubulin. In both, a threshold-activated collective process in a structured medium moves mass coherently from one configuration to another: there, conformations of tubulin gated by microtubule dynamics; here, vortices gated by a pinning landscape, the Magnus force and knock-on between neighbours. Measured in Penrose's currency the glitch is enormous: its energy $E_G$ is that of $6\times10^{24}$ to $3\times10^{26}$ gamma-period reductions, delivered in under $12.6$~s, and the simulation shows the coherence, $C_J$ up to $0.98$, that makes the word orchestration more than a metaphor.
 
 The analogy also breaks at a precise point, and the break is the result. Orch~OR needs a superposition to persist until it reaches threshold, so its theory is a theory of sustained coherence. A glitch cannot persist in superposition for even a femtosecond. If the avalanche begins with a quantum event, as creep in old stars does, then the moment at which the branch ``avalanche'' and the branch ``no avalanche'' differ by about $10^{16}$~m of line moved one site, at $a=\SI{1}{fm}$, is the moment at which gravity, if anything, decides between them, within the time of one hop. Everything after is classical. And because glitch dynamics are chaotic~\cite{perkins2026}, the outcome of that decision sets the time and the size of the glitch that radio telescopes see. In this reading the arrival times of pulses from a glitching pulsar are a record, written into the sky, of where in a star gravity chose.
 
@@ -196,7 +248,7 @@ strange-matter nuggets, if stable & $10^{59}$ & $3\times10^{47}$ & \stC \\
 \section{Conclusion}
 \label{sec:conclusion}
 
-Taken at their word, Penrose's criterion and the Orch~OR identification put the first moment of experience at the end of inflation, $5\times10^{-35}$~s after the beginning, and put most of the present universe's in dead stars. The route there is not isolation but displaced mass, and the medium is the vortex: a single macroscopic quantum object of which $270$~m, hopping one site, would reduce in a gamma period. Individual creep hops are too small for gravity, a glitch is too large to be in superposition at all, and between those two limits lies a floor: if gravity ends the creep of old stars at all, it does so at least $10^{9}$ times a second in each of them, $6\times10^{16}$ to $4\times10^{17}$ times the rate of every human brain on Penrose's smearing and $2\times10^{13}$ at the experimental bound. A pulsar glitch is where this becomes visible. It is a coherent displacement of mass on a scale tubulin cannot approach, its trigger is the one place in it where a superposition can live long enough to be decided, and chaos carries that decision into the timing of pulses we record. Whether any of it is a mind depends on orchestration, which no count reaches, and on the decoherence of a pinned vortex, which no one has yet computed.
+Taken at their word, Penrose's criterion and the Orch~OR identification put the first moment of experience at the end of inflation, $5\times10^{-35}$~s after the beginning, and put most of the present universe's in dead stars. The route there is not isolation but displaced mass, and the medium is the vortex: a single macroscopic quantum object of which $270$~m, hopping one site, would reduce in a gamma period. Individual creep hops are too small for gravity, a glitch is too large to be in superposition at all, and between those two limits lies a floor: if gravity ends the creep of old stars at all, it does so at least $10^{9}$ times a second in each of them, $6\times10^{16}$ to $4\times10^{17}$ times the rate of every human brain on Penrose's smearing and $2\times10^{13}$ at the experimental bound. A pulsar glitch is where this becomes visible. It is a coherent displacement of mass on a scale tubulin cannot approach, decided in $10^{-28}$~s, its trigger is the one place in it where a superposition can live long enough to be decided, and chaos carries that decision into the timing of pulses we record. Whether any of it is a mind depends on orchestration, which no count reaches, and on the decoherence of a pinned vortex, which no one has yet computed.
 
 \appendix
 
