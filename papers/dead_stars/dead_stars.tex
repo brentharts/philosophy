@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+
+%% Self-contained: no external .bib; the two figures sit beside this file.
+%% Compile with:  pdflatex dead_stars.tex  (twice)
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{siunitx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\sisetup{group-separator={,},per-mode=symbol}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+
+% status tags: [E] established physics, [C] conjecture, [P] postulate
+\newcommand{\stE}{{\footnotesize\textcolor{green!40!black}{\textbf{[E]}}}}
+\newcommand{\stC}{{\footnotesize\textcolor{orange!80!black}{\textbf{[C]}}}}
+\newcommand{\stP}{{\footnotesize\textcolor{red!70!black}{\textbf{[P]}}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+
+\title{\textbf{From Before the Big Bang to the Quantum Minds of Dead Stars}\\[4pt]
+\Large The Universe Is Already Awake with a Hundred Million Billion Thoughts a Second}
+\author{Brent Hartshorn}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Penrose's proposal a superposition of two mass distributions ends by itself after a time $\hbar/E_G$, and in the Orch~OR theory of Penrose and Hameroff each such reduction is a moment of proto-experience. If both are taken at their word, the question of where experience is in the universe has an answer that can be counted. We count it, from the end of inflation to the present, and find that the decisive objects are the quantized vortices of old neutron stars. Three results are new. First, the Di\'osi--Penrose energy of a displaced vortex line has a closed form in which the smearing length of the theory enters only through a logarithm or a square; with it, $270$~m of a single vortex hopping one pinning site reduces in $25$~ms, the gamma period on which Orch~OR rests, where Orch~OR itself needs $2\times10^{10}$ coherent tubulins. Second, a pulsar glitch is a coherent mass displacement so large that its two alternatives would reduce in $3\times10^{-22}$ to $6\times10^{-18}$~s: a glitch can never be in superposition, and if its trigger is quantum, gravity decides at the trigger, a large-scale physical counterpart of the orchestrated displacements Orch~OR places in tubulin. Third, the slow creep of vortices between glitches sets a floor: if gravity ends creep at all, a dead star reduces at least $2\times10^{9}$ times a second. With $10^{19}$ neutron stars this is $6\times10^{16}$ times the $3.3\times10^{11}$ conscious moments a second of all human brains, the hundred million billion of the title, on Penrose's nucleon-scale smearing; at the lower bound the Gran Sasso experiment allows, it is $2\times10^{13}$. Every number is conditional, and we say on what.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Penrose proposed that a quantum superposition of two different mass distributions is unstable, because the two branches would carry two different spacetime geometries, and that it decays after a time
+\begin{equation}
+\label{eq:tau}
+\tau=\frac{\hbar}{E_G},\qquad E_G=\frac{G}{2}\iint\frac{[\rho_1(\mathbf x)-\rho_2(\mathbf x)][\rho_1(\mathbf y)-\rho_2(\mathbf y)]}{|\mathbf x-\mathbf y|}\,\dd^3x\,\dd^3y,
+\end{equation}
+where $\rho_{1,2}$ are the mass densities of the two branches~\cite{penrose1996}. Di\'osi had arrived at the same rate from a stochastic modification of the Schr\"odinger equation~\cite{diosi1987}. Hameroff and Penrose added a metaphysical claim: each such objective reduction, anywhere, is a moment of proto-conscious experience, and a brain is a place where reductions are orchestrated, by the dynamics of microtubules, into a sequence that is about something; the conscious moments we know arrive at the gamma rate of about $40$~Hz~\cite{hameroff2014}.
+
+If the claim is right then most of the universe's experience is not in brains, which are rare, warm and small, and the question of where it is can be answered by counting. This paper takes the count. Its aim is not to argue for Orch~OR, whose identification of reduction with experience we tag throughout as a postulate~\stP, nor for the Di\'osi--Penrose (DP) rate, which is a conjecture~\stC\ with one free parameter and one serious experimental bound. Its aim is to say, given both, what is happening where, with numbers that can be checked. Established physics is tagged~\stE.
+
+The paper runs in time order. Section~\ref{sec:criterion} fixes the criterion and its free parameter and gives the two formulas everything else rests on. Section~\ref{sec:inflation} checks a proposal that the first reduction happened at the end of inflation, before the hot Big Bang. Section~\ref{sec:now} asks what reduces in the present universe and finds that isolation is not the route and mass is. Sections~\ref{sec:vortices} and~\ref{sec:glitches} turn to neutron stars, their vortices, and the sudden spin-ups called glitches. Section~\ref{sec:census} takes the census, and Section~\ref{sec:tests} says what would falsify it.
+
+\section{The criterion and its one parameter}
+\label{sec:criterion}
+
+\stE\ For point nucleons Eq.~\eqref{eq:tau} diverges, so the mass of each nucleon must be smeared over some length $a$. Penrose's original choice was the nucleon's own radius, $a\approx\SI{1}{fm}$. In Di\'osi's dynamical version the same smearing sets the rate of a weak spontaneous radiation from charged particles, and an underground germanium experiment at Gran Sasso found none, which requires $a\ge0.54$~\AA~\cite{donadi2021}. With that bound the version of Orch~OR that uses the parameter-based model at the scale of nuclear separations has been argued to be excluded~\cite{derakhshani2022}. We carry both values, $a=\SI{1}{fm}$ and $a=0.54$~\AA, through every calculation.
+
+Two formulas do almost all the work.
+
+\paragraph{A body displaced as a whole.} \stE\ For a sphere of uniform density $\rho$ and radius $R$ superposed with a copy displaced by $b\ll R$,
+\begin{equation}
+\label{eq:sphere}
+E_G\simeq\frac{8\pi^2}{9}\,G\rho^2R^3b^2 ,
+\end{equation}
+the small-displacement limit of Penrose's closed form~\cite{penrose1996}. Smearing a density that is already uniform on the scale $a$ leaves it uniform, so for bodies uniform on that scale, nuclear-density matter above all, the parameter drops out. The density enters squared, which is why matter at $\SI{4e17}{kg\,m^{-3}}$ is $10^{28}$ times ahead of rock of the same size.
+
+\paragraph{A displaced line.} \stC\ A quantized vortex in a superfluid of density $\rho$ has a core of radius $\xi$ in which the density is reduced by a fraction $f$, so the line carries a mass deficit $\lambda=f\rho\pi\xi^2$ per unit length. Modelling the core as a Gaussian of width $\xi$ and adding the smearing in quadrature, $s^2=\xi^2+a^2$, the energy of a segment of length $L$ superposed with a copy displaced by $b$ is exactly (Appendix~\ref{app:line})
+\begin{equation}
+\label{eq:line}
+E_G=2G\lambda^2L\,I(b,s),\qquad I=\tfrac12\big[\gamma+\ln x+E_1(x)\big],\qquad x=\frac{b^2}{4s^2},
+\end{equation}
+with $\gamma$ Euler's constant and $E_1$ the exponential integral. For $b\ll s$ this is $G\lambda^2Lb^2/4s^2$, suppressed by the square of the ratio; for $b\gg s$ it is $2G\lambda^2L[\ln(b/2s)+\gamma/2]$, the logarithm of two parallel line masses. When a whole array of lines is displaced by more than their spacing the difference field is screened beyond the spacing, and $b$ is capped there.
+
+\section{Before the hot Big Bang: the first reduction}
+\label{sec:inflation}
+
+\stC\ Zizzi modelled the inflationary universe as a register of qubits on de~Sitter horizons: at the $n$-th Planck time $t_n=(n+1)t_P$ the horizon has $(n+1)^2$ Planck areas and as many qubits, with level energy $E_n=E_P/(n+1)$~\cite{zizzi1999}. In a second paper she read the end of inflation, placed at $n=10^9$, as the first objective reduction in Penrose's sense, a cosmic conscious event, and compared the number with the $10^9$ tubulins of an early Orch~OR estimate~\cite{zizzi2000}. Inflation ends in reheating, which is the beginning of the hot Big Bang; in this picture the first reduction precedes it.
+
+\stE\ The arithmetic can be checked, and it holds with three corrections. Since $E_nt_n=E_Pt_P=\hbar$ at every step, the Penrose relation~\eqref{eq:tau} is satisfied identically and does not single out any step; the choice $n=10^9$ is fixed instead by requiring that the history decohere before its entropy exceeds what is observed. At $n=10^9$ the time is $5.4\times10^{-35}$~s and the level energy $E_P/10^9=1.2\times10^{10}$~GeV, equivalent to $1.4\times10^{23}$~K; the $10^{11}$~GeV printed beside it is eight times too large, though the temperature printed with it is right. And $10^9$ is the index of the step, whose register holds $(10^9)^2=10^{18}$ qubits, so the coincidence with a tubulin count is between an index and a count. With these corrections the proposal stands as a number: the first reduction, if there was one, took $5\times10^{-35}$~s at $10^{10}$~GeV. Everything since has been slower.
+
+\section{What reduces in the present universe}
+\label{sec:now}
+
+\paragraph{Isolation is not the route.} \stE\ A figure of some thirty million years circulates for a lone ``electron'' in deep space to reach the threshold. It belongs to a nucleon: a nucleon smeared over $a=\SI{1}{fm}$ and fully separated from its copy has $E_G=Gm_N^2/\sqrt\pi a$ and $\tau=1.0\times10^{15}$~s, $3.2\times10^7$ years. An electron takes $(m_N/m_e)^2=3.4\times10^6$ times longer; at the Gran Sasso bound even the nucleon takes $1.7\times10^{12}$ years. The particle that owns the long time is also the one the microwave background leaves alone: a free electron Thomson-scatters one of its $411$ photons per cubic centimetre every $3{,}900$ years, a free proton once in $1.3\times10^{10}$ years~\cite{rybicki1979}. Crystals do not help either. They protect the coherence of spins for seconds to hours, but a superposition of two spin states displaces no mass, $E_G=0$, and gravity never acts on it.
+
+\paragraph{Mass and density are.} \stC\ What reduces quickly is what is heavy and displaced as a whole. Table~\ref{tab:ladder} collects the reduction times this paper uses, in the order of the title. A nanometre of colour--flavour-locked strange quark matter, at $\SI{4.1e17}{kg\,m^{-3}}$, displaced as a whole by a picometre reduces by Eq.~\eqref{eq:sphere} in a nanosecond on either value of $a$; the zero-point superposition of its lowest breathing mode, which moves a shell of mass with amplitude $\sqrt{\hbar/2M\omega}\sim10^{-22}$~m, takes seventeen years. A phonon is light; a displacement is heavy. The same holds in microtubules, which is the strongest objection to reading a coherent vibration of tubulin as an Orch~OR event. A carbonaceous dust grain of $70$~nm in a cold cloud, with $10^{14}$ carbon nuclei, displaced by more than $a$, reduces in $71$~ms at $a=\SI{1}{fm}$ and in an hour at the Gran Sasso bound.
+
+\begin{table}[t]
+\centering\small
+\caption{Di\'osi--Penrose reduction times from the end of inflation to the present, on the two readings of the smearing length. An entry spanning both columns holds on either reading: the smearing drops out (uniform bodies), changes only a logarithm (lines displaced far past their spacing), or does not enter (the inflationary register).}
+\label{tab:ladder}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Superposition & $\tau$, $a=\SI{1}{fm}$ & $\tau$, $a=0.54$~\AA \\
+\midrule
+end of inflation, Zizzi's register at step $10^9$ ($10^{18}$ qubits) & \multicolumn{2}{c}{$5.4\times10^{-35}$~s} \\
+a Vela glitch, against no glitch (Section~\ref{sec:glitches}) & \multicolumn{2}{c}{$3\times10^{-22}$ to $6\times10^{-18}$~s} \\
+$1$~nm of strange matter displaced by $\SI{1}{pm}$ & \multicolumn{2}{c}{$1.1\times10^{-9}$~s} \\
+Orch~OR: $2\times10^{10}$ tubulins, by construction~\cite{hameroff2014} & $25$~ms & argued excluded~\cite{derakhshani2022} \\
+$270$~m of one vortex hopping one $50$~fm site & $25$~ms & $2.8\times10^{5}$~s \\
+$70$~nm dust grain displaced as a whole & $71$~ms & $3.8\times10^{3}$~s \\
+$1$~nm of vortex hopping one site (one tunnelling event) & $210$~yr & $2.4\times10^{9}$~yr \\
+zero-point breathing mode of the $1$~nm nugget & \multicolumn{2}{c}{$17$~yr} \\
+one nucleon, separated from its copy & $3.2\times10^{7}$~yr & $1.7\times10^{12}$~yr \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Dead stars and their vortices}
+\label{sec:vortices}
+
+\stE\ A neutron star older than a few hundred thousand years has cooled below the pairing gap of its neutrons, and its interior is a superfluid threaded by quantized vortices, $n_v=2\Omega/\kappa$ of them per unit area, with $\kappa=h/2m_n$ the quantum of circulation: $7\times10^{8}$ per square metre in the Vela pulsar, $38$~\textmu m apart, $3\times10^{17}$ in all. In the inner crust the vortices pin to the nuclei of the lattice with energies of order an MeV per nucleus~\cite{epstein1988}, and as the star spins down they move outward by creeping from site to site, through thermal activation or quantum tunnelling~\cite{link1993}; in stars older than about $10^6$ years the creep is by tunnelling~\cite{larson1999}. A glitch, the sudden spin-up of the crust, is the release of a large number of pinned vortices at once, transferring the angular momentum of the superfluid to the crust~\cite{anderson1975}.
+
+\paragraph{What a vortex weighs.} \stC\ For Eq.~\eqref{eq:line} we need the mass deficit of a vortex. At the base of the inner crust the free-neutron density is about $\rho=\SI{e17}{kg\,m^{-3}}$ and the core radius $\xi\approx\SI{10}{fm}$. The Bernoulli dip of the circulating flow alone, $\kappa^2/8\pi^2\xi^2c_s^2$ at the core edge with $c_s=v_F/\sqrt3=\SI{4.4e7}{m\,s^{-1}}$, is $2.6\times10^{-3}$ of the density, and the halo it carries outward adds a logarithm, so we take $f=10^{-2}$, with a range $10^{-3}$ to $10^{-1}$. Then $\lambda=3.1\times10^{-13}$~kg per metre of vortex. Every time below scales as $f^{-2}\rho^{-2}$; the figures show the range.
+
+\paragraph{One hop.} \stC\ A segment of length $L$ superposed across two pinning sites $\ell=\SI{50}{fm}$ apart has, by Eq.~\eqref{eq:line} at $a=\SI{1}{fm}$, $E_G=L\times1.6\times10^{-35}$~J\,m$^{-1}$. The length that reduces in $25$~ms is $270$~m. This is the point of contact with Orch~OR. A $25$~ms reduction there requires $2\times10^{10}$ tubulins held coherently across some twenty thousand neurons~\cite{hameroff2014}; here it requires a fraction of one vortex, which is already a single macroscopic quantum object, its circulation quantized along its whole length. But a single tunnelling event moves a segment of nanometres, not hundreds of metres, and a nanometre would take two centuries to reduce while the hop itself takes a femtosecond. No individual creep hop is ended by gravity. At the Gran Sasso bound the hop is a thousand times shorter than the smearing, Eq.~\eqref{eq:line} is suppressed by $(\ell/2s)^2$, and the length needed for $25$~ms is $3\times10^9$~m. Whether gravity plays any part in a neutron star therefore depends on how much vortex line moves together, and the star has one way of moving a great deal of it at once.
+
+\section{Pulsar glitches as mass displacements}
+\label{sec:glitches}
+
+\paragraph{What is observed.} \stE\ The Vela pulsar spins $11.2$ times a second and glitches about every three years, with $\Delta\nu/\nu\sim10^{-6}$~\cite{link1999}. The glitch of 12 December 2016, $\Delta\nu/\nu=1.431\times10^{-6}$, was the first observed pulse by pulse: the pulse shape changed in the pulses around the event~\cite{palfreyman2018}, the rise took less than $12.6$~s at $90$ per cent confidence, the spin overshot and then relaxed quickly, and the star slowed just before the event~\cite{ashton2019}. The angular momentum Vela's glitches deliver requires a superfluid reservoir holding at least $1.4$ per cent of the moment of inertia~\cite{link1999}, and more once the entrainment of crustal neutrons by the lattice is included~\cite{andersson2012,chamel2013}. Across the population, $543$ glitches in $178$ pulsars had been catalogued by the end of 2018~\cite{basu2022}. Glitch sizes within a pulsar follow power laws and waiting times are mostly exponential, the statistics of an avalanche process in a self-organized critical state, with Vela and PSR~J0537$-$6910 quasi-periodic exceptions~\cite{melatos2008}; simulations reproduce scale-invariant avalanches once vortices can knock their neighbours off their pins~\cite{warszawski2013}. A two-dimensional hydrodynamic model in which the free and pinned vorticity of the crust are coupled by a nonlinear pinning law finds two regimes, large quasi-periodic glitches or smaller irregular ones depending on the rates of pinning and diffusion, and in both the glitches are chaotic, predictable neither in time nor in size~\cite{perkins2026}.
+
+\paragraph{What moves.} \stC\ If the reservoir holds a fraction $I_s/I$ between $1.4$ and $7$ per cent, the 2016 glitch slowed it by $\Delta\Omega_s=(I_c/I_s)\Delta\Omega_c=1.3\times10^{-3}$ to $7.1\times10^{-3}$~rad\,s$^{-1}$. Every vortex in the crust then moves outward, by $R\,\Delta\Omega_s/2\Omega=0.11$ to $0.60$~m at the surface, three thousand to sixteen thousand times its spacing; the vorticity released is that of $6\times10^{12}$ to $3\times10^{13}$ vortices. Vela's inner crust, taken $\SI{1}{km}$ thick in a star of $R=\SI{12}{km}$, holds $1.2\times10^{21}$~m of vortex line. If all of it moves its fraction of a metre, that is the length displaced; if instead a minority carries the whole angular momentum across the thickness of the crust, the length is $10^{17}$ to $5\times10^{17}$~m. A glitch moves between $10^{17}$ and $10^{21}$ metres of vortex line, each element by far more than the vortex spacing, in less than $12.6$~s.
+
+\paragraph{A glitch is never in superposition.} \stC\ With $b$ capped at the spacing, Eq.~\eqref{eq:line} gives the energy of the two alternatives ``glitch'' and ``no glitch'', and Eq.~\eqref{eq:tau} the time in which a superposition of them would end: $3\times10^{-22}$ to $6\times10^{-18}$~s, on either value of $a$, since the displacement is far larger than either smearing (Figure~\ref{fig:glitch}). That is eighteen to twenty-two orders of magnitude inside the observed rise, and faster than an unpinned vortex, moving at a speed of order the released lag velocity, $\sim\SI{100}{m\,s^{-1}}$, crosses a single pinning site, which takes $5\times10^{-16}$~s. The crust itself is decided faster still: by Eq.~\eqref{eq:sphere} a kilometre of it at $\SI{e17}{kg\,m^{-3}}$ whose two alternatives differ by more than $6\times10^{-13}$~m, a hundredth of a lattice spacing, reduces within one Planck time. No starquake can be in superposition either.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_glitch.png}
+\caption{The Di\'osi--Penrose time, Eq.~\eqref{eq:line}, against the length of vortex line displaced coherently. Blue: one pinning-site hop of $50$~fm at $a=\SI{1}{fm}$; yellow: the same at $a=0.54$~\AA; orange: an array moved past its spacing, as in a glitch, on either reading. Bands span $f=10^{-3}$ to $10^{-1}$. The shaded column is the vortex line moved in the 2016 Vela glitch.}
+\label{fig:glitch}
+\end{figure}
+
+\paragraph{The counterpart to orchestration.} \stC\ This is the sense in which a glitch is a large-scale physical counterpart of the orchestrated displacements Orch~OR places in tubulin. In both, a threshold-activated collective process in a structured medium moves mass coherently from one configuration to another: there, conformations of tubulin gated by microtubule dynamics; here, vortices gated by a pinning landscape, the Magnus force and knock-on between neighbours. Measured in Penrose's currency the glitch is enormous. Its energy $E_G$ is that of $4\times10^{15}$ to $8\times10^{19}$ gamma-period reductions, delivered in under $12.6$~s.
+
+The analogy also breaks at a precise point, and the break is the result. Orch~OR needs a superposition to persist until it reaches threshold, so its theory is a theory of sustained coherence. A glitch cannot persist in superposition for even a femtosecond. If the avalanche begins with a quantum event, as creep in old stars does, then the moment at which the branch ``avalanche'' and the branch ``no avalanche'' differ by about $10^{16}$~m of line moved one site, at $a=\SI{1}{fm}$, is the moment at which gravity, if anything, decides between them, within the time of one hop. Everything after is classical. And because glitch dynamics are chaotic~\cite{perkins2026}, the outcome of that decision sets the time and the size of the glitch that radio telescopes see. In this reading the arrival times of pulses from a glitching pulsar are a record, written into the sky, of where in a star gravity chose.
+
+\paragraph{What could prevent it.} \stC\ Gravity decides only if nothing decides first. A vortex segment superposed across two sites couples to the phonons of the lattice, to Kelvin waves on the line and to the electrons of the crust, and if any of these resolves the superposition before $E_G$ reaches $\hbar/t$, the environment chooses and gravity does not. We know of no calculation of the decoherence time of a pinned vortex's position, and this is the first open question of the paper.
+
+\section{The census}
+\label{sec:census}
+
+\paragraph{A floor that needs no convention.} \stC\ Counting each creep hop as a reduction would be a convention, and Section~\ref{sec:vortices} showed it is a wrong one: a single hop is not ended by gravity. A better count follows from the creep rate alone. As a star spins down its vortex array must thin; every line drifts outward at $v_r=s|\dot\Omega|/2\Omega$ at cylindrical radius $s$, and the product of line length and pinning-site hops is produced at a rate which over the whole star is
+\begin{equation}
+\label{eq:HL}
+H_L=\frac{\pi^2R^4|\dot\Omega|}{4\kappa\ell}
+\end{equation}
+(Appendix~\ref{app:floor}); we keep only the part in the crust. If all the creep of a time $t$ were one coherent superposition of ``moved'' and ``not moved'', its energy would be $E_1H_Lt$, with $E_1$ the energy per unit length of one hop, and it would reduce when $E_1H_Lt^2=\hbar$. So if the superpositions of creep live longer than
+\begin{equation}
+\label{eq:floor}
+t_*=\frac1{f_*},\qquad f_*=\sqrt{\frac{E_1H_L}{\hbar}},
+\end{equation}
+gravity ends them at least $f_*$ times a second; splitting the star into $N$ independent patches raises the count to $\sqrt N f_*$ and lengthens the coherence each needs. If they live less than $t_*$, gravity never acts on creep. For a dead star of period $5$~s and characteristic age $10^9$~years, $f_*=2\times10^{9}$~s$^{-1}$ at $a=\SI{1}{fm}$, requiring coherence for half a nanosecond, and $6\times10^{5}$~s$^{-1}$ at the Gran Sasso bound, requiring $1.6$~\textmu s. For Vela the floors are $5\times10^{12}$ and $1.4\times10^{9}$.
+
+\paragraph{The count.} \stC\ The Milky Way holds $10^8$ to $10^9$ neutron stars~\cite{sartore2010}; scaling with stellar mass, the observable universe holds $10^{19}$ to $10^{20}$, almost all of them old. With $10^{19}$, the creep floor gives $2\times10^{28}$ reductions a second at $a=\SI{1}{fm}$ and $6\times10^{24}$ at the Gran Sasso bound. Against them, $8.2\times10^9$ people at $40$ conscious moments a second make $3.3\times10^{11}$~\cite{hameroff2014}. The dead stars are ahead by $6\times10^{16}$, or $4\times10^{17}$ with $7\times10^{19}$ stars, on Penrose's smearing, and by $2\times10^{13}$ at the Gran Sasso bound (Table~\ref{tab:census}, Figure~\ref{fig:census}). The hundred million billion of the title is this ratio on the first reading. Other populations, cold dust grains and, if strange matter is stable, nuggets of it ejected from neutron-star mergers~\cite{bauswein2009,abbott2023}, give far larger counts of brief, isolated reductions; they are included for completeness.
+
+\begin{table}[t]
+\centering\small
+\caption{Reductions per second in the observable universe. Neutron stars: $10^{19}$ at the creep floor of Eq.~\eqref{eq:floor}. Grains: $7.5\times10^{55}$ carbonaceous grains of $70$~nm in shielded cold cores, at the rates of Table~\ref{tab:ladder}. Nuggets: $10^{16}$ neutron-star mergers each ejecting $10^{-3}M_\odot$ of strange matter fragmented to $0.1$~nm, if strange matter is stable; otherwise zero.}
+\label{tab:census}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Population & total (s$^{-1}$) & $\times$ humanity & status \\
+\midrule
+all human brains, $40$~Hz & $3.3\times10^{11}$ & $1$ & \stP \\
+dead stars, creep floor, $a=0.54$~\AA & $6\times10^{24}$ & $2\times10^{13}$ & \stC \\
+dead stars, creep floor, $a=\SI{1}{fm}$ & $2\times10^{28}$ & $6\times10^{16}$ & \stC \\
+cold dust grains, $a=0.54$~\AA\ / $\SI{1}{fm}$ & $2\times10^{52}$ / $10^{57}$ & $6\times10^{40}$ / $3\times10^{45}$ & \stC \\
+strange-matter nuggets, if stable & $10^{59}$ & $3\times10^{47}$ & \stC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_census.png}
+\caption{The census of Table~\ref{tab:census}. Hatched bars are the reading less favourable to the population; the dashed line is all human brains.}
+\label{fig:census}
+\end{figure}
+
+\paragraph{What the count cannot count.} \stP\ The census counts reductions, not thoughts. In Orch~OR an unorchestrated reduction is proto-experience, random and without structure, and all the content of the theory is in the orchestration that gathers reductions into a sequence~\cite{hameroff2014}. By that standard a strange-matter nugget, with the largest count, is blind: its gap of tens of MeV admits nothing from outside, and nothing it does is recorded anywhere. A dust grain is brief and alone. A neutron star is the only entry with a memory, the configuration of its vortex array, a coupling through its crust, and a boundary through which the rest of the universe can read it: a magnetosphere, a beam, and a timing kept to nanoseconds. If any of the count is anyone's experience it is there, and the glitch is its largest event.
+
+\section{What would test it}
+\label{sec:tests}
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The smearing length.} Underground searches for collapse radiation bound $a$ from below~\cite{donadi2021}. Each increase lowers the creep floor, which goes as $1/a$ once the hop is shorter than the smearing, but leaves the glitch result untouched, since a glitch moves lines far past any allowed $a$.
+\item \emph{Neutron-star heating.} Collapse dynamics heat matter, and the equilibrium temperatures of old neutron stars already bound the parameters of collapse models, including the DP model~\cite{tilloy2019}. Whether the heating that accompanies the reductions counted here is consistent with the observed temperatures of old stars is a check we have not made, and it could rule the creep floor out.
+\item \emph{The decoherence of a pinned vortex.} A calculation of how fast the lattice, Kelvin waves and electrons resolve a vortex segment superposed across two sites would decide whether the creep floor of Section~\ref{sec:census} is a count or zero, and whether a glitch's trigger is decided by gravity or by the crust.
+\item \emph{Glitch microphysics.} The rise, the overshoot and the pre-glitch slowdown of the 2016 event~\cite{ashton2019} constrain the coupling between the superfluid and the crust. A trigger that is purely thermal and classical in young pulsars, as hydrodynamic models allow~\cite{perkins2026}, would leave the argument to old stars, where creep is quantum.
+\item \emph{The identification itself.} That a reduction is a moment of experience is a postulate~\stP. Nothing in astrophysics can test it, and we have not tried.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Taken at their word, Penrose's criterion and the Orch~OR identification put the first moment of experience at the end of inflation, $5\times10^{-35}$~s after the beginning, and put most of the present universe's in dead stars. The route there is not isolation but displaced mass, and the medium is the vortex: a single macroscopic quantum object of which $270$~m, hopping one site, would reduce in a gamma period. Individual creep hops are too small for gravity, a glitch is too large to be in superposition at all, and between those two limits lies a floor: if gravity ends the creep of old stars at all, it does so at least $10^{9}$ times a second in each of them, $6\times10^{16}$ to $4\times10^{17}$ times the rate of every human brain on Penrose's smearing and $2\times10^{13}$ at the experimental bound. A pulsar glitch is where this becomes visible. It is a coherent displacement of mass on a scale tubulin cannot approach, its trigger is the one place in it where a superposition can live long enough to be decided, and chaos carries that decision into the timing of pulses we record. Whether any of it is a mind depends on orchestration, which no count reaches, and on the decoherence of a pinned vortex, which no one has yet computed.
+
+\appendix
+
+\section{The energy of a displaced line}
+\label{app:line}
+
+For lines parallel to $z$ the self-energy per unit length of a planar density $\Delta\rho(\mathbf x)$ is $\tfrac12G\int|\Delta\tilde\rho(\mathbf k)|^2(4\pi/k^2)\,\dd^2k/(2\pi)^2$, the two-dimensional form of Eq.~\eqref{eq:tau}. A Gaussian line of width $s$ has $\tilde\rho=\lambda\ee^{-k^2s^2/2}$, and the difference of two such lines a distance $b$ apart has $|\Delta\tilde\rho|^2=2\lambda^2\ee^{-k^2s^2}(1-\cos\mathbf k\cdot\mathbf b)$. Averaging over the direction of $\mathbf k$ replaces the cosine by $J_0(kb)$, and
+\begin{equation*}
+\frac{E_G}{L}=2G\lambda^2\int_0^\infty\big(1-J_0(kb)\big)\,\ee^{-k^2s^2}\,\frac{\dd k}{k}=G\lambda^2\big[\gamma+\ln x+E_1(x)\big],\qquad x=\frac{b^2}{4s^2},
+\end{equation*}
+which is Eq.~\eqref{eq:line}; we have checked it against numerical quadrature for $b/s$ from $0.3$ to $40$. Smearing each nucleon by a Gaussian of width $a$ convolves the core profile with it, so the widths add in quadrature. For $b\gg s$ the bracket is $2\ln(b/2s)+\gamma$; differentiating in $b$ gives $2G\lambda^2/b$, the attraction between two line masses per unit length, as it should.
+
+\section{The creep rate and the floor}
+\label{app:floor}
+
+With $n_v=2\Omega/\kappa$ lines per unit area, each at cylindrical radius $s$ of length $2\sqrt{R^2-s^2}$ inside the star, and the outward drift $v_r=s|\dot\Omega|/2\Omega$ that the thinning of the array requires, the rate of line length times hops of length $\ell$ is
+\begin{equation*}
+H_L=\int_0^R\frac{2\Omega}{\kappa}\,2\sqrt{R^2-s^2}\,\frac{s|\dot\Omega|}{2\Omega\,\ell}\,2\pi s\,\dd s=\frac{4\pi R^4|\dot\Omega|}{\kappa\ell}\int_0^1u^2\sqrt{1-u^2}\,\dd u=\frac{\pi^2R^4|\dot\Omega|}{4\kappa\ell}.
+\end{equation*}
+It is independent of $\Omega$: a slower star has fewer lines and each must move further. Restricting the line length to the crust shell gives the $H_L$ used in Section~\ref{sec:census}: $1.5\times10^{26}$~m\,s$^{-1}$ for Vela and $3.0\times10^{19}$~m\,s$^{-1}$ for the dead star, whose spin-down is $|\dot\Omega|=\Omega/2\tau_c$. The floor~\eqref{eq:floor} needs each length element to hop at most once in $t_*$; in the dead star an element hops about once a second and $t_*$ is half a nanosecond.
+
+\paragraph{Parameters.} $\rho=\SI{e17}{kg\,m^{-3}}$, $\xi=\SI{10}{fm}$, $f=10^{-2}$ ($10^{-3}$ to $10^{-1}$), $\ell=\SI{50}{fm}$, $R=\SI{12}{km}$, crust thickness $\SI{1}{km}$, $I=\SI{e38}{kg\,m^2}$, $\kappa=h/2m_n=\SI{1.98e-7}{m^2\,s^{-1}}$. Vela: $\nu=\SI{11.19}{Hz}$, $\dot\nu=\SI{-1.557e-11}{Hz\,s^{-1}}$, $\Delta\nu/\nu=1.431\times10^{-6}$. Dead star: $P=\SI{5}{s}$, $\tau_c=10^9$~years.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{penrose1996} R.~Penrose, On gravity's role in quantum state reduction, \emph{Gen.\ Relativ.\ Gravit.} \textbf{28}, 581--600 (1996).
+\bibitem{diosi1987} L.~Di\'osi, A universal master equation for the gravitational violation of quantum mechanics, \emph{Phys.\ Lett.\ A} \textbf{120}, 377--381 (1987).
+\bibitem{hameroff2014} S.~Hameroff and R.~Penrose, Consciousness in the universe: a review of the `Orch OR' theory, \emph{Phys.\ Life Rev.} \textbf{11}, 39--78 (2014).
+\bibitem{donadi2021} S.~Donadi, K.~Piscicchia, C.~Curceanu, L.~Di\'osi, M.~Laubenstein and A.~Bassi, Underground test of gravity-related wave function collapse, \emph{Nat.\ Phys.} \textbf{17}, 74--78 (2021).
+\bibitem{derakhshani2022} M.~Derakhshani, L.~Di\'osi, M.~Laubenstein, K.~Piscicchia and C.~Curceanu, At the crossroad of the search for spontaneous radiation and the Orch OR consciousness theory, \emph{Phys.\ Life Rev.} \textbf{42} (2022).
+\bibitem{zizzi1999} P.~A.~Zizzi, Holography, quantum geometry, and quantum information theory, \emph{Entropy} \textbf{2}, 39--69 (2000); arXiv:gr-qc/9907063.
+\bibitem{zizzi2000} P.~A.~Zizzi, Emergent consciousness: from the early universe to our mind, arXiv:gr-qc/0007006 (2000).
+\bibitem{rybicki1979} G.~B.~Rybicki and A.~P.~Lightman, \emph{Radiative Processes in Astrophysics} (Wiley, 1979).
+\bibitem{epstein1988} R.~I.~Epstein and G.~Baym, Vortex pinning in neutron stars, \emph{Astrophys.\ J.} \textbf{328}, 680--690 (1988).
+\bibitem{link1993} B.~Link, R.~I.~Epstein and G.~Baym, Superfluid vortex creep and rotational dynamics of neutron stars, \emph{Astrophys.\ J.} \textbf{403}, 285--302 (1993).
+\bibitem{larson1999} M.~B.~Larson and B.~Link, Superfluid friction and late-time thermal evolution of neutron stars, \emph{Astrophys.\ J.} \textbf{521}, 271--280 (1999).
+\bibitem{anderson1975} P.~W.~Anderson and N.~Itoh, Pulsar glitches and restlessness as a hard superfluidity phenomenon, \emph{Nature} \textbf{256}, 25--27 (1975).
+\bibitem{palfreyman2018} J.~Palfreyman, J.~M.~Dickey, A.~Hotan, S.~Ellingsen and W.~van~Straten, Alteration of the magnetosphere of the Vela pulsar during a glitch, \emph{Nature} \textbf{556}, 219--222 (2018).
+\bibitem{ashton2019} G.~Ashton, P.~D.~Lasky, V.~Graber and J.~Palfreyman, Rotational evolution of the Vela pulsar during the 2016 glitch, \emph{Nat.\ Astron.} \textbf{3}, 1143--1148 (2019).
+\bibitem{link1999} B.~Link, R.~I.~Epstein and J.~M.~Lattimer, Pulsar constraints on neutron star structure and equation of state, \emph{Phys.\ Rev.\ Lett.} \textbf{83}, 3362--3365 (1999).
+\bibitem{andersson2012} N.~Andersson, K.~Glampedakis, W.~C.~G.~Ho and C.~M.~Espinoza, Pulsar glitches: the crust is not enough, \emph{Phys.\ Rev.\ Lett.} \textbf{109}, 241103 (2012).
+\bibitem{chamel2013} N.~Chamel, Crustal entrainment and pulsar glitches, \emph{Phys.\ Rev.\ Lett.} \textbf{110}, 011101 (2013).
+\bibitem{basu2022} A.~Basu et al., The Jodrell Bank glitch catalogue: 106 new rotational glitches in 70 pulsars, \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} (2022); arXiv:2111.06835.
+\bibitem{melatos2008} A.~Melatos, C.~Peralta and J.~S.~B.~Wyithe, Avalanche dynamics of radio pulsar glitches, \emph{Astrophys.\ J.} \textbf{672}, 1103--1118 (2008).
+\bibitem{warszawski2013} L.~Warszawski and A.~Melatos, Knock-on processes in superfluid vortex avalanches and pulsar glitch statistics, \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{428}, 1911--1926 (2013).
+\bibitem{perkins2026} C.~Perkins, T.~Wood and A.~Igoshev, Superfluid hydrodynamic model for glitches in neutron star crusts, arXiv:2612.02115 (2026).
+\bibitem{sartore2010} N.~Sartore, E.~Ripamonti, A.~Treves and R.~Turolla, Galactic neutron stars I. Space and velocity distributions in the disk and in the halo, \emph{Astron.\ Astrophys.} \textbf{510}, A23 (2010).
+\bibitem{bauswein2009} A.~Bauswein, H.-T.~Janka, R.~Oechslin, G.~Pagliara, I.~Sagert, J.~Schaffner-Bielich, M.~M.~Hohle and R.~Neuh\"auser, Mass ejection by strange star mergers and observational implications, \emph{Phys.\ Rev.\ Lett.} \textbf{103}, 011101 (2009).
+\bibitem{abbott2023} R.~Abbott et al.\ (LIGO, Virgo and KAGRA Collaborations), Population of merging compact binaries inferred using gravitational waves through GWTC-3, \emph{Phys.\ Rev.\ X} \textbf{13}, 011048 (2023).
+\bibitem{tilloy2019} A.~Tilloy and T.~M.~Stace, Neutron star heating constraints on wave-function collapse models, \emph{Phys.\ Rev.\ Lett.} \textbf{123}, 080402 (2019).
+\end{thebibliography}
+
+\end{document}
