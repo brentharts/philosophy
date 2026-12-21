@@ -26,8 +26,8 @@
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\ee}{\mathrm{e}}
 
-\title{\textbf{The Quantum Minds of Dead Stars}\\[4pt]
-\Large Pulsar Glitches, Vortex Creep and a Di\'osi--Penrose Census\\ from the End of Inflation to Now}
+\title{\textbf{A Glitch Cannot Be in Superposition}\\[4pt]
+\Large Gravitational State Reduction in Neutron-Star Vortices}
 \author{Brent Hartshorn}
 \date{December 2026}
 
@@ -120,7 +120,14 @@ one nucleon, separated from its copy & $3.2\times10^{7}$~yr & $1.7\times10^{12}$
 \section{Dead stars and their vortices}
 \label{sec:vortices}
 
-\stE\ A neutron star older than a few hundred thousand years has cooled below the pairing gap of its neutrons, and its interior is a superfluid threaded by quantized vortices, $n_v=2\Omega/\kappa$ of them per unit area, with $\kappa=h/2m_n$ the quantum of circulation: $7\times10^{8}$ per square metre in the Vela pulsar, $38$~\textmu m apart, $3\times10^{17}$ in all. In the inner crust the vortices pin to the nuclei of the lattice with energies of order an MeV per nucleus~\cite{epstein1988}, and as the star spins down they move outward by creeping from site to site, through thermal activation or quantum tunnelling~\cite{link1993}; in stars older than about $10^6$ years the creep is by tunnelling~\cite{larson1999}. A glitch, the sudden spin-up of the crust, is the release of a large number of pinned vortices at once, transferring the angular momentum of the superfluid to the crust~\cite{anderson1975}.
+\stE\ A neutron star older than a few hundred thousand years has cooled below the pairing gap of its neutrons, and its interior is a superfluid threaded by quantized vortices, $n_v=2\Omega/\kappa$ of them per unit area, with $\kappa=h/2m_n$ the quantum of circulation: $7\times10^{8}$ per square metre in the Vela pulsar, $38$~\textmu m apart, $3\times10^{17}$ in all (Figure~\ref{fig:scales}). In the inner crust the vortices pin to the nuclei of the lattice with energies of order an MeV per nucleus~\cite{epstein1988}, and as the star spins down they move outward by creeping from site to site, through thermal activation or quantum tunnelling~\cite{link1993}; in stars older than about $10^6$ years the creep is by tunnelling~\cite{larson1999}. A glitch, the sudden spin-up of the crust, is the release of a large number of pinned vortices at once, transferring the angular momentum of the superfluid to the crust~\cite{anderson1975}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_ns_or_scales.png}
+\caption{What a reduction would look like inside a neutron star, at four scales. (a) A $12$~km star to scale: vortex lines run along the rotation axis, and in the inner crust (orange) the nuclei pin them; $33$ of $3\times10^{17}$ lines are drawn. (b) The equatorial plane across a glitch: the change in vortex density in the two-field simulation of Section~\ref{sec:sim}, scaled to Vela's 2016 glitch. A superposition of this pattern with its absence would reduce in $10^{-28}$ to $4\times10^{-27}$~s. (c) A fraction of a millimetre during the same glitch: the lattice before (filled) and after (open), every line shifted by a fraction of the $38$~\textmu m spacing. (d) $160$~fm: nuclei (brown) and one vortex core (radius $\xi=10$~fm) pinned on a nucleus, superposed with a creep hop one site over. The times in the panels follow from Eq.~\eqref{eq:line} and Eq.~\eqref{eq:bridge}.}
+\label{fig:scales}
+\end{figure}
 
 \paragraph{What a vortex weighs.} \stC\ For Eq.~\eqref{eq:line} we need the mass deficit of a vortex. At the base of the inner crust the free-neutron density is about $\rho=\SI{e17}{kg\,m^{-3}}$ and the core radius $\xi\approx\SI{10}{fm}$. The Bernoulli dip of the circulating flow alone, $\kappa^2/8\pi^2\xi^2c_s^2$ at the core edge with $c_s=v_F/\sqrt3=\SI{4.4e7}{m\,s^{-1}}$, is $2.6\times10^{-3}$ of the density, and the halo it carries outward adds a logarithm, so we take $f=10^{-2}$, with a range $10^{-3}$ to $10^{-1}$. Then $\lambda=3.1\times10^{-13}$~kg per metre of vortex. Every time below scales as $f^{-2}\rho^{-2}$; the figures show the range.
 
@@ -241,7 +248,7 @@ strange-matter nuggets, if stable & $10^{59}$ & $3\times10^{47}$ & \stC \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.88\linewidth]{fig_census.png}
-\caption{The census of Table~\ref{tab:census}. Hatched bars are the reading less favourable to the population; the dashed line is all human brains.}
+\caption{The census of Table~\ref{tab:census}. Hatched bars are $a=0.54$~\AA, the smearing length the dynamical model allows; solid bars are $a=\SI{1}{fm}$, Penrose's criterion without that dynamics. The dashed line is all human brains.}
 \label{fig:census}
 \end{figure}
 
