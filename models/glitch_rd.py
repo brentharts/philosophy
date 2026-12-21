@@ -144,7 +144,7 @@ ok("grd_tau_patch", (star["E_coarse"] > star["E_fine"]).all(),
    % ((star["E_coarse"] / star["E_fine"]).min(), (star["E_coarse"] / star["E_fine"]).max()))
 small = tau[tau.R_m == 1e-3]
 ok("grd_tau_patch", (small["tau_total"] < 0.025).all(),
-   "even a millimetre patch of the redistribution, a few hundred vortices, reduces in %.0e to %.0e s, inside Orch OR's 25 ms"
+   "on the self-similar reading, the whole pattern shrunk into the patch (which glitch_bridge.py finds the model does not support below one cell), even a millimetre patch, a few hundred vortices, reduces in %.0e to %.0e s, inside Orch OR's 25 ms"
    % (small["tau_total"].min(), small["tau_total"].max()))
 slope = np.polyfit(np.log10(R_values[3:8]), np.log10(tau[(tau.glitch == 1) & (tau.reservoir == "I_s/I = 1.4%")]
                                                     .set_index("R_m").loc[R_values[3:8], "tau_coarse"]), 1)[0]
