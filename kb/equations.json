@@ -6642,7 +6642,7 @@
       "grd_tau_patch"
     ],
     "verified": [
-      "across 19 simulated glitches of size 0.006 to 0.040, in both regimes and at every resolution, E_G / S^2 varies by a factor 12 and falls with size as S^-1.03: smaller glitches are, if anything, relatively more concentrated, so rescaling a pattern of size ~0.02 to Vela's 1e-4 at fixed shape, if anything, overestimates the time. The sizes span a factor 7; the rescaling spans two and a half decades, and that extrapolation is the bridge's largest assumption"
+      "across 23 simulated glitches of size 0.006 to 0.054, in four parameter sets and at every resolution, E_G / S^2 varies by a factor 57 and falls with size as S^-1.19: smaller glitches are, if anything, relatively more concentrated, so rescaling a pattern of size ~0.02 to Vela's 1e-4 at fixed shape, if anything, overestimates the time. The sizes span a factor 9; the rescaling spans two and a half decades, and that extrapolation is the bridge's largest assumption"
     ]
   },
   {
