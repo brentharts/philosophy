@@ -38,7 +38,7 @@ for key, col, lab in specs:
 ax.axvspan(m["L_glitch_lo"], m["L_glitch_hi"], color=SERIES[1], alpha=0.08, lw=0)
 ax.text(np.sqrt(m["L_glitch_lo"] * m["L_glitch_hi"]), 1e-32, "line moved in a\nVela glitch", ha="center", fontsize=8.5, color=SERIES[1])
 ax.plot([m["L_gamma"]], [m["t_gamma"]], "o", ms=7, mfc="white", mew=2, color=SERIES[0], zorder=5)
-ax.annotate(f"{m['L_gamma']:.0f} m of one vortex", (m["L_gamma"], m["t_gamma"]), xytext=(-8, -22), textcoords="offset points",
+ax.annotate(f"{round(m['L_gamma'], -1):.0f} m of one vortex", (m["L_gamma"], m["t_gamma"]), xytext=(-8, -22), textcoords="offset points",
             ha="right", fontsize=8.5, color=SERIES[0])
 ax.plot([1e-9], [np.interp(np.log10(1e-9), np.log10(L), t["hop_a = 1 fm_mid"])], "o", ms=6, color=SERIES[0], zorder=5)
 ax.annotate("1 nm: one tunnelling event", (1e-9, np.interp(np.log10(1e-9), np.log10(L), t["hop_a = 1 fm_mid"])),
