@@ -37,6 +37,12 @@ Runs (vo_vela, default parameters, snapshots every 2/Omega_0):
     python3 $VO_VELA_REPO/scripts/crust_vorticity_rd.py --run default --nr 32 --nphi 64 --snap-every 2 --outdir $VO_RUNS/res
     python3 $VO_VELA_REPO/scripts/crust_vorticity_rd.py --run default --nr 128 --nphi 256 --snap-every 2 --outdir $VO_RUNS/res
     python3 $VO_VELA_REPO/scripts/crust_vorticity_rd.py --run default --seed 7 --snap-every 2 --outdir $VO_RUNS/res_seed
+    python3 $VO_VELA_REPO/scripts/crust_vorticity_rd.py --run regime2 --snap-every 2 --outdir $VO_RUNS/results
+    python3 $VO_VELA_REPO/scripts/crust_vorticity_rd.py --run regime3 --snap-every 2 --outdir $VO_RUNS/amp
+    python3 $VO_VELA_REPO/scripts/crust_vorticity_rd.py --run large --snap-every 2 --outdir $VO_RUNS/amp
+
+Smaller glitches could not be had from the model: lowering the critical lag (--v-crit 0.025 or 0.0125) sends it into
+continuous unpinning, and the "large" preset's glitches are no smaller than regime II's.
 
     python3 models/glitch_bridge.py           # checks, calculations/glitch_bridge_*.csv, kb
 """
@@ -163,6 +169,8 @@ RUNSETS = [  # label, directory, tag
     ("32x64", RUNS / "res", "default_nr32"),
     ("128x256", RUNS / "res", "default_nr128"),
     ("regime II, 64x128", RUNS / "results", "regime2_nr64"),      # amplitude test only
+    ("regime III, 64x128", RUNS / "amp", "regime3_nr64"),          # amplitude test only
+    ("large preset, 64x128", RUNS / "amp", "large_nr64"),          # amplitude test only
 ]
 phys = dict(R=R_star, L=dR, rho=gor.rho_n, xi=gor.xi, Omega=Om)
 
@@ -260,7 +268,7 @@ ok("gbr_resolution", spread_self < 2,
 res_summary = (tab[(tab.geometry == "slab")].groupby("run")
                .agg(n=("glitch", "nunique"), size_med=("size", "median"), CJ_min=("C_J", "min"), CJ_max=("C_J", "max"),
                     tau_min=("tau", "min"), tau_max=("tau", "max"), EGS2_med=("EG_over_S2", "median")))
-dft = tab[~tab.run.str.startswith("regime")]
+dft = tab[tab.run.isin(["64x128", "64x128, seed 7", "32x64", "128x256"])]
 if not missing:
     r32, r64, r128, rsd = (res_summary.loc[k] for k in ("32x64", "64x128", "128x256", "64x128, seed 7"))
     seed_fac = max(r64.EGS2_med, rsd.EGS2_med) / min(r64.EGS2_med, rsd.EGS2_med)
@@ -277,7 +285,7 @@ sl = tab[(tab.geometry == "slab") & (tab.reservoir == "I_s/I = 1.4%")]
 lo, hi = sl.EG_over_S2.min(), sl.EG_over_S2.max()
 slope_S = np.polyfit(np.log(sl["size"]), np.log(sl.EG_over_S2), 1)[0]
 ok("gbr_amplitude", hi / lo < 100,
-   "across %d simulated glitches of size %.3f to %.3f, in both regimes and at every resolution, E_G / S^2 varies by a "
+   "across %d simulated glitches of size %.3f to %.3f, in four parameter sets and at every resolution, E_G / S^2 varies by a "
    "factor %.0f and falls with size as S^%.2f: smaller glitches are, if anything, relatively more concentrated, so "
    "rescaling a pattern of size ~0.02 to Vela's 1e-4 at fixed shape, if anything, overestimates the time. The sizes span a factor "
    "%.0f; the rescaling spans two and a half decades, and that extrapolation is the bridge's largest assumption"
