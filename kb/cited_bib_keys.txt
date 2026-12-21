@@ -3,6 +3,7 @@ Donadi2021
 HameroffPenrose2014
 HartshornPhonon2026
 Penrose1996
+TilloyStace2019
 adlam-black-holes-friend
 adlam-collapse
 adlam-observing-relational
@@ -12,6 +13,7 @@ adlam-retrocausality
 ahhp-taxonomy
 almheiri-replica-2020
 anderson-itoh-1975
+andersson-2012
 araki-1976
 banks-observers
 barnum-broadcasting
@@ -45,7 +47,10 @@ kastner-symmetrization
 kastner-ti-overview
 kiefer-time
 kullback-leibler
+larson-link-1999
 link-epstein-1991
+link-epstein-baym-1993
+link-epstein-lattimer-1999
 malouf-somos4
 mostafazadeh-2002
 nariai-1951
@@ -53,15 +58,18 @@ nielsen-chuang
 page-1993
 page-entropy
 page-wootters
+palfreyman-2018
 palmer-raqm
 pearl-1988
 penington-2020
 penrose-reduction
+perkins-wood-igoshev-2026
 planck-2018
 porod-1951
 qwla-ribbons
 rovelli-partial-observables
 rybicki-lightman
+sartore-2010
 schlatter-kastner
 smith-spectre
 spectre-monotile-py
