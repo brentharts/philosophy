@@ -17,6 +17,8 @@ andersson-2012
 araki-1976
 banks-observers
 barnum-broadcasting
+bauswein-2009
+beeston-2018
 bender-boettcher-1998
 berry-dennis-2000
 bousso-hawking-1998
@@ -33,6 +35,7 @@ frauchiger-renner
 friston-2013
 gale-somos
 ginsparg-perry-1983
+gwtc3-population
 hamette-galley-frames
 hartshorn-bit-threads
 hartshorn-nariai-2026
