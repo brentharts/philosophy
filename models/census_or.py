@@ -3,7 +3,7 @@
 
 Checks and numbers for the chapter "Where It Is Happening Now" (chapters/census.tex); registers its
 equations in kb/equations.json under the prefix cor_ and writes calculations/census_table.csv for
-figures/fig_census.py.
+figures/fig_paper_census.py.
 
 The chapter recomputes, in the book's own Diosi-Penrose conventions, a set of estimates that began as a
 brainstorm: how long a lone particle in deep space takes to reach Penrose's threshold, how long it stays
@@ -301,35 +301,79 @@ ok("cor_vortex_hops", 1e22 < hops_tab["Vela (P = 89 ms, 11 kyr)"] < 1e24 and 1e1
 # ====================================================================================================
 human = 8.2e9 * 40.0
 N_ns = 1e19
-# dust: baryons in the observable universe ~1.5e53 kg; a tenth in galaxies, a tenth of that in gas, a hundredth of
-# that in dust: 1.5e49 kg.  A hundredth of the dust in cold shielded cores, a thousandth of that in 70 nm carbon grains.
-N_grains = 1.5e53 * 0.1 * 0.1 * 0.01 * 0.01 * 0.001 / Mg70
-# strangelets: ~1e16 neutron-star mergers in the observable universe over 10 Gyr, each ejecting 1e-3 Msun that is
-# strange matter if the Bodmer-Witten hypothesis holds, fragmented into 0.1 nm nuggets
-N_nuggets = 1e16 * 1e-3 * Msun / (4 / 3 * np.pi * 1e-30 * rho_cfl)
+# Volume of the observable universe today (comoving radius 46.5 Gly = 14.26 Gpc) and the critical density (h = 0.674).
+Gpc = 3.0857e25
+R_obs = 14.26 * Gpc
+V_obs = 4 / 3 * np.pi * R_obs**3                     # m^3
+V_obs_Gpc3 = V_obs / Gpc**3
+rho_crit = 1.8785e-26 * 0.674**2                      # kg m^-3
+# Dust: the measured local cosmic dust density, Omega_d = 1.11e-6 (Beeston et al. 2018, GAMA/H-ATLAS, z < 0.1).
+# Then two assumptions, each uncertain by a factor of ten either way: a hundredth of the dust in shielded cold cores,
+# and a thousandth of that in carbon grains near 70 nm.
+Omega_d = 1.11e-6
+M_dust = Omega_d * rho_crit * V_obs
+f_cold, f_size = 1e-2, 1e-3
+N_grains = M_dust * f_cold * f_size / Mg70
+N_grains_lo, N_grains_hi = N_grains / 100, N_grains * 100
+# Nuggets: binary-neutron-star mergers at the GWTC-3 rate, 10 to 1700 per Gpc^3 per year (taken constant in comoving
+# volume), for 10 Gyr; 100 per Gpc^3 per year as the central value. Each ejects up to ~1e-2 Msun (Bauswein et al. 2009
+# find zero for some strange-matter models), 1e-3 Msun central, and the ejecta are taken fragmented to 0.1 nm, which is
+# an assumption: if most of the ejecta stays in large fragments the count of 0.1 nm nuggets falls without limit.
+R_bns, R_bns_lo, R_bns_hi = 100.0, 10.0, 1700.0      # Gpc^-3 yr^-1
+T_merge = 1e10                                        # yr
+N_mergers = R_bns * V_obs_Gpc3 * T_merge
+m_ej, m_ej_hi = 1e-3, 1e-2                            # Msun
+m_nugget = 4 / 3 * np.pi * 1e-30 * rho_cfl
+N_nuggets = N_mergers * m_ej * Msun / m_nugget
+N_nuggets_hi = N_nuggets * (R_bns_hi / R_bns) * (m_ej_hi / m_ej)
+N_nuggets_lo = N_nuggets * (R_bns_lo / R_bns) * 1e-2   # ten times less ejecta and/or nine in ten not in 0.1 nm nuggets
+
+rate_g_GS = 1 / g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")]
+rate_g_P = 1 / g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")]
+rate_nug = 1 / nug[(1e-10, "centre of mass displaced by 0.001 R")]
 census = {
     "all human brains, 40 Hz": (8.2e9, 40.0, human),
-    "neutron stars, one vortex hop in 10^6 a reduction": (N_ns, 1e16 * 1e-6, None),
-    "neutron stars, every vortex hop a reduction": (N_ns, 1e16, None),
-    "dark-cloud carbon grains, a = 0.54 A": (N_grains, 1 / g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")], None),
-    "dark-cloud carbon grains, a = 1 fm": (N_grains, 1 / g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")], None),
-    "0.1 nm CFL nuggets, if strange matter is stable": (N_nuggets, 1 / nug[(1e-10, "centre of mass displaced by 0.001 R")], None),
+    "dark-cloud carbon grains, a = 0.54 A": (N_grains, rate_g_GS, None),
+    "dark-cloud carbon grains, a = 1 fm": (N_grains, rate_g_P, None),
+    "0.1 nm CFL nuggets, if strange matter is stable": (N_nuggets, rate_nug, None),
     "the closure chapter's mind: 10^14 patches at 10^21 Hz": (1.0, 1e35, None),
 }
 census = {k: (n, f, n * f if tot is None else tot) for k, (n, f, tot) in census.items()}
-ok("cor_census", census["neutron stars, one vortex hop in 10^6 a reduction"][2] / human > 1e11,
-   "even if only one vortex hop in a million is a gravitational reduction, 1e19 cooling neutron stars give "
-   "%.0e reductions per second, %.0e times the %.1e conscious moments per second of 8.2e9 humans at 40 Hz"
-   % (census["neutron stars, one vortex hop in 10^6 a reduction"][2],
-      census["neutron stars, one vortex hop in 10^6 a reduction"][2] / human, human))
-ok("cor_census", census["dark-cloud carbon grains, a = 0.54 A"][2] / human > 1e38,
-   "%.0e shielded 70 nm grains reduce %.0e times per second at the Gran Sasso bound and %.0e at a = 1 fm: on either "
-   "reading the dust outnumbers humanity by about forty orders of magnitude"
-   % (N_grains, census["dark-cloud carbon grains, a = 0.54 A"][2], census["dark-cloud carbon grains, a = 1 fm"][2]))
-ok("cor_census", abs(np.log10(census["the closure chapter's mind: 10^14 patches at 10^21 Hz"][2] /
-                                census["neutron stars, every vortex hop a reduction"][2])) < 1,
-   "the thought experiment's single mind, 1e14 coherent patches at 1e21 Hz, matches every neutron star in the "
-   "observable universe on the most generous reading: the fiction and the census meet at 1e35 per second")
+ranges = {
+    "dark-cloud carbon grains, a = 0.54 A": (N_grains_lo * rate_g_GS, N_grains_hi * rate_g_GS),
+    "dark-cloud carbon grains, a = 1 fm": (N_grains_lo * rate_g_P, N_grains_hi * rate_g_P),
+    "0.1 nm CFL nuggets, if strange matter is stable": (N_nuggets_lo * rate_nug, N_nuggets_hi * rate_nug),
+}
+ok("cor_census", 3e48 < M_dust < 4e48,
+   "the observable universe (comoving radius 14.3 Gpc, %.1e m^3) at the measured local dust density Omega_d = 1.11e-6 "
+   "holds %.1e kg of dust; with a hundredth of it in shielded cold cores and a thousandth of that in 70 nm carbon "
+   "grains, assumptions each uncertain tenfold either way, that is %.0e grains (%.0e to %.0e)"
+   % (V_obs, M_dust, N_grains, N_grains_lo, N_grains_hi))
+g_gs, g_p = census["dark-cloud carbon grains, a = 0.54 A"][2], census["dark-cloud carbon grains, a = 1 fm"][2]
+ok("cor_census", g_gs / human > 1e37,
+   "the grains reduce %.0e times per second at the Gran Sasso bound (range %.0e to %.0e) and %.0e at a = 1 fm: on "
+   "either reading, and across the range, the dust outnumbers humanity by %.0f to %.0f orders of magnitude"
+   % (g_gs, *ranges["dark-cloud carbon grains, a = 0.54 A"], g_p,
+      np.log10(ranges["dark-cloud carbon grains, a = 0.54 A"][0] / human),
+      np.log10(ranges["dark-cloud carbon grains, a = 1 fm"][1] / human)))
+nn = census["0.1 nm CFL nuggets, if strange matter is stable"][2]
+ok("cor_census", 1e15 < N_mergers < 1e17,
+   "binary-neutron-star mergers at the GWTC-3 rate, 10 to 1700 per Gpc^3 per year, over 10 Gyr in %.1e Gpc^3 number "
+   "%.0e to %.0e (%.0e at 100); with 1e-3 Msun of strange matter each in 0.1 nm nuggets, %.0e nuggets reducing %.0e "
+   "times a second in all, range %.0e to %.0e, and zero if strange matter is unstable or stays in large fragments"
+   % (V_obs_Gpc3, N_mergers * R_bns_lo / R_bns, N_mergers * R_bns_hi / R_bns, N_mergers, N_nuggets, nn,
+      *ranges["0.1 nm CFL nuggets, if strange matter is stable"]))
+floor = None
+gc = CALC / "glitch_or_census.csv" if "CALC" in globals() else ROOT / "calculations" / "glitch_or_census.csv"
+if gc.exists():
+    gcs = pd.read_csv(gc).set_index("population")["total"]
+    floor = (gcs["dead stars, creep floor, a = 0.54 A"], gcs["dead stars, creep floor, a = 1 fm"])
+    mind = census["the closure chapter's mind: 10^14 patches at 10^21 Hz"][2]
+    ok("cor_census", mind / floor[1] > 1e6,
+       "the thought experiment's single mind, 1e14 coherent patches at 1e21 Hz or 1e35 per second, outruns all 1e19 "
+       "neutron stars at the creep floor (%.0e at a = 1 fm, %.0e at the Gran Sasso bound) by %.0f to %.0f orders of "
+       "magnitude: counting every vortex hop as a reduction once made the two equal, and single hops are not ended by "
+       "gravity (gor_coherent_length)" % (floor[1], floor[0], np.log10(mind / floor[1]), np.log10(mind / floor[0])))
 
 # ---------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
@@ -358,7 +402,8 @@ if __name__ == "__main__":
         sys.exit(0)
     CSV.parent.mkdir(exist_ok=True)
     df.to_csv(CSV, index=False)
-    cens = pd.DataFrame([dict(population=k, count=n, rate_each=f, total=tot) for k, (n, f, tot) in census.items()])
+    cens = pd.DataFrame([dict(population=k, count=n, rate_each=f, total=tot, total_lo=ranges.get(k, (tot, tot))[0],
+                              total_hi=ranges.get(k, (tot, tot))[1]) for k, (n, f, tot) in census.items()])
     cens.to_csv(CSV.with_name("census_populations.csv"), index=False)
 
     entries = [
@@ -436,15 +481,15 @@ if __name__ == "__main__":
         dict(key="cor_census", entry="", model=MODEL, source_kind="derived",
              title="The census: reductions per second in the observable universe against every human brain",
              latex=r"8.2\times10^{9}\times40\,\text{Hz}=3\times10^{11}\,\text{s}^{-1};\quad "
-                   r"10^{19}\ \text{neutron stars}\times10^{10\text{--}16}=10^{29\text{--}35};\quad "
-                   r"10^{56}\ \text{grains}\times(3\times10^{-4}\text{--}14)=10^{52\text{--}57};\quad 10^{55}\ \text{nuggets}\times10^{4}=10^{59};\quad "
-                   r"10^{14}\ \text{patches}\times10^{21}=10^{35}",
-             source="derived: the chapter's rates times standard abundances",
-             notes="On every reading of the parameter and every count of what moves, the cosmos is ahead of humanity by "
-                   "seventeen to forty-seven orders of magnitude; the thought experiment's single mind, at 1e35 per second, "
-                   "equals every neutron star in the observable universe on the most generous reading. What the census "
-                   "cannot count is orchestration, which is the whole of the difference between a reduction and a thought.",
-             cites=["HameroffPenrose2014"], see=["cor_vortex_hops"]),
+                   r"M_{\rm dust}=\Omega_d\rho_cV,\ N_{\rm grain}=M_{\rm dust}f_{\rm cold}f_{\rm size}/m_{70};\quad "
+                   r"N_{\rm merger}=\mathcal R\,V_c\,T,\ N_{\rm nugget}=N_{\rm merger}m_{\rm ej}/m_{0.1\,\rm nm}",
+             source="derived: the chapter's rates times measured abundances (Omega_d from GAMA/H-ATLAS, the GWTC-3 "
+                    "merger rate) and two stated fractions",
+             notes="Dust and nuggets each carry a range of about two decades either way, from the stated fractions and "
+                   "the merger rate; the neutron-star rows are the creep floor of gor_census. What the census cannot "
+                   "count is orchestration, which is the whole of the difference between a reduction and a thought.",
+             cites=["HameroffPenrose2014", "beeston-2018", "gwtc3-population", "bauswein-2009"],
+             see=["cor_vortex_hops", "gor_census"]),
     ]
     for e in entries:
         e["verified"] = verified[e["key"]]
