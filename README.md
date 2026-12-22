@@ -1,3 +1,7 @@
+## Papers
+- https://www.researchsquare.com/article/rs-12216505/v1 "Proto-Experience in Dead Stars? Diósi–Penrose Bounds on Superfluid Vortices and Pulsar Glitches"
+  
+
 ## The book in figures
 
 Each figure is drawn by a script in [`figures/`](figures/) from the book's own models and tables; `python3 figures/make_all.py` regenerates them.
