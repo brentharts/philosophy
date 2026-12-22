@@ -1,5 +1,5 @@
 # The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
-.PHONY: book appendix import graph stats clean figures models
+.PHONY: book appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean
 
 book: appendix
 	python3 tools/build_book.py
@@ -27,6 +27,52 @@ figures:
 models:
 	for m in models/*.py; do python3 $$m; done
 	python3 tools/kb_appendix.py
+
+# ---- The paper, papers/dead_stars/ -------------------------------------------------------------------------
+# `make paper` builds the PDF from the committed figures and needs only TeX Live. The figure and model targets
+# re-derive them; four of those read the two-field glitch simulation of vo_vela, cloned beside this repository
+# (VO_VELA_REPO) and run into VO_RUNS by `make paper-runs` (about an hour on two cores, most of it the 128x256 grid).
+PAPER        = papers/dead_stars
+VO_VELA_REPO ?= ../vo_vela
+VO_RUNS      ?= ../vo_runs
+export VO_VELA_REPO VO_RUNS
+
+paper:
+	cd $(PAPER) && latexmk -pdf -interaction=nonstopmode -halt-on-error dead_stars.tex
+
+# Models first (they write calculations/*.csv and kb/equations.json), then every figure the paper includes
+paper-figures:
+	python3 figures/fig_paper_ladder.py
+	python3 figures/fig_paper_glitch.py
+	python3 figures/fig_paper_regimes.py
+	python3 figures/fig_paper_census.py
+	python3 figures/fig_paper_tauR.py
+	python3 figures/fig_ns_or_scales.py
+	@if [ -f $(VO_VELA_REPO)/figures/scar_memory.png ]; then cp $(VO_VELA_REPO)/figures/scar_memory.png $(PAPER)/fig_scar_memory.png; \
+	  cp $(VO_VELA_REPO)/figures/scar_memory.png figures/scar_memory.png; \
+	  else echo "fig_scar_memory.png: kept (no $(VO_VELA_REPO)/figures/scar_memory.png)"; fi
+
+paper-models:
+	python3 models/census_or.py
+	python3 models/glitch_or.py
+	python3 models/collapse_heating.py
+	python3 models/glitch_rd.py
+	python3 models/glitch_bridge.py
+	python3 tools/kb_appendix.py
+
+# The simulation runs the paper analyses (vo_vela's scripts/crust_vorticity_rd.py, snapshots every 2/Omega_0)
+RD = python3 $(VO_VELA_REPO)/scripts/crust_vorticity_rd.py --snap-every 2 --figdir $(VO_RUNS)
+paper-runs:
+	$(RD) --run default --outdir $(VO_RUNS)/results
+	$(RD) --run regime2 --outdir $(VO_RUNS)/results
+	$(RD) --run default --seed 7 --outdir $(VO_RUNS)/res_seed
+	$(RD) --run default --nr 32 --nphi 64 --outdir $(VO_RUNS)/res
+	$(RD) --run default --nr 128 --nphi 256 --outdir $(VO_RUNS)/res
+	$(RD) --run regime3 --outdir $(VO_RUNS)/amp
+	$(RD) --run large --outdir $(VO_RUNS)/amp
+
+paper-clean:
+	cd $(PAPER) && latexmk -c dead_stars.tex
 
 stats:
 	python3 tools/book_graph.py --stats
