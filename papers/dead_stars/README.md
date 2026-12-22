@@ -1,6 +1,6 @@
-# A Glitch Cannot Be in Superposition
+# Proto-Experience in Dead Stars?
 
-*Gravitational State Reduction in Neutron-Star Vortices*: a self-contained paper drawn from the book in this repository.
+*Diósi–Penrose Bounds on Superfluid Vortices and Pulsar Glitches*: a self-contained paper drawn from the book in this repository.
 
     make paper           # from the repository root: dead_stars.pdf from dead_stars.tex and the committed fig_*.png
 
