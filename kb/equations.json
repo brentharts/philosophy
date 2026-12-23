@@ -6489,6 +6489,73 @@
     ]
   },
   {
+    "key": "box_leak",
+    "entry": "",
+    "model": "ai_box",
+    "source_kind": "derived",
+    "title": "What a box can leak",
+    "latex": "I(\\text{inside};\\text{outside})\\ \\le\\ n\\,\\ln|A|,\\qquad |A|=1\\ \\Rightarrow\\ I=0",
+    "source": "derived: the boundary bound of the self-horizon chapter, applied to a program that may send n symbols of an alphabet A",
+    "notes": "The alphabet is everything the outside can distinguish, including when a message arrives. The bound limits how much leaves the box and says nothing about whether what leaves is true or well meant.",
+    "cites": [
+      "lampson-1973",
+      "cover-thomas"
+    ],
+    "see": [
+      "slf_boundary_bound"
+    ],
+    "verified": [
+      "of the 1 possible programs that turn a two-bit secret into one of 1 possible messages, the leakiest gives away 0 bit(s), not more than log2(1) = 0",
+      "of the 16 possible programs that turn a two-bit secret into one of 2 possible messages, the leakiest gives away 1 bit(s), not more than log2(2) = 1",
+      "of the 81 possible programs that turn a two-bit secret into one of 3 possible messages, the leakiest gives away 1.5 bit(s), not more than log2(3) = 1.58",
+      "two yes-or-no messages are enough to give away the whole two-bit secret: the bound adds up",
+      "a box allowed a single word leaks the whole secret if the outside can see in which of four minutes it was said: timing is part of the alphabet (Lampson's covert channel)",
+      "one word, timed to the minute within an hour, carries up to 5.9 bits"
+    ]
+  },
+  {
+    "key": "box_exam",
+    "entry": "",
+    "model": "ai_box",
+    "source_kind": "derived",
+    "title": "What a question with a known answer measures",
+    "latex": "I(\\text{answer};\\text{reply}\\,|\\,\\text{answer known})=0,\\qquad I(\\text{student};\\text{reply})\\ \\le\\ \\ln2,\\qquad I(\\text{student};\\text{reply})\\to0\\ \\text{as}\\ a\\to1",
+    "source": "derived: mutual information of a right-or-wrong reply, with a the share of replies written by a machine",
+    "notes": "A toy: one question, one bit of knowledge, a machine that is never wrong. It says what the reply tells the teacher. It does not say what answering does for the student, which is a question for experiment.",
+    "cites": [
+      "cover-thomas"
+    ],
+    "see": [
+      "box_leak"
+    ],
+    "verified": [
+      "given that the teacher already knows the answer, the reply carries zero bits about it, whatever the student says",
+      "about the student it carries at most one bit: 1 bit if half the class knows and nobody can guess, 0.55 bits with four choices",
+      "when a share a of the replies comes from a machine that is always right the measurement fades, 0.55, 0.22, 0.039 bits at a = 0, 1/2, 9/10, and is exactly zero at a = 1: the reply no longer depends on the student"
+    ]
+  },
+  {
+    "key": "box_two_ways",
+    "entry": "",
+    "model": "ai_box",
+    "source_kind": "textbook",
+    "title": "A language model is fitted to people, in one direction",
+    "latex": "-\\sum_xp(x)\\ln q(x)=H(p)+D(p\\,\\|\\,q),\\qquad D(p\\|q)=-\\ln(1-\\epsilon)\\ \\text{while}\\ D(q\\|p)=\\infty",
+    "source": "textbook: cross-entropy; the example puts weight epsilon on a sentence nobody would say",
+    "notes": "p is the distribution of what people say and q the model's. This describes the pretraining objective only; later training on human preferences changes q and is not in the model.",
+    "cites": [
+      "cover-thomas"
+    ],
+    "see": [
+      "slf_kl_asymmetry"
+    ],
+    "verified": [
+      "the training loss is the entropy of what people say plus D(people||model), so lowering the loss lowers that divergence",
+      "a model that gives probability zero to something people do say has infinite loss",
+      "a model that gives probability epsilon to something nobody says pays only -ln(1 - epsilon), about epsilon, while its own divergence from people, D(model||people), is infinite: the loss hardly notices"
+    ]
+  },
+  {
     "key": "cor_particle_time",
     "entry": "",
     "model": "census_or",
@@ -6510,7 +6577,8 @@
       "an electron on the same assumptions takes (m_N/m_e)^2 = 3.37e+06 times longer: 1.1e+14 yr at a = 1 fm, 5.8e+18 yr at the Gran Sasso bound",
       "at the Gran Sasso bound the nucleon's time is 1.7e+12 yr, 5.4e+04 times longer: a hundred ages of the universe",
       "a superposition of two spin states of the same electron displaces no mass: E_G = 0 and tau is infinite; the coherence that crystal defects protect is of the wrong kind for objective reduction",
-      "a 70 nm carbonaceous grain of 1e14 nuclei, displaced as a whole by more than a, reduces in 0.07 s at a = 1 fm (the brainstorm's 90 ms) and in 3.8e+03 s, about an hour, at the Gran Sasso bound; its zero-point acoustic mode takes 1.4e+03 s and 2.2e+17 s"
+      "a carbonaceous grain of radius 70 nm at 1700 kg m^-3 holds 1.2e+08 nuclei; displaced as a whole by more than a it reduces in 5.8e+04 s, sixteen hours, at a = 1 fm and in 3.1e+09 s, a century, at the Gran Sasso bound; its zero-point acoustic mode takes 6.2e+04 s and 2.2e+17 s",
+      "1e14 carbon nuclei, which an earlier version put in a 70 nm grain, make a grain of radius 6.5 micrometres; squeezed into 70 nm they would have a density of 1e+09 kg m^-3, that of a white dwarf"
     ]
   },
   {
@@ -6552,7 +6620,8 @@
     "verified": [
       "inside walls at 0.1 K an electron expects 0.41 hits in 3.2e7 yr (survival 67%); at 0.01 K 4.1e-04 (99.960%)",
       "in flat LambdaCDM (H0 = 67.4, Omega_m = 0.315) the CMB reaches 1 K 16 Gyr from now, 0.1 K 57 Gyr, 0.01 K 97 Gyr; nothing left to itself in the present universe is colder than 2.7 K",
-      "a free 70 nm grain at 10 K has a thermal coherence length of 1.6e-17 m and its wavepacket spreads past 0.54 A in 1.6e-05 s; in a cloud core of 1e5 H2 cm^-3 collisions resolve a 0.54 A superposition every 104 s but a 1 fm one only every 9.6e+03 yr (long-wavelength scatterers see a displacement only as (d/lambda)^2)"
+      "a free 70 nm grain at 10 K has a thermal coherence length of 1.4e-14 m and its wavepacket spreads past 0.54 A in 1.8e-08 s; in a cloud core of 1e5 H2 cm^-3 collisions resolve a 0.54 A superposition every 104 s but a 1 fm one only every 9.6e+03 yr (long-wavelength scatterers see a displacement only as (d/lambda)^2)",
+      "so at the Gran Sasso bound the gas resolves the superposition 3e+07 times faster than gravity would, while at a = 1 fm gravity is 5e+06 times faster than the gas"
     ]
   },
   {
@@ -6664,46 +6733,21 @@
       "gor_census"
     ],
     "verified": [
-      "the observable universe (comoving radius 14.3 Gpc, 3.6e+80 m^3) at the measured local dust density Omega_d = 1.11e-6 holds 3.4e+48 kg of dust; with a hundredth of it in shielded cold cores and a thousandth of that in 70 nm carbon grains, assumptions each uncertain tenfold either way, that is 2e+55 grains (2e+53 to 2e+57)",
-      "the grains reduce 4e+51 times per second at the Gran Sasso bound (range 4e+49 to 4e+53) and 2e+56 at a = 1 fm: on either reading, and across the range, the dust outnumbers humanity by 38 to 47 orders of magnitude",
+      "the observable universe (comoving radius 14.3 Gpc, 3.6e+80 m^3) at the measured local dust density Omega_d = 1.11e-6 holds 3.4e+48 kg of dust; with a hundredth of it in shielded cold cores and a thousandth of that in 70 nm carbon grains, assumptions each uncertain tenfold either way, that is 1e+61 grains (1e+59 to 1e+63)",
+      "a grain's rate and its mass both go as its number of nuclei, so the total depends on the mass of dust and not on the size of the grains: they would reduce 4e+51 times per second at the Gran Sasso bound (range 4e+49 to 4e+53) and 2e+56 at a = 1 fm: on either reading, and across the range, the dust outnumbers humanity by 38 to 47 orders of magnitude",
       "binary-neutron-star mergers at the GWTC-3 rate, 10 to 1700 per Gpc^3 per year, over 10 Gyr in 1.2e+04 Gpc^3 number 1e+15 to 2e+17 (1e+16 at 100); with 1e-3 Msun of strange matter each in 0.1 nm nuggets, 1e+55 nuggets reducing 1e+59 times a second in all, range 1e+56 to 2e+61, and zero if strange matter is unstable or stays in large fragments",
       "the thought experiment's single mind, 1e14 coherent patches at 1e21 Hz or 1e35 per second, outruns all 1e19 neutron stars at the creep floor (2e+28 at a = 1 fm, 6e+24 at the Gran Sasso bound) by 7 to 10 orders of magnitude: counting every vortex hop as a reduction once made the two equal, and single hops are not ended by gravity (gor_coherent_length)"
     ]
   },
   {
-    "key": "box_leak",
+    "key": "nbr_anonymous",
     "entry": "",
-    "model": "ai_box",
+    "model": "neighbours",
     "source_kind": "derived",
-    "title": "What a box can leak",
-    "latex": "I(\\text{inside};\\text{outside})\\ \\le\\ n\\,\\ln|A|,\\qquad |A|=1\\ \\Rightarrow\\ I=0",
-    "source": "derived: the boundary bound of the self-horizon chapter, applied to a program that may send n symbols of an alphabet A",
-    "notes": "The alphabet is everything the outside can distinguish, including when a message arrives. The bound limits how much leaves the box and says nothing about whether what leaves is true or well meant.",
-    "cites": [
-      "lampson-1973",
-      "cover-thomas"
-    ],
-    "see": [
-      "slf_boundary_bound"
-    ],
-    "verified": [
-      "of the 1 possible programs that turn a two-bit secret into one of 1 possible messages, the leakiest gives away 0 bit(s), not more than log2(1) = 0",
-      "of the 16 possible programs that turn a two-bit secret into one of 2 possible messages, the leakiest gives away 1 bit(s), not more than log2(2) = 1",
-      "of the 81 possible programs that turn a two-bit secret into one of 3 possible messages, the leakiest gives away 1.5 bit(s), not more than log2(3) = 1.58",
-      "two yes-or-no messages are enough to give away the whole two-bit secret: the bound adds up",
-      "a box allowed a single word leaks the whole secret if the outside can see in which of four minutes it was said: timing is part of the alphabet (Lampson's covert channel)",
-      "one word, timed to the minute within an hour, carries up to 5.9 bits"
-    ]
-  },
-  {
-    "key": "box_exam",
-    "entry": "",
-    "model": "ai_box",
-    "source_kind": "derived",
-    "title": "What a question with a known answer measures",
-    "latex": "I(\\text{answer};\\text{reply}\\,|\\,\\text{answer known})=0,\\qquad I(\\text{student};\\text{reply})\\ \\le\\ \\ln2,\\qquad I(\\text{student};\\text{reply})\\to0\\ \\text{as}\\ a\\to1",
-    "source": "derived: mutual information of a right-or-wrong reply, with a the share of replies written by a machine",
-    "notes": "A toy: one question, one bit of knowledge, a machine that is never wrong. It says what the reply tells the teacher. It does not say what answering does for the student, which is a question for experiment.",
+    "title": "How many people could have sent a proposal that names nobody",
+    "latex": "\\langle\\text{senders}\\rangle\\ \\ge\\ \\frac{N}{\\prod_i|A_i|},\\qquad \\text{one person singled out when}\\ \\sum_i\\log_2|A_i|\\ \\ge\\ \\log_2N",
+    "source": "derived: the leak bound of the box chapter applied to the fields of a message",
+    "notes": "The field sizes are assumptions (2 categories, 49 two-hour slots, 20 neighbourhoods, 30 interests), taken uniform and independent. Real interests are not uniform, so a rare one gives away more than the average and a common one less.",
     "cites": [
       "cover-thomas"
     ],
@@ -6711,30 +6755,30 @@
       "box_leak"
     ],
     "verified": [
-      "given that the teacher already knows the answer, the reply carries zero bits about it, whatever the student says",
-      "about the student it carries at most one bit: 1 bit if half the class knows and nobody can guess, 0.55 bits with four choices",
-      "when a share a of the replies comes from a machine that is always right the measurement fades, 0.55, 0.22, 0.039 bits at a = 0, 1/2, 9/10, and is exactly zero at a = 1: the reply no longer depends on the student"
+      "to single out one of 320,000 people takes 18.3 bits; one of 100 takes 6.6",
+      "category, two-hour slot, neighbourhood and one interest together carry up to 15.8 bits, so in a city of 320,000 between five and six people on average fit a proposal that names nobody",
+      "two such proposals known to come from the same box carry up to 31.7 bits, more than enough to single out one person",
+      "category and slot alone carry 6.6 bits: in the city more than three thousand people fit, but in a pilot of 100 only about one does",
+      "in a pilot of 100 a proposal that says only the category leaves fifty people it could be"
     ]
   },
   {
-    "key": "box_two_ways",
+    "key": "nbr_rooms",
     "entry": "",
-    "model": "ai_box",
-    "source_kind": "textbook",
-    "title": "A language model is fitted to people, in one direction",
-    "latex": "-\\sum_xp(x)\\ln q(x)=H(p)+D(p\\,\\|\\,q),\\qquad D(p\\|q)=-\\ln(1-\\epsilon)\\ \\text{while}\\ D(q\\|p)=\\infty",
-    "source": "textbook: cross-entropy; the example puts weight epsilon on a sentence nobody would say",
-    "notes": "p is the distribution of what people say and q the model's. This describes the pretraining objective only; later training on human preferences changes q and is not in the model.",
+    "model": "neighbours",
+    "source_kind": "derived",
+    "title": "Rooms of three to eight",
+    "latex": "\\text{pairs}(k)=\\tfrac12k(k-1),\\qquad \\text{rooms to meet }M\\ge\\lceil M/(k-1)\\rceil,\\qquad P(\\text{row connected})=p^{\\,n-1}",
+    "source": "derived: counting pairs, and a row of n houses joined through n-1 fences",
+    "notes": "Meeting someone is not knowing them; the count says how fast acquaintance could grow, not that it would.",
     "cites": [
-      "cover-thomas"
+      "dunbar-1993"
     ],
-    "see": [
-      "slf_kl_asymmetry"
-    ],
+    "see": [],
     "verified": [
-      "the training loss is the entropy of what people say plus D(people||model), so lowering the loss lowers that divergence",
-      "a model that gives probability zero to something people do say has infinite loss",
-      "a model that gives probability epsilon to something nobody says pays only -ln(1 - epsilon), about epsilon, while its own divergence from people, D(model||people), is infinite: the loss hardly notices"
+      "a room of three makes 3 pairs, a room of eight 28; a hundred households contain 4,950 pairs",
+      "someone who meets seven new people each time has met 150, Dunbar's figure, after 22 rooms, less than half a year of Saturdays",
+      "a row of 20 houses has 19 shared fences, and if each has an opening with probability 0.9 the whole row is connected only 14 per cent of the time: a block is finished fence by fence, not on average"
     ]
   }
 ]
