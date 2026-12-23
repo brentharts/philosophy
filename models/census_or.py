@@ -228,7 +228,10 @@ ok("cor_breathing", nug[(1e-9, "zero-point breathing mode")] > 1e7,
 # ====================================================================================================
 rho_grain = 1700.0
 v_grain = 3e3
-for Rg, N in ((0.35e-9, 60), (15e-9, 1e12), (70e-9, 1e14), (150e-9, 1e15)):
+def n_carbon(R):
+    """Carbon nuclei in a solid grain of radius R at the density rho_grain."""
+    return 4 / 3 * np.pi * R**3 * rho_grain / m_C
+for Rg, N in ((0.35e-9, 60), (15e-9, n_carbon(15e-9)), (70e-9, n_carbon(70e-9)), (150e-9, n_carbon(150e-9))):
     Mg = N * m_C
     for k, a in SIGMAS.items():
         rows.append(dict(system="carbon grain", R_m=Rg, M_kg=Mg, kind="every nucleus separated from its copy (grain displaced by > a)",
@@ -238,15 +241,20 @@ for Rg, N in ((0.35e-9, 60), (15e-9, 1e12), (70e-9, 1e14), (150e-9, 1e15)):
         rows.append(dict(system="carbon grain", R_m=Rg, M_kg=Mg, kind="zero-point acoustic mode",
                          a=k, tau_s=hbar / (N * float(EG_particle(m_C, np.array(x_zp), a)))))
 g70 = {(r["a"], r["kind"]): r["tau_s"] for r in rows if r["system"] == "carbon grain" and r["R_m"] == 70e-9}
-ok("cor_particle_time", 0.05 < g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")] < 0.1
-   and 1e3 < g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")] < 1e4,
-   "a 70 nm carbonaceous grain of 1e14 nuclei, displaced as a whole by more than a, reduces in %.2f s at a = 1 fm "
-   "(the brainstorm's 90 ms) and in %.1e s, about an hour, at the Gran Sasso bound; its zero-point acoustic mode "
-   "takes %.1e s and %.1e s" % (g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")],
+ok("cor_particle_time", 1e4 < g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")] < 1e5
+   and 1e9 < g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")] < 1e10,
+   "a carbonaceous grain of radius 70 nm at 1700 kg m^-3 holds %.1e nuclei; displaced as a whole by more than a it "
+   "reduces in %.1e s, sixteen hours, at a = 1 fm and in %.1e s, a century, at the Gran Sasso bound; its zero-point "
+   "acoustic mode takes %.1e s and %.1e s" % (n_carbon(70e-9), g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")],
                                 g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")],
                                 g70[("1 fm", "zero-point acoustic mode")], g70[("0.54 A", "zero-point acoustic mode")]))
+R_heavy = (3 * 1e14 * m_C / (4 * np.pi * rho_grain)) ** (1 / 3)
+ok("cor_particle_time", 6e-6 < R_heavy < 7e-6 and 1e14 * m_C / (4 / 3 * np.pi * (70e-9)**3) > 1e9,
+   "1e14 carbon nuclei, which an earlier version put in a 70 nm grain, make a grain of radius %.1f micrometres; squeezed "
+   "into 70 nm they would have a density of %.0e kg m^-3, that of a white dwarf"
+   % (R_heavy * 1e6, 1e14 * m_C / (4 / 3 * np.pi * (70e-9)**3)))
 # how fast a free grain's wavepacket spreads past a, and how fast the cloud decoheres it
-Mg70 = 1e14 * m_C
+Mg70 = n_carbon(70e-9) * m_C
 lam_th = h / np.sqrt(2 * np.pi * Mg70 * kB * 10.0)
 t_spread = {k: a * Mg70 * lam_th / hbar for k, a in SIGMAS.items()}
 n_H2 = 1e11                                   # m^-3, a dense dark-cloud core
@@ -329,6 +337,12 @@ N_nuggets_hi = N_nuggets * (R_bns_hi / R_bns) * (m_ej_hi / m_ej)
 N_nuggets_lo = N_nuggets * (R_bns_lo / R_bns) * 1e-2   # ten times less ejecta and/or nine in ten not in 0.1 nm nuggets
 
 rate_g_GS = 1 / g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")]
+ok("cor_thermal_photons", g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")] * dec["0.54 A"] > 1e7
+   and g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")] * dec["1 fm"] < 1e-5,
+   "so at the Gran Sasso bound the gas resolves the superposition %.0e times faster than gravity would, while at a = 1 fm "
+   "gravity is %.0e times faster than the gas"
+   % (g70[("0.54 A", "every nucleus separated from its copy (grain displaced by > a)")] * dec["0.54 A"],
+      1 / (g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")] * dec["1 fm"])))
 rate_g_P = 1 / g70[("1 fm", "every nucleus separated from its copy (grain displaced by > a)")]
 rate_nug = 1 / nug[(1e-10, "centre of mass displaced by 0.001 R")]
 census = {
@@ -351,7 +365,8 @@ ok("cor_census", 3e48 < M_dust < 4e48,
    % (V_obs, M_dust, N_grains, N_grains_lo, N_grains_hi))
 g_gs, g_p = census["dark-cloud carbon grains, a = 0.54 A"][2], census["dark-cloud carbon grains, a = 1 fm"][2]
 ok("cor_census", g_gs / human > 1e37,
-   "the grains reduce %.0e times per second at the Gran Sasso bound (range %.0e to %.0e) and %.0e at a = 1 fm: on "
+   "a grain's rate and its mass both go as its number of nuclei, so the total depends on the mass of dust and not on the "
+   "size of the grains: they would reduce %.0e times per second at the Gran Sasso bound (range %.0e to %.0e) and %.0e at a = 1 fm: on "
    "either reading, and across the range, the dust outnumbers humanity by %.0f to %.0f orders of magnitude"
    % (g_gs, *ranges["dark-cloud carbon grains, a = 0.54 A"], g_p,
       np.log10(ranges["dark-cloud carbon grains, a = 0.54 A"][0] / human),
