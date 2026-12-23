@@ -12,7 +12,7 @@ files no longer build as standalone documents.
     tools/build_book.py -v              # show the full latexmk output
     tools/build_book.py --engine xelatex
     tools/build_book.py --alt           # build book/book_alt.pdf, the concise edition (chapters/*_alt.tex sources)
-    tools/build_book.py --tiny          # build book/tiny_book.pdf, the condensed edition (9pt, tiny_*.tex sources)
+    tools/build_book.py --tiny          # build book/book_tiny.pdf, the tiny edition (chapters/*_tiny.tex sources; no figures or tables)
 """
 import argparse
 import shutil
@@ -23,7 +23,7 @@ from pathlib import Path
 
 BOOK_DIR = Path(__file__).resolve().parent.parent / "book"
 BOOK_TEX = "book.tex"
-TINY_TEX = "tiny_book.tex"
+TINY_TEX = "book_tiny.tex"
 ALT_TEX = "book_alt.tex"
 ENGINE_FLAGS = {"pdflatex": "-pdf", "xelatex": "-xelatex", "lualatex": "-lualatex"}
 
@@ -32,7 +32,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tiny", action="store_true",
-                    help="build the condensed edition, book/tiny_book.tex, instead of the full book")
+                    help="build the tiny edition, book/book_tiny.tex (chapters/*_tiny.tex sources)")
     ap.add_argument("--alt", action="store_true",
                     help="build the concise edition, book/book_alt.tex (chapters/*_alt.tex sources)")
     ap.add_argument("--engine", choices=ENGINE_FLAGS, default="pdflatex")
