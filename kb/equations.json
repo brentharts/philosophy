@@ -6669,5 +6669,72 @@
       "binary-neutron-star mergers at the GWTC-3 rate, 10 to 1700 per Gpc^3 per year, over 10 Gyr in 1.2e+04 Gpc^3 number 1e+15 to 2e+17 (1e+16 at 100); with 1e-3 Msun of strange matter each in 0.1 nm nuggets, 1e+55 nuggets reducing 1e+59 times a second in all, range 1e+56 to 2e+61, and zero if strange matter is unstable or stays in large fragments",
       "the thought experiment's single mind, 1e14 coherent patches at 1e21 Hz or 1e35 per second, outruns all 1e19 neutron stars at the creep floor (2e+28 at a = 1 fm, 6e+24 at the Gran Sasso bound) by 7 to 10 orders of magnitude: counting every vortex hop as a reduction once made the two equal, and single hops are not ended by gravity (gor_coherent_length)"
     ]
+  },
+  {
+    "key": "box_leak",
+    "entry": "",
+    "model": "ai_box",
+    "source_kind": "derived",
+    "title": "What a box can leak",
+    "latex": "I(\\text{inside};\\text{outside})\\ \\le\\ n\\,\\ln|A|,\\qquad |A|=1\\ \\Rightarrow\\ I=0",
+    "source": "derived: the boundary bound of the self-horizon chapter, applied to a program that may send n symbols of an alphabet A",
+    "notes": "The alphabet is everything the outside can distinguish, including when a message arrives. The bound limits how much leaves the box and says nothing about whether what leaves is true or well meant.",
+    "cites": [
+      "lampson-1973",
+      "cover-thomas"
+    ],
+    "see": [
+      "slf_boundary_bound"
+    ],
+    "verified": [
+      "of the 1 possible programs that turn a two-bit secret into one of 1 possible messages, the leakiest gives away 0 bit(s), not more than log2(1) = 0",
+      "of the 16 possible programs that turn a two-bit secret into one of 2 possible messages, the leakiest gives away 1 bit(s), not more than log2(2) = 1",
+      "of the 81 possible programs that turn a two-bit secret into one of 3 possible messages, the leakiest gives away 1.5 bit(s), not more than log2(3) = 1.58",
+      "two yes-or-no messages are enough to give away the whole two-bit secret: the bound adds up",
+      "a box allowed a single word leaks the whole secret if the outside can see in which of four minutes it was said: timing is part of the alphabet (Lampson's covert channel)",
+      "one word, timed to the minute within an hour, carries up to 5.9 bits"
+    ]
+  },
+  {
+    "key": "box_exam",
+    "entry": "",
+    "model": "ai_box",
+    "source_kind": "derived",
+    "title": "What a question with a known answer measures",
+    "latex": "I(\\text{answer};\\text{reply}\\,|\\,\\text{answer known})=0,\\qquad I(\\text{student};\\text{reply})\\ \\le\\ \\ln2,\\qquad I(\\text{student};\\text{reply})\\to0\\ \\text{as}\\ a\\to1",
+    "source": "derived: mutual information of a right-or-wrong reply, with a the share of replies written by a machine",
+    "notes": "A toy: one question, one bit of knowledge, a machine that is never wrong. It says what the reply tells the teacher. It does not say what answering does for the student, which is a question for experiment.",
+    "cites": [
+      "cover-thomas"
+    ],
+    "see": [
+      "box_leak"
+    ],
+    "verified": [
+      "given that the teacher already knows the answer, the reply carries zero bits about it, whatever the student says",
+      "about the student it carries at most one bit: 1 bit if half the class knows and nobody can guess, 0.55 bits with four choices",
+      "when a share a of the replies comes from a machine that is always right the measurement fades, 0.55, 0.22, 0.039 bits at a = 0, 1/2, 9/10, and is exactly zero at a = 1: the reply no longer depends on the student"
+    ]
+  },
+  {
+    "key": "box_two_ways",
+    "entry": "",
+    "model": "ai_box",
+    "source_kind": "textbook",
+    "title": "A language model is fitted to people, in one direction",
+    "latex": "-\\sum_xp(x)\\ln q(x)=H(p)+D(p\\,\\|\\,q),\\qquad D(p\\|q)=-\\ln(1-\\epsilon)\\ \\text{while}\\ D(q\\|p)=\\infty",
+    "source": "textbook: cross-entropy; the example puts weight epsilon on a sentence nobody would say",
+    "notes": "p is the distribution of what people say and q the model's. This describes the pretraining objective only; later training on human preferences changes q and is not in the model.",
+    "cites": [
+      "cover-thomas"
+    ],
+    "see": [
+      "slf_kl_asymmetry"
+    ],
+    "verified": [
+      "the training loss is the entropy of what people say plus D(people||model), so lowering the loss lowers that divergence",
+      "a model that gives probability zero to something people do say has infinite loss",
+      "a model that gives probability epsilon to something nobody says pays only -ln(1 - epsilon), about epsilon, while its own divergence from people, D(model||people), is infinite: the loss hardly notices"
+    ]
   }
 ]
