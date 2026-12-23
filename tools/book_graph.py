@@ -284,11 +284,13 @@ def build(root: pathlib.Path = ROOT, tiny: bool = False) -> Graph:
     structure, stripped = book_structure(book_tex)
     g.add(Node("book", "root", "Book"))
     part, readers = "book", []
+    part_labels = set()                                # \\label right after \\part in book.tex: links to a Part are not graph edges
     for kind, star, title, line, start, stop in structure:
         if kind == "part":
             nid = f"part{sum(1 for n in g.nodes.values() if n.kind == 'part') + 1}"
             g.add(Node(nid, "part", title, "", parent="book", file="book/book.tex", line=line))
             part = nid
+            part_labels |= set(re.findall(r"\\label\{([^}]*)\}", stripped[start:stop]))
             continue
         if star:                                       # Preface, Bibliography: not chapters
             continue
@@ -338,6 +340,8 @@ def build(root: pathlib.Path = ROOT, tiny: bool = False) -> Graph:
                 if bid not in g.nodes:
                     g.add(Node(bid, "bib", g.bib[key][0], url=g.bib[key][1]))
                 g.edges[(src, bid, "cites")] += 1
+                continue
+            if tgt in part_labels:
                 continue
             dst = alias.get(tgt)
             if dst is None:
