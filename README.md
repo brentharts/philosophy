@@ -45,6 +45,15 @@ What the recomputation found:
 
 The same revision reshaped the book around its argument rather than its sources: *How to Read This Book* now comes before the thought experiment; Part IV runs brain → cell → cosmos; the two register chapters open a retitled Part V, *Registers Against the Continuum* (a register can grow, seem to shrink, be rational, fail to stay integer, be a tiling); the thought experiment's claim ledger is merged into the book's single ledger in Part VI; and every chapter's sources are collected at the back.
 
+## It thinks, in a box
+
+A chapter on artificial intelligence closes Part IV (*It Thinks, in a Box*, `chapters/ai_box.tex`; `models/ai_box.py`, 12 checks, 3 equations in Appendix D). It condenses the containment and school arguments of the companion [Linux-Notes](https://github.com/brentharts/Linux-Notes) book and reads them in this book's terms.
+
+- **A process has a Markov blanket, and a person can write it.** What a contained program can tell the outside is at most n ln|A|, however intelligent it is. The alphabet includes timing: one word, sent at a chosen minute of an hour, carries up to 5.9 bits.
+- **The boxes leaked in 2026.** The claim that containment is enough once the public learns Linux is held against the incidents at OpenAI, Anthropic, Google, Meta and the UK AI Security Institute, and does not survive as stated. What survives: the box is necessary, teachable and not sufficient.
+- **A language model is fitted to people in one direction.** Training lowers D(people‖model) and hardly notices the reverse, which is why it covers us and also invents things.
+- **A question with a known answer measures the student, never the answer**, and at most one bit. When a machine writes the reply, the bit is zero.
+
 ## What an X-ray reads of a register
 
 Two models added in v14 use the code of the companion repository [spectre-monotile-py](https://github.com/brentharts/spectre-monotile-py) (clone it beside this one, or set `SPECTRE_REPO`): `models/tile_register.py`, 10 checks, 4 equations in Appendix D.
