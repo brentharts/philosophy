@@ -1,5 +1,5 @@
 # The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
-.PHONY: book book_alt appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean
+.PHONY: book book_alt book_tiny appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean
 
 book: appendix
 	python3 tools/build_book.py
@@ -8,6 +8,11 @@ book: appendix
 # No Appendix D, Appendices A-C as one, abstracts as chapter openings.
 book_alt:
 	python3 tools/build_book.py --alt
+
+# The tiny edition: book/book_tiny.tex and chapters/*_tiny.tex (hand-edited forks of the concise edition;
+# tools/fork_tiny.py made the first cut). No figures, no tables, and the author's Big Bangless chapter.
+book_tiny:
+	python3 tools/build_book.py --tiny
 
 # Regenerate chapters/appendix_checks.tex from kb/equations.json (the checked equations the chapters cite)
 appendix:

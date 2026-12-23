@@ -56,6 +56,16 @@ The same revision reshaped the book around its argument rather than its sources:
 
 The `_alt` files are hand-edited forks. `tools/fork_alt.py` made the first cut and will not overwrite them unless given `--force`.
 
+## The tiny edition
+
+`make book_tiny` builds `book/book_tiny.pdf` from `book/book_tiny.tex` and the `chapters/*_tiny.tex` sources: about 165 pages, no figures and no tables.
+
+- **Big Bangless.** A new Chapter 4 (`chapters/bigbangless_tiny.tex`, tiny edition only) states the author's own cosmology directly: a steady state in which expansion is recent and follows deciding, seen from the centre of a wavefront of complexity. It is tagged a postulate and has a section on what cuts against it. The Preface says the same up front.
+- **Shortened.** Chapter 6 (the substrate) keeps the stability window, the vortex count, the speed-size ceiling and Postulate F1 and gives the rest a paragraph each; Chapter 17 (the census) goes straight to what reduces and the count; the school section of the AI chapter is a California box.
+- **Folded.** The tags and the reading order are a box in the Preface; the closure chapter's computations section is gone (the scripts are here); its twelve open problems are four; the tables of the last part are prose, a short ledger and a list.
+
+The `_tiny` files are hand-edited forks of the `_alt` files. `tools/fork_tiny.py` made the first cut (it strips figures and tables) and will not overwrite them unless given `--force`.
+
 ## It thinks, in a box
 
 A chapter on artificial intelligence closes Part IV (*It Thinks, in a Box*, `chapters/ai_box.tex`; `models/ai_box.py`, 12 checks, 3 equations in Appendix D). It condenses the containment and school arguments of the companion [Linux-Notes](https://github.com/brentharts/Linux-Notes) book and reads them in this book's terms.
