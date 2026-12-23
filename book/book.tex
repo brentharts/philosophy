@@ -25,7 +25,7 @@ Drawing on the Penrose–Hameroff framework of Orchestrated Objective Reduction 
 From the earliest quantum-gravitational moments before the Big Bang to the silent, vortex-laced interiors of dead stars, this work argues that consciousness is not an accidental latecomer to a lifeless universe. Instead, it is woven into the fundamental structure of spacetime geometry—a hidden state without a local address, anchored across cosmic time by physical law, entangled history, and the words we leave behind.
 This book begins with an unlikely collision: popular hippie metaphysics on one side, and foundational physics on the other. Rather than dismissing talk of higher dimensions, crystals holding energy, manifesting, karma, or cosmic consciousness as mere noise---or accepting any of it on faith---we run each claim through formal mathematics and empirical bounds. Everything is tagged established~\stE, conjectural~\stC\ or postulated~\stF.
 Its operational spine is deliberately spare. Built on Carcassi and Aidala’s derivation of mechanics from state-counting and experimental practice, it pairs a relational re-reading of the cogito---"I am because you are". Around that core, the book audits four major research programmes at the edge of reversibility: Adlam’s laws-as-constraints (alongside Barbour’s relationalism and Nariai relative-entropy horizons), Kastner’s transactional interpretation, Penrose–Hameroff Orch OR (extended down to cellular cytoskeleton models), and Zizzi’s cosmological register—before turning to discrete alternatives, including Palmer’s rational states, Somos sequences, and Hat/Spectre monotiles. 
-The boldest move in the ledger arrives as Postulate F7 (semantic boundary condition): the proposal that the initial boundary condition at Alpha is not pushed by a prior clock, but selected by a short program---the information content of Omega’s words, operating within an entanglement budget. Selection does not conjure low entropy out of nothing, and no word travels back as a signal; it shifts where the bookkeeping lives, reframing the Big Bang, consciousness, and freewill inside a universe beyond determinism.
+The boldest move in the ledger arrives as \lref{Postulate}{hs:post:sem} (semantic boundary condition): the proposal that the initial boundary condition at Alpha is not pushed by a prior clock, but selected by a short program---the information content of Omega’s words, operating within an entanglement budget. Selection does not conjure low entropy out of nothing, and no word travels back as a signal; it shifts where the bookkeeping lives, reframing the Big Bang, consciousness, and freewill inside a universe beyond determinism.
 
 \begin{footnotesize}
 \begin{equation}
@@ -34,20 +34,20 @@ The boldest move in the ledger arrives as Postulate F7 (semantic boundary condit
   \overbrace{
     \bigl|\Psi\bigr\rangle\!\bigr\rangle_{\alpha\Omega}
     = \sum_{i}\sqrt{\lambda_{i}}\,|a_{i}\rangle_{\alpha}\,|w_{i}\rangle_{\Omega}
-  }^{\substack{\text{Global Static State (Prop.\,6.4.3,\,6.4.7)} \\ \hat{C}|\Psi\rangle\!\rangle = 0,\; \text{no external clock}}}
-}_{\substack{\text{Part II: Laws as Constraints (Adlam)} \\ \text{All-at-once mosaic }\mathcal{M}\in\bigcap_j \mathcal{C}_j,\; \text{no local signal}}}
-\;\xleftrightarrow{\;\text{Monogamy Budget (Prop.\,6.4.7)}\;}\;
+  }^{\substack{\text{Global Static State (\lref{Prop.}{hs:prop:PW},\,\ref{hs:prop:budget})} \\ \hat{C}|\Psi\rangle\!\rangle = 0,\; \text{no external clock}}}
+}_{\substack{\text{\lref{Part}{part:laws}: Laws as Constraints (Adlam)} \\ \text{All-at-once mosaic }\mathcal{M}\in\bigcap_j \mathcal{C}_j,\; \text{no local signal}}}
+\;\xleftrightarrow{\;\text{Monogamy Budget (\lref{Prop.}{hs:prop:budget})}\;}\;
 \underbrace{
   \overbrace{
     I(\alpha:\Omega) = 2S_{\alpha} \;\ge\; K(\rho_{\alpha})\ln 2
-  }^{\substack{\text{Postulate F7 (Semantic Boundary)} \\ \text{Short program from }\Omega\text{'s words}}}
+  }^{\substack{\text{\lref{Postulate}{hs:post:sem} (Semantic Boundary)} \\ \text{Short program from }\Omega\text{'s words}}}
   \;\le\;
   \overbrace{
     \frac{S_{\max}-S_{\mathrm{BB}}}{k_B}
     \approx \frac{\pi}{\Lambda}
     = \frac{A}{4\ell_P^2}
-  }^{\substack{\text{Nariai Horizon (Ch.\,9)} \\ S = \pi/\Lambda + S_{\mathrm{rel}}(\omega\|\omega_0)}}
-}_{\substack{\text{Zurek Entropy: } S_Z = H(\rho)+K(\rho) \\ \text{Past Hypothesis vs.\ Barbour's Janus Point (Ch.\,8)}}}
+  }^{\substack{\text{Nariai Horizon (\lref{Ch.}{ch:nariai})} \\ S = \pi/\Lambda + S_{\mathrm{rel}}(\omega\|\omega_0)}}
+}_{\substack{\text{Zurek Entropy: } S_Z = H(\rho)+K(\rho) \\ \text{Past Hypothesis vs.\ Barbour's Janus Point (\lref{Ch.}{ch:barbour})}}}
 \\[1.4em]
 \;\equiv\;
 \underbrace{
@@ -55,35 +55,35 @@ The boldest move in the ledger arrives as Postulate F7 (semantic boundary condit
     D\!\left(\rho_{\mathrm{self}}\|\rho_{\mathrm{world}}\right)
     = \underbrace{D\!\left(p(c)\|q(c)\right)}_{\text{shared dictionary}}
     + \underbrace{\sum_c p(c)\,D\!\left(p(m|c)\|q(m|c)\right)}_{\text{message content}}
-  }^{\substack{\text{Part I: Event Horizon of the Self (Ch.\,2)} \\ \text{``I am because you are'' (Thesis 1.3.1), } D(\rho_{\mathrm{self}}\|\rho_{\mathrm{world}})<\infty,\; D(\rho_{\mathrm{world}}\|\rho_{\mathrm{self}})=\infty}}
+  }^{\substack{\text{\lref{Part}{part:orientation}: Event Horizon of the Self (\lref{Ch.}{ch:self})} \\ \text{``I am because you are'' (\lref{Thesis}{st:thesis:relational}), } D(\rho_{\mathrm{self}}\|\rho_{\mathrm{world}})<\infty,\; D(\rho_{\mathrm{world}}\|\rho_{\mathrm{self}})=\infty}}
   \;\xleftrightarrow{\;\text{Markov Blanket } B\;}\;
   \overbrace{
     I(\mathrm{int};\mathrm{ext}) \le H(B) \le (|\partial R|-1)\ln 2
-  }^{\substack{\text{Part V: Hat/Spectre Gauss Law (Ch.\,21)} \\ \text{Free bits on boundary, } B_n \sim (\mathrm{area})^{0.70}}}
-}_{\substack{\text{Part III: Measurement as a Process (Kastner, Ch.\,12--13)} \\ P(k) = |\langle\phi|\Pi_k|\psi\rangle|^2,\; \text{offer }|\psi\rangle \otimes \text{confirmation }\langle\phi|,\; \text{cost } = k_B\ln 2\text{ per bit}}}
+  }^{\substack{\text{\lref{Part}{part:registers}: Hat/Spectre Gauss Law (\lref{Ch.}{ch:tilings})} \\ \text{Free bits on boundary, } B_n \sim (\mathrm{area})^{0.70}}}
+}_{\substack{\text{\lref{Part}{part:measurement}: Measurement as a Process (Kastner, \lrange{Ch.}{ch:transactions}{ch:cost})} \\ P(k) = |\langle\phi|\Pi_k|\psi\rangle|^2,\; \text{offer }|\psi\rangle \otimes \text{confirmation }\langle\phi|,\; \text{cost } = k_B\ln 2\text{ per bit}}}
 \\[1.4em]
 \;+\;
 \underbrace{
   \overbrace{
     \tau_{\mathrm{OR}} \approx \frac{\hbar}{E_G}
     = \frac{\hbar\sqrt{\pi}\,a}{Gm^2}
-  }^{\substack{\text{Part IV: Orch OR \& Dead-Star Census (Ch.\,14,\,16)} \\ \text{Neutron-star creep: } 2\times 10^{13}\text{--}6\times 10^{16}\times\text{ humanity} \\ \text{Glitch: } \tau \sim 10^{-28}\text{ s},\; \text{cell phonon: }\tau \gg t_{\mathrm{univ}}}}
+  }^{\substack{\text{\lref{Part}{part:mind}: Orch OR \& Dead-Star Census (\lref{Ch.}{ch:or},\,\ref{ch:census})} \\ \text{Neutron-star creep: } 2\times 10^{13}\text{--}6\times 10^{16}\times\text{ humanity} \\ \text{Glitch: } \tau \sim 10^{-28}\text{ s},\; \text{cell phonon: }\tau \gg t_{\mathrm{univ}}}}
   \;\oplus\;
   \overbrace{
-    \underbrace{P_{\mathrm{CFL}} = \frac{3\mu^4}{4\pi^2} - \frac{3(m_s^2-4\Delta^2)\mu^2}{4\pi^2} - B}_{\substack{\text{Substrate (Ch.\,5): } N_v = \frac{2\mu\Omega R^2}{\hbar c^2} \\ \text{Temperley--Lieb } d_k = 2\cos\frac{\pi}{k+2}}}
+    \underbrace{P_{\mathrm{CFL}} = \frac{3\mu^4}{4\pi^2} - \frac{3(m_s^2-4\Delta^2)\mu^2}{4\pi^2} - B}_{\substack{\text{Substrate (\lref{Ch.}{ch:substrate}): } N_v = \frac{2\mu\Omega R^2}{\hbar c^2} \\ \text{Temperley--Lieb } d_k = 2\cos\frac{\pi}{k+2}}}
     \;\leftrightarrow\;
-    \underbrace{\sum_\gamma h(\gamma) = \dots - 2\sum_n \frac{\Lambda(n)}{\sqrt{n}}\,g(\ln n)}_{\substack{\text{Riemann Core (Ch.\,5.3)} \\ N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + \frac{7}{8} + S(T)}}
-  }^{\substack{\text{Two Rigid Bodies (Rem.\,5.3.8): }\zeta\text{-zeros \& Spectre }(4+\sqrt{15}) \\ \text{No local move; global constraint fixes parts}}}
-}_{\substack{\text{Part V: Registers Against the Continuum (Ch.\,17--20)} \\ \text{Zizzi } N_n=(n+1)^2\;(V^\dagger V=1) \;\mid\; \text{Page curve } S_{m,n} \;\mid\; \text{Palmer rationals (Niven)} \;\mid\; \text{Somos } s_n s_{n-k} = \sum s_{n-j}s_{n-k+j}}}
+    \underbrace{\sum_\gamma h(\gamma) = \dots - 2\sum_n \frac{\Lambda(n)}{\sqrt{n}}\,g(\ln n)}_{\substack{\text{Riemann Core (\lref{Sec.}{hs:sec:riemann})} \\ N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + \frac{7}{8} + S(T)}}
+  }^{\substack{\text{Two Rigid Bodies (\lref{Rem.}{hs:rem:rigid}): }\zeta\text{-zeros \& Spectre }(4+\sqrt{15}) \\ \text{No local move; global constraint fixes parts}}}
+}_{\substack{\text{\lref{Part}{part:registers}: Registers Against the Continuum (\lrange{Ch.}{ch:register}{ch:somos})} \\ \text{Zizzi } N_n=(n+1)^2\;(V^\dagger V=1) \;\mid\; \text{Page curve } S_{m,n} \;\mid\; \text{Palmer rationals (Niven)} \;\mid\; \text{Somos } s_n s_{n-k} = \sum s_{n-j}s_{n-k+j}}}
 \\[1.2em]
 \;\Longrightarrow\;
 \underbrace{
   \Delta S = \ln J
   \quad\text{with}\quad
-  \underbrace{J = 1}_{\substack{\text{Bijection / Unitary} \\ \text{conserves count (App.\,A--C)}}}
+  \underbrace{J = 1}_{\substack{\text{Bijection / Unitary} \\ \text{conserves count (\lrange{App.}{app:mechanics}{app:edges})}}}
   \;\text{vs.}\;
   \underbrace{J > 1}_{\substack{\text{Inflation } \lambda \in \{\varphi^4,\,4+\sqrt{15}\} \\ \text{or isometry } V\text{ (arrow of time)}}}
-}_{\substack{\text{Core Spine (Carcassi--Aidala + Postulate F1--F7)} \\ \text{Four gaps: law, measurement, time, mind}}}
+}_{\substack{\text{Core Spine (Carcassi--Aidala + \lrange{Postulates}{hs:post:vortex}{hs:post:sem})} \\ \text{Four gaps: law, measurement, time, mind}}}
 \end{aligned}
 \end{equation}
 \end{footnotesize}
@@ -94,94 +94,122 @@ The boldest move in the ledger arrives as Postulate F7 (semantic boundary condit
 \mainmatter
 
 \part{Orientation}
+\label{part:orientation}
 
 \chapter{Starting from Stockton}
+\label{ch:stockton}
 \input{../chapters/stockton}
 
 \chapter{The Event Horizon of the Self}
+\label{ch:self}
 \input{../chapters/self_horizon}
 
 \chapter{How to Read This Book}
+\label{ch:reading}
 \input{../chapters/orientation}
 
 \chapter{Counting the Mind at Both Ends of Time}
+\label{ch:premise}
 \shorttitle{Counting the Mind}
 \input{../chapters/hidden_premise}
 
 \chapter{A Substrate, Its Ceilings, and the Anatomy of a Mind}
+\label{ch:substrate}
 \shorttitle{A Substrate and Its Ceilings}
 \input{../chapters/hidden_substrate}
 
 \chapter{Closing the Loop Without Time Travel}
+\label{ch:closure}
 \input{../chapters/hidden_closure}
 
 \part{Laws beyond Time Evolution}
+\label{part:laws}
 
 \chapter{Laws of Nature as Constraints}
+\label{ch:constraints}
 \shorttitle{Laws as Constraints}
 \buildson{the work of Emily Adlam}
 \input{../chapters/constraints}
 
 \chapter{Gravity Without Absolutes}
+\label{ch:barbour}
 \buildson{the work of Julian Barbour and collaborators}
 \input{../chapters/barbour}
 
 \chapter{Gravity from a Divergence}
+\label{ch:nariai}
 \input{../chapters/nariai}
 
 \chapter{Described Relative to What}
+\label{ch:relational}
 \input{../chapters/relational}
 
 \chapter{A Taxonomy, and All at Once Made Concrete}
+\label{ch:taxonomy}
 \shorttitle{A Taxonomy, and All at Once}
 \input{../chapters/taxonomy}
 
 \part{Measurement as a Process}
+\label{part:measurement}
 
 \chapter{The Transactional Interpretation}
+\label{ch:transactions}
 \buildson{the work of Ruth E. Kastner}
 \input{../chapters/transactions}
 
 \chapter{What a Measurement Costs}
+\label{ch:cost}
 \input{../chapters/cost}
 
 \part{Objective Reduction and Mind}
+\label{part:mind}
 
 \chapter{Objective Reduction and Orchestrated Objective Reduction}
+\label{ch:or}
 \shorttitle{Objective Reduction and Orch OR}
 \buildson{the work of Roger Penrose and Stuart Hameroff}
 \input{../chapters/objective_reduction}
 
 \chapter{From Mind to Cell}
+\label{ch:cell}
 \input{../chapters/cell}
 
 \chapter{Where It Is Happening Now}
+\label{ch:census}
 \shorttitle{Where It Is Happening Now}
 \input{../chapters/census}
 
 \part{Registers Against the Continuum}
+\label{part:registers}
 
 \chapter{A Register That Grows, and What Can Be Copied}
+\label{ch:register}
 \shorttitle{A Register That Grows}
 \input{../chapters/register}
 
 \chapter{A Register That Shrinks}
+\label{ch:shrinking}
 \input{../chapters/shrinking_register}
 
 \chapter{Rational States, and an Orbit That Closes}
+\label{ch:rational}
 \shorttitle{Rational States}
 \input{../chapters/rational}
 
 \chapter{Where Integrality Fails}
+\label{ch:somos}
 \shorttitle{Where Integrality Fails}
 \input{../chapters/somos}
 
 \chapter{Counting on Tilings}
+\label{ch:tilings}
 \input{../chapters/tilings}
 
 \part{Where the Views Meet}
+\label{part:synthesis}
 
 \chapter{Four Programmes, One Boundary}
+\label{ch:synthesis}
 \input{../chapters/synthesis}
 
 \appendix
@@ -194,6 +222,7 @@ The boldest move in the ledger arrives as Postulate F7 (semantic boundary condit
 \input{../chapters/verification}
 
 \chapter{Mechanics from Experimental Practice II: Determinism as Conservation}
+\label{app:counting}
 \shorttitle{Mechanics from Practice II}
 \buildson{the work of Carcassi, Aidala, Baker and Bieri}
 \input{../chapters/counting}

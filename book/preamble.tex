@@ -29,6 +29,9 @@
 \newcommand{\fitmath}[1]{\sbox{\fitbox}{$\displaystyle #1$}\ifdim\wd\fitbox>0.92\linewidth\resizebox{0.92\linewidth}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
+% \lref{Prop.}{label}: name and number as one link, e.g. "Prop. 6.4.7". \lrange{App.}{first}{last}: "App. A--C".
+\DeclareRobustCommand{\lref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\DeclareRobustCommand{\lrange}[3]{\hyperref[#2]{#1~\ref*{#2}}--\ref{#3}}
 
 % ---- page style ---------------------------------------------------------
 \setlength{\emergencystretch}{3em}
