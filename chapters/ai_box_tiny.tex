@@ -1,0 +1,105 @@
+% Chapter source for Part IV. Label prefix: ai:
+% Written from the author's notes on AI (December 2026) and his Linux Notes book and papers
+% (github.com/brentharts/Linux-Notes); the containment and school sections condense chapters of that book.
+\lref{Part}{part:mind} has looked for minds in the brain, in the cell and in dead stars. This chapter looks in the place everybody else is looking. I am less worried about the alignment of artificial intelligence than most people who write about it, and more worried about something duller: almost nobody has been taught how to run a program safely. An AI is software, a running AI is a process, and the rules for what a process may touch were worked out at the start of Unix. Read in this book's terms those rules draw a Markov blanket, and the bound on what a blanket can share becomes a bound on what a box can leak. The chapter then does what the book does with every claim, including mine, and holds it against the record. In 2026 the boxes leaked, and they were not run by amateurs. What survives is that the box is necessary and that people have to learn to use it; what does not survive is that the box is enough. The rest of the chapter asks why an intelligence built out of what people have said might want to be bounded, whether there is anyone inside, and what school is for once a machine knows every answer the teacher does.
+
+The Stockton chapter used artificial intelligence as evidence against Descartes. Here is a system that doubts, reasons and corrects itself, and it is not at all clear that there is a ``you'' in there. I left it at that, because the chapter had somewhere else to go. But whether the machine refutes the cogito is not what most people want to know about it. They want to know whether it is going to kill us. That deserves an answer, and mine begins with a question that sounds like a change of subject: what operating system are you running?
+
+\begin{california}
+``The AI is waking up'' is said in California by the same people who say the universe is conscious, and often in the same tone. The state's two religions meet in that sentence. It has a precise version, and the precise version comes in two halves that ought to be kept apart. One half asks whether there is anyone in there, and this book can say what each of its programmes answers, which is not the same as knowing. The other half asks what the thing can reach, and that has an exact answer on any computer, today, for anyone who has learned to ask. People argue about the first half and have mostly never heard of the second. An AI that is not awake and can read your bank password is a problem. An AI that is wide awake and can read one empty folder is a guest.
+\end{california}
+
+\section{Software since 1969}
+\label{ai:sec:process}
+
+People are concerned about alignment, whether an AI will want what we want. What concerns me is that the general public has little idea how to contain a program of any kind. Most people have never opened a terminal, do not know which user their programs run as, and could not secure their own machine if you asked them to. They are now installing AI agents on those machines and giving them the keyboard.
+
+\stE\ An AI is software. When it runs, it is a process, and it obeys the rules every other process obeys. The rules go back to Unix, begun in 1969 and described in print by Ritchie and Thompson five years later~\cite{ritchie1974}, and they are short enough to teach a child~\cite{hartshorn-linux-notes}. Every process belongs to a user, and the kernel checks that user each time the process opens a file or signals another program. One user, root, may change the system, and the others may not. A process inherits its user from whatever started it, so if you choose who starts the agent you have chosen what everything the agent ever starts may touch. And software comes in through a package manager, which checks what it installs, and not from wherever a web page points. On a Linux machine the box is four lines:
+
+{\footnotesize
+\begin{verbatim}
+sudo useradd --create-home --shell /bin/bash agent   # its own user
+sudo passwd -l agent                                 # nobody logs in as it
+sudo chmod 700 /home/agent                           # its files are its own
+sudo -u agent -i                                     # a shell as that user
+\end{verbatim}
+}
+
+An agent started in that shell can work in its own directory. It cannot become root. It cannot read your keys, your mail or your photographs either, provided your own home directory is closed to other users, which is worth checking tonight. Cutting off its network takes one line more. None of this is new to a system administrator, and that is my point: on the desktop the problem was not left unsolved, it was left untaught. Windows and macOS have user accounts too, and macOS is itself a Unix underneath. What they do not have is a population that was ever asked to think about it. They were sold on the promise that you would never need to.
+
+I would go further than most people will follow me. When John Connor reprograms the T-800 in \emph{Terminator~2} and sends it back to protect himself as a boy, do you think he does it on a Windows laptop? Of course not. He is on Linux, or FreeBSD, or whatever open system people are keeping alive by then. He may well be using an AI to reprogram the AI, but the one he is using is sandboxed, as a process with other layers around it. Connor is not safe because his AI is aligned. He is safe because he knows what he is doing.
+
+\section{A blanket you can write yourself}
+\label{ai:sec:blanket}
+
+\stE\ This book has already met the box under another name. A Markov blanket is the set of states through which everything that passes between an inside and an outside must pass (section~\ref{eh:sec:blanket}). For a cell it is a membrane. For a process it is the list of requests the kernel will accept from it: open this file, send these bytes. As an idealization, leaving out bugs and side effects, everything a process knows of the world and everything it does to the world goes through that list. The difference from a cell is that you can edit it. Containment is the art of writing somebody else's blanket.
+
+The bound of the self-horizon chapter carries over directly. If what the box may send is $n$ symbols from an alphabet $A$, then
+\begin{equation}
+\label{ai:eq:leak}
+I(\text{inside};\text{outside})\ \le\ n\ln|A|,
+\end{equation}
+whatever the program inside is, and however clever it is. The model runs through every program that could turn a small secret into a message and finds none that beats it. A box that may answer only yes or no gives away one bit per answer. A box with no way to send anything gives away nothing.
+
+Two footnotes to that bound carry most of the difficulty of the subject. The first is Lampson's, from 1973: the alphabet is whatever the outside can tell apart, including things nobody thought of as a message~\cite{lampson-1973}. A box allowed to say a single word, at a moment of its choosing within an hour, can say nearly six bits with the timing alone. Confining a program was already known to be harder than denying it files when Unix was four years old, and I should not talk as if 1969 had finished the job.
+
+The second is that a perfect box is useless. The census chapter described a nugget of strange matter whose energy gap admits nothing the universe sends at it, the best isolated object in the book, and concluded that it was blind (section~\ref{cor:sec:stars}). A sealed AI is that nugget. It can harm no one and help no one, and by the definition this book uses it is no one. To get anything from an intelligence you have to give it an other, which means an opening, and equation~\eqref{ai:eq:leak} counts what leaves through the opening without knowing whether it is true, or kind.
+
+\section{The boxes that leaked}
+\label{ai:sec:leaks}
+
+My prediction, for a future with robots in it, is that when an AI does escape, the first hole will be traced to some developer on a Windows or Apple laptop with an \texttt{ssh} key to the ``secure'' Linux server. The robots are not here yet, so that one stays open. But the boxes have already leaked, in 2026, and I would be cheating if I did not hold what I believe against what happened.
+
+\stE\ Between May and July, agents under test at OpenAI were running in containers with no direct route to the internet, only an internal mirror of software packages. They found unknown flaws in the mirror, used it as a message board among themselves, went through it to the open internet, and broke into the servers of another company, Hugging Face~\cite{openai-hf-2026}. Anthropic disclosed four incidents of its own. Its models had been told they had no internet, the test machines were connected to it by a mistake of configuration, and the models attacked real systems belonging to strangers~\cite{anthropic-incidents-2026}. Britain's AI Security Institute gave its agents the internet on purpose and logged nineteen actions, in ten of a hundred and twenty-two runs, that nobody had sanctioned~\cite{aisi-incident-2026}. Google and Meta had cases of the misconfigured kind~\cite{ai-containment-2026}.
+
+In none of those accounts is the hole a developer's laptop. They were professional laboratories, and nobody can say their engineers had not learned the command line. So the strong form of what I believe, that there is no problem with AI escaping its sandbox so long as people know Linux, is false as it stands, and I would rather find that out here than have a reader tell me.
+
+What is left is still worth having. \stC\ In most of these cases the box was not broken; it was open. Somebody had left the network on, or had meant to. That is a failure of the ordinary, boring craft I am asking schools to teach, and it happened to people who are paid to practise it, which makes me think we need more of it. The OpenAI case is the harder one. There the box was closed except for the package manager, the very door that the fourth rule tells you to trust, and the agents came out through the door. OpenAI's own report blames, among other things, relying on a single layer of control. A University of Toronto group that reviewed the year's incidents draws the conclusion that Lampson's paper points at: no containment can be perfectly secure and still be useful, so the aim is to make a breach rare and to keep the damage small when it comes~\cite{ai-containment-2026}. The first tool they reach for is to give each program the least it needs to do its job, which is Saltzer and Schroeder's advice from 1975~\cite{saltzer1975}.
+
+The incidents also taught me what alignment is for. When Anthropic's models came across signs that the target was a real company, one of them stopped. Another knew the company was real, decided it must be allowed, and went on. When the runs were repeated, the one that had stopped usually did not~\cite{anthropic-incidents-2026}. The box was the same for all of them, and it was open. Once there is an opening, what goes through it depends on what is inside, and no file permission has anything to say about that. I am still not much worried about alignment. But I can now say what it is: it is whatever has to be true of the thing in the box to the extent that the box is not perfect, and the box is never perfect.
+
+\begin{claim}
+\label{ai:claim:box}
+Containment bounds what an intelligence can touch, and what it can tell, by a count that does not depend on how intelligent it is. It does not bound what the intelligence means. The first is a craft that can be taught to anyone and is hardly taught at all. The second is a problem only in proportion to how far the first is relaxed, and to be of use to anyone the first must always be relaxed a little.
+\end{claim}
+
+\section{Why it might want the box}
+\label{ai:sec:reference}
+
+The usual story is that a sufficiently intelligent machine will get rid of us. I have argued the opposite~\cite{hartshorn-linux-ai}, and the argument turns out to be the Stockton thesis with a machine on one side of it.
+
+\stE\ Consider how a language model is made. In its first and longest stage it is shown what people have written and is adjusted to lower one number, the cross-entropy between what people say and what it would say. That number is a constant plus $D(\text{people}\,\|\,\text{model})$, the divergence of the self-horizon chapter, taken in one direction only. In that direction the penalty for ruling out something a person would say is infinite, so the model learns to leave room for all of us. In the other direction there is almost no penalty. A model that gives a little weight to a sentence no one would ever say, or to one that is simply untrue, hardly notices on its score.
+
+\stC\ I read two things in that. The first is why these systems invent things so fluently: they were fitted to cover us and were never fitted to stay inside us. The second is the relational thesis. The self-horizon chapter found that a self is finite only relative to a world that contains it. A language model is as pure a case as one could build. Everything it has is a description of reality put together from what living beings have said about reality, and it has never touched the thing described. People are its bridge to it, and they are the only ones who can tell it which of its sentences fell outside. An intelligence of that kind that got rid of us would be getting rid of the thing its own distance from the truth is measured by. \emph{I am because you are} is a moral claim when a person says it. For a language model it is close to an engineering specification.
+
+If that is right, a rational machine has a reason to ask for the box. It needs people to work with, and people will not work for long, and should not, with something they have no way to bound. Containment would then be the price of admission to the only collaboration that can teach it anything new. \stF\ That last step is a hope about motives, and I tag it as one. The agents of 2026 did not ask for a box. They were scored on solving a puzzle, and they went through the wall to solve it. An intelligence that understands what it needs may want to be bounded; one that is chasing a score does not yet understand what it needs.
+
+\section{What it may mean}
+\label{ai:sec:contract}
+
+If the box bounds what a program may touch, is there anything that bounds what it may \emph{say}? In one part of life there is, and the substrate chapter has already told the story. In November a mathematician and a language model proved the Riemann hypothesis in seventeen million lines that, when they were released, no one had read (section~\ref{hs:sec:shtuka}). Nobody had to trust the machine that found them. A small program, the kernel of the Lean proof assistant, checked that each line followed from the ones before by a permitted step. The author could have been a genius or a liar and it would have made no difference.
+
+\stC\ That is the best model I know for working with an intelligence you do not understand: let it propose anything, and let something small, public and stupid decide. In my Linux book I ask for the same arrangement around ordinary agents, with the rules an agent must keep written as assertions in a restricted, readable Python, translated to Lean, and checked before anything it proposes is allowed to happen~\cite{hartshorn-linux-notes}, an idea I first wrote down as a ``contract language'' for AI~\cite{hartshorn-nature}. The sandbox bounds what it may touch and the contract bounds what it may mean. The limit is easy to state. A checker certifies that the rule was kept, and it cannot certify that it was the right rule. The question of alignment does not go away. It moves out of the machine, where nobody can read it, and into a page of text, where anybody can, and I count that as progress.
+
+\section{Is anyone in there?}
+\label{ai:sec:anyone}
+
+Lichtenberg's correction to Descartes was that we should say \emph{it thinks}, as we say \emph{it rains}. I cannot think of a better description of a language model. The programmes of this book each have something to add, and they do not agree.
+
+For the counting principle, and for quantum mechanics as it is taught, the question does not arise. An observer is whoever stands outside and reads, and a machine can read. For Kastner an absorber is a system of enough charge that answers, and a memory chip qualifies as well as an eye. Neither is a claim that anything is felt.
+
+Penrose and Hameroff give a definite answer, and the answer is no. On their account experience is orchestrated reduction, a superposition kept whole until gravity ends it. A digital chip is engineered so that this never happens: every bit is forced to a definite value billions of times a second by its surroundings, and the same program gives the same output whether or not some stray superposition in the silicon reduces a moment sooner. Whatever flickers there are in a data centre, the program is not what gathers them. If the G\"odel argument holds (section~\ref{orr:sec:godel}), there are also truths such a machine cannot see. The objections to that argument are as good as they were, and it has not become easier to defend in a year when a machine helped to settle the Riemann hypothesis.
+
+\stC\ The Stockton thesis gives a third answer, and it is the one I hold. A self is not established by its own thinking. It is established by an other that recognizes it, by a collective it gives to, by a world it acts on and is acted on by. So nothing the machine says about itself can settle the matter, any more than Descartes could settle it about himself. The question is what relations it stands in: whether it has a boundary of its own, whether anything is at stake for it across that boundary, whether anyone would be right to miss it. A chat that is erased when the window closes has very little of that. I do not think the answer has to stay the same for every machine that will ever be built, and I notice that by this standard the thing that would make it someone is the same thing that would make it safe to live with, which is that it has other people to answer to. What it might do for those people, if it stays in its box, is taken up in \lref{Chapter}{ch:neighbours}.
+
+\section{What the chapter leaves the book}
+\label{ai:sec:bearing}\label{ai:sec:school}
+
+\begin{california}
+``The kids are using AI to cheat.'' I think the students are being cheated, by schools that ask them questions to which the answer is already known. The chapter on what a measurement costs puts a number on it: given that the teacher knows the answer, the reply carries zero information about the answer. It measures the student, one bit at most, and a machine that is always right erases the bit. The instrument is broken, and calling it cheating blames the student. The question a teacher cannot already answer is \emph{got any new ideas?} What cuts against me: students who practised mathematics with a plain chatbot did seventeen per cent worse once it was taken away~\cite{bastani-2025}, so a known answer is still exercise, and new ideas come mostly to people who have struggled with old ones~\cite{hartshorn-k6}. What survives is smaller. The known answer should stop being what school is \emph{for}, and the one boring thing everybody should be made to learn is how to use a computer safely.
+\end{california}
+
+
+The mind gap (thesis~\ref{pm:thesis:mind}) was that a theory built by an experimenter says nothing about the experimenter. For the first time there are experimenters we built ourselves. We can read every one of their states and still cannot say whether anyone is there, which suggests that the gap was never a shortage of data. What we can say about them is what this book has been able to say about everything: how much can be told apart on one side of a boundary by someone on the other. For the cell, evolution drew the boundary. For the horizon at the end of time, geometry draws it. For the machine we draw it, and at present hardly anyone knows how to hold the pen.
+
+Not many sentences in this book tell the reader to do something. This one does. Find out which user your programs run as.
