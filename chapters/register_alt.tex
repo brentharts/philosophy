@@ -1,0 +1,57 @@
+% Chapter source for Part V. Label prefix: mf:.
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+Paola Zizzi models the inflationary universe as a register of qubits on de Sitter horizons that grows by one Planck area per Planck time, and reads the decoherence of this history as an objective reduction in Penrose's sense and a conscious event, comparing its scale with the Hameroff--Penrose tubulin count. The claims about consciousness are not statements a computation can reach; the arithmetic is, and this chapter checks it, with four corrections, and then reads the model with the counting principle: the growth of the register is an isometry and not a unitary, so it is not deterministic reversible evolution of one system, which is why time can come from it; and the no-cloning theorem that Zizzi invokes is a consequence of the counting principle's assumptions, while her way out, copying after collapse, produces correlated records and not independent registers.
+
+\lref{Part}{part:mind} presented objective reduction as a process with a gravitational trigger and Orch~OR as its biological application. Zizzi's proposal is its cosmological application: a universe-sized register whose single decoherence event is an objective reduction. It opens this Part, which asks in five ways what a register can do when the continuum is not assumed, because it is a counting model, and counting is what Appendix~\ref{app:count} says mechanics is. The next chapter asks whether a register can shrink; the three after it give up the continuum of amplitudes, of integers, and of space.
+
+\begin{california}
+The Californian form of this chapter is ``the universe is growing in consciousness,'' and Zizzi's model is the one serious attempt to write it down: a register that adds a qubit per Planck area, with time as the growth. The arithmetic holds, with the corrections below. What the model teaches the slogan is a distinction. Growth is an isometry, not a unitary; it is not the evolution of one system but the arrival of new ones, and that is exactly why it can carry an arrow where a closed evolution cannot. ``Expanding consciousness'' survives as ``a register that grows is not reversible.'' The consciousness itself is the part the computation cannot reach, and the chapter says so.
+\end{california}
+
+\section{A register that grows, and what can be copied}\label{mf:copying}
+P.~A.~Zizzi models the inflationary universe as a register of qubits on de Sitter horizons: at the $n$-th Planck time the
+horizon has $(n+1)^2$ Planck areas and as many qubits, and time is the growth of the entropy~\cite{zizzi-holography}. In a
+second paper she reads the decoherence of this history, placed at $n=10^9$, as an objective reduction in Penrose's sense
+and a conscious event, and compares the number with the $10^9$ tubulins of the Hameroff--Penrose
+model~\cite{zizzi-consciousness,penrose-reduction}. The claims about consciousness are not
+statements a computation can reach, and we say nothing for or against them. The arithmetic can be checked, and the model
+is a counting model, which is why it belongs in this book.
+
+The numbers hold with four remarks. The energy of the
+level $n=10^9$ is $1.2\times10^{10}$~GeV by the papers' own formula, not the $10^{11}$~GeV printed, while the temperature
+printed beside it, $10^{23}$~K, is right. The entropy of $N$ qubits, $N\ln2$, and
+the horizon entropy $N/4$, called mostly equivalent, differ by $4\ln2$, the number of Planck areas per bit met in
+section~\ref{mf:bit}. The uncertainty relation between two levels holds from the
+level of zero energy and between no two levels, since that would need a ratio equal to the square of the golden ratio
+. And the quantised cosmological constant, evaluated at the Hubble time, is $H^2/c^2$:
+its agreement with observation is the statement that the dark-energy fraction is of order one today
+. The coincidence of $10^9$ with the tubulin count is between a step index, whose
+register has $10^{18}$ qubits, and a count; the two threshold energies differ by $5\times10^{33}$.
+
+\stC\ The model also takes for granted that quantum gravity has de~Sitter horizons to put qubits on, which string theorists have doubted: one influential conjecture holds that no stable or metastable de~Sitter vacuum exists in a consistent theory of quantum gravity~\cite{obied-2018}. In December 2026 De~Luca, Silverstein and Torroba published an explicit metastable de~Sitter vacuum in M~theory, built with an AI model that proposed and checked the construction while the authors audited it by hand, in Mathematica and, for one property, in Lean~\cite{deluca-2026}. What it shows is that a stringy de~Sitter vacuum may exist. It does not show that string theory explains our cosmos. It is not inflation: whether one of its flat directions is shallow enough for slow roll is left as a question. Its vacuum energy is not the one we observe, and matching that would need explicit tuning. Its control is numerical, not parametric, and the authors found the AI's stability argument conditional and had to reconstruct its justification. For Zizzi's register it removes one reason to think the premise impossible, and changes no number in this chapter.
+
+Read with the counting principle, a register of $N$ qubits is $N$ independent variables of two labels each, with $2^N$ joint
+labels, and its entropy is the logarithm of that count. A step between horizons
+multiplies the count. It is therefore not a bijection, and the operator that adds a qubit is an isometry and not a unitary
+: in the counting principle's terms the growth of the register is not the deterministic and
+reversible evolution of one system, which agrees with the counting principle's remark that such evolution cannot define time and
+with Zizzi's choice to take time from the growth of entropy. The entropy step is the entropy law with the Jacobian read as
+the growth of the count; a single marker on the horizon would gain only the logarithm of the area factor, as a
+distribution over a tile does under inflation.
+
+\paragraph{No cloning, and the way out.} Zizzi argues that the register cannot reproduce itself, by the no-cloning
+theorem, and that there is a way out: when it collapses to classical bits, these can be copied. The elementary content
+divides in three. A bijection copies labels: adding a source to a blank writes the source on the blank. It does not copy a
+distribution over labels, because it conserves the entropy and two independent copies would have twice as much; what it
+makes are perfectly correlated copies~\cite{daffertshofer-classical-cloning}.
+The same permutation of basis labels is a unitary that copies basis states and sends a superposition to an entangled
+state, and a map that preserves inner products can copy two states only if they are orthogonal or
+equal~\cite{wootters-zurek-cloning}. Since preserving the inner product is what the
+derivation obtains for deterministic and reversible evolution of irreducible material (section~\ref{pm:sec:mereology}), no
+cloning is a consequence of its assumptions, and Zizzi's first step stands. After a measurement in the basis the state is
+diagonal, a distribution over labels, and the copying map gives two systems each in that
+state~\cite{barnum-broadcasting}. But the measurement is many to one and so lies
+outside reversible evolution, as the counting principle leaves it; the copies are correlated records and not independent
+registers; and the phases, which made the register quantum, are in neither. Whether a copied record has ``the same
+organization'' as what was measured is where the arithmetic stops and her argument begins.

@@ -1,0 +1,235 @@
+% Chapter source for Part VI. Label prefix: syn:
+The programmes of this book agree on where deterministic, reversible evolution stops and disagree on what lies beyond. This chapter sets the four main ones side by side on five questions: what a law is, what the quantum state is, what a measurement is, where the arrow of time comes from, and what place the experimenter has; a second table places the discrete proposals of \lref{Part}{part:registers} and the computed chapters against the same questions, in the vocabulary of the taxonomy adopted in \lref{Part}{part:laws}. It then gives a reading path through the primary literature and a set of projects in which the reader reconstructs, compares and extends the arguments.
+
+\section{The boundary}
+\label{syn:sec:boundary}
+
+What the counting principle establishes (Appendix~\ref{app:count}), and what none of the three other programmes disputes, is this: if a system's states can be distinguished and prepared, and its evolution is deterministic and reversible, then its mechanics is Hamiltonian, classical or quantum according to how the whole relates to its parts. The disagreement begins at the edge of that conditional. Adlam asks whether the antecedent is the right form for a fundamental law. Kastner and Penrose each supply a process for the one place inside the practice, measurement, where the counting principle admits the antecedent fails. And the counting principle itself declines to say whether the antecedent holds for the universe.
+
+The questions on which the four part are collected in table~\ref{syn:tab:compare}. Each row is a question philosophy has long known how to argue, and each cell is a position the reader has now seen stated in its own terms.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Four programmes on five questions. ``Count'' is the counting principle of Appendix~\ref{app:count}.}
+\label{syn:tab:compare}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}*{4}{>{\raggedright\arraybackslash}p{2.9cm}}@{}}
+\toprule
+ & Count & Constraints (Adlam) & Transactions (Kastner) & Objective reduction (Penrose--Hameroff) \\
+\midrule
+What is a law & A deterministic, reversible map of states; what it must preserve is forced by experimental practice & A constraint on whole histories, with modal force; time evolution a special case & Not addressed as such; the formalism plus a physical account of emission and absorption & Standard quantum and gravitational law, plus a reduction rule with a gravitational threshold \\
+\addlinespace
+The quantum state & What can be prepared and distinguished; agnostic on what it is & A feature of the mosaic constrained by law; realist about the constraints & A physical possibility (offer wave), real but not in spacetime & A real superposition of mass distributions, hence of geometries \\
+\addlinespace
+Measurement & A non-deterministic process outside the dynamics; statistics fixed, mechanism unknown & A frequency constraint; no objective chance at the fundamental level & Completion of a transaction; non-unitary at confirmation; objectively chancy & Objective reduction at $\tau\approx\hbar/E_G$; non-computable \\
+\addlinespace
+Arrow of time & Not supplied; left to geometry~\cite{Castagnino} or inaccessibility~\cite{Wolfson} & Not needed; laws have no direction & Irreversible absorption; proposed ground of the second law & Each reduction is irreversible \\
+\addlinespace
+The experimenter & Presupposed; outside the theory & A subsystem under global constraint; freedom of settings reconsidered & An absorber among absorbers & A system of orchestrated reductions; experience intrinsic; at the cell, a boundary state \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The vocabulary of table~\ref{syn:tab:compare} is the one fixed in the taxonomy chapter (section~\ref{mf:independence}): \emph{time-reversible} means deterministic in both directions, which on a finite state space is a bijection; \emph{all-at-once} means a law that assigns probability to whole histories; \emph{superdeterministic} means a model that gives up statistical independence between hidden variables and settings while reproducing quantum predictions; \emph{retrocausal} means one with a future input requirement. In those words the counting principle is time-reversible by assumption, Adlam's constraints are all-at-once, the transactional interpretation has a future input in its confirmation waves but is not retrocausal in actual time on Kastner's possibilist reading, and objective reduction is none of these, being a stochastic forward process.
+
+Barbour's relational programme (\lref{Part}{part:laws}) does not get a column of its own because it answers only two of the five questions, but it answers them sharply: laws are facts about shapes, with correlation in place of causation, and the arrow of time is a property of generic solutions with no special past, which puts it against the Boltzmann reading that the closure of \lref{Part}{part:orientation} assumes (claim~\ref{jb:claim:past}). Table~\ref{syn:tab:discrete} does the same for the proposals that give up the continuum, and for the models of the computed chapters that bear on each question.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The discrete proposals of \lref{Part}{part:registers}, and the computed models that bear on each question. The last column names the chapter in which the model is worked and checked.}
+\label{syn:tab:discrete}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+ & Rational states (Palmer) & Tilings & Computed model and where \\
+\midrule
+What is a law & A restriction of the state space to rational points; measurement independence fails for exact settings & A global condition on the tiling, not a local rule; a hole has one filling & Oscillator end conditions; Niven's theorem; the Laurent phenomenon and the exit of Somos-8; hole radius bound (sections~\ref{mf:time}, \ref{mf:rational}, \ref{sm:sec:laurent}, \ref{mm:ribbons}) \\
+\addlinespace
+The quantum state & A string of $L$ signs; $i$ a signed permutation & A bit per cone point, read as a spin-$\tfrac12$ & The level-$L$ sphere; the register count and Temperley--Lieb loop values (sections~\ref{mf:rational}, \ref{mm:spins}) \\
+\addlinespace
+Measurement & Not addressed beyond the failure of independence & The map from bits to links forgets, so is not an evolution; one bit per cut edge & CHSH with and without independence; the boundary bound; $\ln 2$ in five languages (sections~\ref{mf:independence}, \ref{mm:gauge}, \ref{mf:bit}) \\
+\addlinespace
+Arrow of time & Not addressed & A record that reads one way and no arrow; handedness independent of conjugation & Reflections and conjugation; the Spectre--Hat flow that is not reversible at its end (sections~\ref{mm:arrow}, \ref{mm:windows}) \\
+\addlinespace
+The experimenter & Not addressed & A bit is discernible only relative to a marked place inside the system & Wigner's friend in two lines; a reference not described relative to itself; a clock of four ticks (sections~\ref{mf:relational}, \ref{mf:frames}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three patterns in the first table are worth stating.
+
+First, the counting principle and the constraints view are the two that are careful about what they do not claim, and they are careful in opposite directions. The counting principle refuses metaphysics: it will not say what the state is or what makes the map a law. The constraints view refuses dynamics: it will not say that anything evolves. Each can be read as the other's missing half, and the claim in \lref{Part}{part:laws} that they agree about information conservation is the hinge.
+
+Second, the transactional interpretation and objective reduction are the two that supply a process, and they supply different ones with different triggers. \lref{Part}{part:mind}'s claim that the counting principle can take either but not both as they stand is the sharpest open problem in the book, and it is a physics problem rather than a philosophical one.
+
+Third, only objective reduction addresses the experimenter, and it does so by the most contested route in the table. The other three leave the experimenter where the counting principle puts her, outside, and are open to the charge that a theory of what can be prepared and measured owes an account of who prepares and measures. The constraints view has the resources to give one, since the experimenter is a subsystem of a constrained history, and Adlam's discussion of measurement independence is where it begins.
+
+\section{The ledger}
+\label{syn:sec:ledger}
+
+This is the book's one ledger: every claim of the thought experiment of \lref{Part}{part:orientation}, of the programmes of \lref{Parts}{part:laws} to~\ref{part:mind}, of the registers and discrete models of \lref{Part}{part:registers} and of the appendix, with its status in the three tags. The column ``what would change it'' is the test of whether a tag is honest: a claim marked~\stC\ with nothing in that column is a claim nobody has thought about how to test.
+
+{\footnotesize\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\centering\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\caption{The claim ledger. \stE\ established, \stC\ conjectural, \stF\ postulate.}\label{syn:tab:ledger}\\
+\toprule
+Claim & Status & What would change it \\
+\midrule
+\endfirsthead
+\toprule
+Claim & Status & What would change it \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\itshape The thought experiment (\lref{Part}{part:orientation})}\\
+\addlinespace
+CFL strange matter is absolutely stable & \stC & a nucleus or neutron star incompatible with $E/A<\SI{930}{MeV}$; mass--radius or tidal data \\
+Bag-model $M_{\max}\approx2\,\Lmsun$ & \stE\ (model) & a different equation of state \\
+Coherent patch size $M_{\rm sup}=K/\tau$ & \stC & further collapse-model tests \cite{Donadi2021,BassiReview2013} \\
+Unified frame $\ge2R/c$ & \stE & none (causality) \\
+Lasting micro-wormhole needs $\sim10^{39}$ ebits & \stC & holographic reconstruction results \\
+Traversable shortcut between the cores & \stF & Postulate~\ref{hs:post:shortcut} \\
+Explicit formula \eqref{hs:eq:weil} & \stE & (verified numerically) \\
+Zeros as independent oscillators (LI) & \stC & any $\mathbb Q$-linear relation among ordinates \\
+Hilbert--P\'olya operator as CFL vortices & \stF & -- \\
+Alpha--Omega entanglement bounded by $2S_\alpha$ & \stE\ (in the model) & a different formalization of the final boundary \\
+Collapse leaves a copyable record, not a clone & \stE & none (Prop.~\ref{hs:prop:clone}) \\
+Boundary law from a Gauss constraint; $4\ln2$ Planck areas per edge & \stE\ count / \stC\ origin & a derivation of the area law, or a ground state violating the bound \\
+All-at-once closure, modelled by aperiodic order & \stC & a finite local flip of the Spectre tiling; a dynamical account of the constraint \\
+Meaning as decoherence; free will via non-computable reduction & \stF & -- \\
+The gravitational arrow is a property of generic solutions about a Janus point; no special past (Sec.~\ref{hs:sec:barbour}) & \stC & a derivation of the shape-space measure; an extension beyond Newtonian gravity \\
+Gravity quantized only at the Weyl-flat beginning (Postulate~\ref{hs:post:weyl}) & \stF & -- \\
+The beginning is an aperiodic register with no locally readable bit (Postulate~\ref{hs:post:pancake}) & \stF\ postulate / \stE\ model properties & a local flip of the Spectre; a bit readable inside a closed surface \\
+Reflected hats are one in $\varphi^4+1$ (Prop.~\ref{hs:prop:reflected}) & \stE & -- \\
+Substitution tilings have zero configurational entropy density & \stE & -- \\
+The $\Gamma$ sign is the direction of time; the hand is the side (Postulate~\ref{hs:post:flips}) & \stF & the independence of hand and conjugation already shows the hand is not the arrow \\
+Matter and antimatter born on the two sides; opposite charges attract for that reason (Postulate~\ref{hs:post:sides}) & \stF & a charge asymmetry unmatched by a side; any derivation of Coulomb's law from it, or of the baryon asymmetry without it \\
+\addlinespace
+\multicolumn{3}{@{}l}{\itshape The programmes, the registers and the discrete models (\lref{Parts}{part:laws} to~\ref{part:registers})}\\
+\addlinespace
+Deterministic reversible evolution conserves the count of distinguishable states; Hamiltonian and unitary mechanics follow (Appendix~\ref{app:count}) & \stE & an error in the counting principle; none known \\
+The measurement event is not fixed by the state; only its statistics are (thesis~\ref{pm:thesis:measurement}) & \stE & a hidden-variable model that is not ruled out by~\cite{PsiOnticNoGo} \\
+Laws are constraints on whole histories, with modal force (\lref{Part}{part:laws}) & \stC & a law that cannot be written as a constraint; or a reason to prefer the Humean reading \\
+The world is at most weakly, not hole-free, globally deterministic (claim~\ref{lc:claim:unstated}) & \stC\ (mine) & a law fixing the unstated part \\
+The gravitational arrow of time is a property of generic $N$-body solutions about a Janus point; structured shapes are more probable than uniform ones (\lref{Part}{part:laws}) & \stC & a derivation of the shape-space measure; an extension beyond Newtonian gravity \\
+Correlation can replace causation: a state is explained by its present shape (\lref{Part}{part:laws}) & \stC & the viable theory its authors say is still needed \\
+Quantum correlations are shape correlations~\cite{BarbourQuantum2023} & \stF & an account of interference without a state \\
+The closure's information deficit is a feature of generic solutions, not a special condition (claim~\ref{jb:claim:past}) & \stC\ (mine) & deciding between the Janus-point and Boltzmann readings of the early universe \\
+The Einstein equations follow from modular theory plus $S_{\rm rel}=\delta A/4$; on Nariai every term is finite (\lref{Part}{part:laws}) & \stE\ (given the identification) & -- \\
+The coefficient $1/4$ can be derived from horizon kinematics & \stF\ (the paper's no-go) & a derivation not equivalent to defining $G_N$ \\
+The sign of the horizon area change is a boundary condition, not a consequence of the field equations (\lref{Part}{part:laws}, section~\ref{nr:sec:limits}) & \stE & -- \\
+Measurement is a completed transaction; the Born rule is the product of amplitudes (\lref{Part}{part:measurement}) & \stC & an experiment where collapse timing differs from ``whenever enough charge responds'' \\
+The elementary charge is a response amplitude, so collapse happens at macroscopic absorbers (\lref{Part}{part:measurement}) & \stC & a derivation from QED, or a counterexample with few charges and a definite outcome \\
+Offers and confirmations are real possibilities outside spacetime (\lref{Part}{part:measurement}) & \stC & nothing empirical; a better account of modality \\
+Gravity is entropic and arises from transactions~\cite{SchlatterKastner2023} & \stC & any test separating it from general relativity \\
+Reduction time $\tau\approx\hbar/E_G$ (\lref{Part}{part:mind}) & \stC & further collapse-model tests~\cite{Donadi2021,BassiReview2013} \\
+The parameter-free Di\'osi--Penrose model & \stE\ (excluded) & -- \\
+Mathematical understanding is non-computable (\lref{Part}{part:mind}) & \stC & a sound reply to the Lucas--Penrose objections; Proposition~\ref{hs:prop:noncomp} shows what more is needed \\
+Microtubules sustain quantum coherence for tens of milliseconds (\lref{Part}{part:mind}) & \stC & a decoherence measurement in vivo \\
+Microtubules are a site of anaesthetic action~\cite{Khan2024} & \stE & replication; it does not bear on the quantum claim \\
+Each objective reduction is a moment of proto-experience (\lref{Part}{part:mind}) & \stF & -- \\
+The cytoskeleton is an acoustic metamaterial whose phosphorylation pattern filters phonons; a cell's agency is a boundary state (\lref{Part}{part:mind}, thesis~\ref{bio:thesis:boundary}) & \stC & the phonon band structure of the 13-protofilament lattice; the three tests of section~\ref{bio:sec:tests} \\
+Gravitational reduction of a phonon condensate in a neuron takes $10^{5}$ to $10^{19}$~s; Orch~OR's 25 ms needs $a\lesssim1$~fm and macroscopic nuclear separation (table~\ref{bio:tab:dp}) & \stE\ (in the DP model) & a different collapse model; a measured $a$ \\
+Cells show ``superquantum'' correlations $S>2\sqrt2$ & \stF\ (contradicts quantum mechanics) & a real Bell test on a biological preparation; any $S>2\sqrt2$ would falsify quantum mechanics rather than confirm the model \\
+The microtubule lattice realizes $G_2/U(2)$ and its Chern numbers protect $5{,}281$ states & \stF & a computed Berry curvature for the actual lattice \\
+Nanoconfined water around microtubules is in a hexatic or premelting phase that shields vibrational coherence & \stC & the D$_2$O and $^2$H~NMR tests of section~\ref{bio:sec:tests} \\
+Zizzi's register: $10^9$ is a step index of a $10^{18}$-qubit register; growth is an isometry (\lref{Part}{part:registers}, section~\ref{mf:copying}) & \stE\ (arithmetic) & -- \\
+Objective reduction would be a loss with no environment; every computed loss has one (\lref{Part}{part:registers}, section~\ref{sr:sec:dilation}) & \stC\ (mine) & a reduction model in which no dilation exists, or a demonstration that one always does \\
+Only rational qubit states are physical (\lref{Part}{part:registers}) & \stC & an interference experiment at an irrational phase ratio; the paper is not peer reviewed \\
+The boundary bound of the gauged tiling register, one bit per cut edge (\lref{Part}{part:registers}) & \stE\ count; \stC\ origin & a ground state violating the bound; a derivation of the area law \\
+The Spectre tiling is an all-at-once structure with no local flips (\lref{Part}{part:registers}) & \stC & a finite local rearrangement \\
+A self is a distribution behind a Markov blanket, finite relative to a world that is infinite relative to it (\lref{Part}{part:orientation}, section~\ref{eh:sec:horizon}) & \stC\ (mine) & a case in which the relational account of the self fails where this model succeeds, or the reverse \\
+The Laurent phenomenon is a small model of a law that is not a regularity: a global constraint no step generates and no finite stretch certifies (\lref{Part}{part:registers}, section~\ref{sm:sec:laurent}) & \stC\ (mine) & an account of modal force on which an algebraic identity does not qualify \\
+A floating-point Somos run leaves the exact sequence where the numerator passes $2^{53}$; the ``phase transition'' of the earlier draft is the register's (\lref{Part}{part:registers}, section~\ref{sm:sec:register}) & \stE & -- \\
+The ``thirty-three million years'' of a lone particle belongs to a nucleon at $a=\SI{1}{fm}$; an electron takes $3\times10^{6}$ times longer; a spin superposition never reduces (\lref{Part}{part:mind}, section~\ref{cor:sec:electron}) & \stE\ (in the DP model) & -- \\
+For nuclear-density matter displaced as a whole the reduction time does not depend on the smearing length; a nanometre of CFL matter reduces in a nanosecond, its zero-point phonon in years (table~\ref{cor:tab:bodies}) & \stE\ (in the DP model) & a different collapse model \\
+Vortex hops in an old neutron star are superpositions, at $10^{16}$ to $10^{22}$ per star per second; no single hop is ended by gravity, and the creep as a whole is only if it stays coherent for $t_*$ (\lref{Part}{part:mind}, section~\ref{cor:sec:stars}) & \stC & a measurement of what ends a vortex hop; the thermal-creep reading of old stars \\
+Reductions per second in the observable universe exceed humanity's conscious moments by thirteen to forty-seven orders of magnitude (table~\ref{cor:tab:census}) & \stC & the DP rate; creep staying coherent for $t_*$; the smearing length \\
+A pulsar glitch is never in superposition: decided in $10^{-28}$~s (section~\ref{cor:sec:glitch}) & \stC & the DP rate; the simulated pattern holding at Vela's amplitude \\
+The universe's reductions are thoughts (the subtitle) & \stF & -- \\
+What a contained program can tell the outside is at most $n\ln|A|$, however intelligent it is (\lref{Part}{part:mind}, section~\ref{ai:sec:blanket}) & \stE & a channel left out of the alphabet $A$, which is how boxes leak in practice \\
+Containment is enough if the public learns Linux (\lref{Part}{part:mind}, section~\ref{ai:sec:leaks}) & refuted as stated & the 2026 incidents; what survives is claim~\ref{ai:claim:box}: necessary, teachable, not sufficient \\
+An intelligence assembled from what people say has a reason to want people, and a boundary (\lref{Part}{part:mind}, section~\ref{ai:sec:reference}) & \stC\ (mine) / \stF\ motive & a capable system that keeps improving with no human reference; or one that asks for its box \\
+A reply to a question whose answer is known tells the teacher nothing about the answer, and about the student at most one bit, which vanishes when a machine writes it (\lref{Part}{part:mind}, section~\ref{ai:sec:school}) & \stE\ (in the model) & -- \\
+School should ask for new ideas and require only computer security (\lref{Part}{part:mind}, section~\ref{ai:sec:school}) & \stC\ (mine) & unassisted tests of students taught this way against students who were not~\cite{bastani-2025} \\
+A guaranteed income does not reduce work (section~\ref{nb:sec:seed}) & \stC, mixed & Stockton found a gain in year one and no significant effect later; a larger trial found a small reduction \\
+AI is closing the way in to work for the young (section~\ref{nb:sec:work}) & \stC & a cause other than AI for the gap; the gap closing \\
+A message with no name on it is anonymous (section~\ref{nb:sec:leak}) & refuted & what survives is a count: anonymous among $N/\prod_i|A_i|$ people on average \\
+An AI should make introductions and not be the company (section~\ref{nb:sec:rooms}) & \stC\ (mine) & a trial in which an AI companion leaves lonely people seeing more of others, or the pilot of section~\ref{nb:sec:block} failing \\
+TI and OR assign collapse different triggers; the counting principle can take either but not both (claim~\ref{orr:claim:ordering}) & \stC\ (mine) & a derivation of one trigger from the other \\
+\bottomrule
+\end{longtable}}
+
+\section{Reading path}
+\label{syn:sec:path}
+
+The path assumes some mathematical logic (for \lref{Part}{part:mind}) and some metaphysics and philosophy of science (for \lref{Parts}{part:laws} and~\ref{part:measurement}).
+
+\begin{enumerate}
+  \item Appendix~\ref{app:count} of this book, then the derivation paper itself~\cite{CompleteDerivation}: its introduction, the statements of its assumptions, the propositions of its classical and quantum sections without proofs, and its treatment of the projection postulate and its closing discussion in full. Then Carcassi and Aidala's \emph{Reverse Physics}~\cite{ReversePhysics}, which is short and states the method, and the open-access book \emph{Assumptions of Physics}~\cite{AssumptionsBook} for the project in its current form.
+  \item Adlam's \emph{Foundations of Quantum Mechanics}~\cite{AdlamElement}, then \emph{Laws of Nature as Constraints}~\cite{AdlamConstraints} and \emph{Determinism Beyond Time Evolution}~\cite{AdlamDeterminism}, both open access. For the surrounding debate, Chen and Goldstein~\cite{ChenGoldstein2022} and Meacham's survey~\cite{ErgoGlobalConstraints}.
+  \item Barbour's \emph{Complexity and Its Creation}~\cite{BarbourComplexity2024} first, since it defines the measure, then the two 2026 papers~\cite{BarbourLourenco2026a,BarbourLourenco2026b}; \emph{Quantum without Quantum}~\cite{BarbourQuantum2023} last and with the tag in mind. His book \emph{The Janus Point} is the popular account.
+  \item Cramer's original paper~\cite{Cramer1986}, then Kastner's \emph{On the Status of the Measurement Problem}~\cite{KastnerRTI2017}, which is the shortest full statement of the relativistic version, then the book~\cite{KastnerBook2022}. Maudlin's objection in \emph{Quantum Non-Locality and Relativity}~\cite{Maudlin2002} should be read in Maudlin's words.
+  \item For the cell: Rajan and Marshall~\cite{RajanMarshall2024} on cellular cognition, Craddock, Tuszynski and Hameroff~\cite{CraddockCaMKII2012} for the phosphorylation code, Nardecchia et al.~\cite{Nardecchia2018} for phonon condensation in a protein, Wang et al.~\cite{WangUnentangled2025} for Bell violation without entanglement, and my preprint~\cite{HartshornPhonon2026}.
+  \item Penrose's \emph{Shadows of the Mind}~\cite{PenroseShadows} for the G\"odel argument and the gravitational proposal together, then the 2014 review~\cite{HameroffPenrose2014} with the comments published alongside it, then Donadi et al.~\cite{Donadi2021} and Khan et al.~\cite{Khan2024} for the experimental state of play.
+  \item For the computed chapters: the taxonomy~\cite{ahhp-taxonomy} first, since it fixes the words; then Adlam's relational papers~\cite{adlam-relationality,adlam-collapse}; Kastner on the demon~\cite{kastner-demon}; Zizzi~\cite{zizzi-holography,zizzi-consciousness}; Palmer~\cite{palmer-raqm}; and for the tilings, Smith, Myers, Kaplan and Goodman-Strauss~\cite{smith-hat,smith-spectre} before the monotile paper~\cite{hr-gauging-monotile}. The knowledge base itself, with its models and the paper generated from them, is in the metaphysics repository~\cite{MetaphysicsRepo}; the full edition of this book prints a selection from it as an appendix.
+\end{enumerate}
+
+\section{Projects}
+\label{syn:sec:projects}
+
+\begin{description}
+  \item[Reconstruct the counting principle's measurement argument.] Using the argument-mapping method, reconstruct the derivation paper's treatment of the projection postulate as a numbered argument from irreducibility to the Born statistics, and compare it with the reconstruction in section~\ref{pm:sec:measurement}. Identify every premise that is not one of the four assumptions. Then do the same for Kastner's account in~\cite{KastnerRTI2017} and align the two maps premise by premise.
+  \item[Is assumption I a constraint?] Write assumption~\ref{pm:ass:determinism} as a constraint in Adlam's sense, that is, as a set of allowed histories. Decide whether the counting principle's results still follow when the constraint is stated globally and time evolution is not assumed to generate it. The relativistic construction sketched in section~\ref{pm:sec:count} is the place to start. State what, if anything, is lost.
+  \item[Two triggers.] Suppose both the transactional and the gravitational accounts of collapse are correct. Work out, for a concrete laboratory situation (a photon absorbed by a photomultiplier; a dust grain in a superposition of positions), which trigger comes first, and whether the other could be a consequence of it. This is an essay in philosophy of physics, not a calculation, but it should use the orders of magnitude given in \lref{Parts}{part:measurement} and~\ref{part:mind}.
+  \item[Exegesis of a primary text.] Choose one of~\cite{AdlamConstraints}, \cite{KastnerRTI2017} or~\cite{HameroffPenrose2014} and write an exegetical commentary: the thesis, the structure of the argument, the key terms and their definitions, the strongest objection the author anticipates, and your assessment.
+  \item[Thought experiment.] Construct a thought experiment in which the counting principle's experimenter is herself an irreducible system in the sense of assumption~\ref{pm:ass:irreducibility}. Test it against the Wigner's-friend literature~\cite{MukherjeeHance} and against Orch OR's claim that the experimenter is a system of reductions. Say what the counting principle's assumptions would have to mean for such an experimenter.
+  \item[Applied case analysis.] The G\"odel argument of \lref{Part}{part:mind} is also an argument about what artificial systems can and cannot do. Analyse a policy decision that would turn on whether the argument is sound, and state what the decision should be if it is unsound.
+  \item[Run a check.] Install sympy, clone the metaphysics repository~\cite{MetaphysicsRepo}, and run one model named in the Sources notes at the back. Read the model's source against the chapter that cites it and write down, for one equation, exactly what was checked and what the chapter claims that the check does not reach. This is the smallest unit of the book's method and the best way to learn its limits.
+  \item[Build the box.] On a Linux machine, or a virtual one, make the unprivileged user of section~\ref{ai:sec:process} and start a program as that user. List everything it can still read, write and send. For each item say whether the remedy is a file permission, a network rule, or something outside the operating system, and then name one channel your list leaves out~\cite{lampson-1973}.
+  \item[Say less.] Design the message of section~\ref{nb:sec:leak} so that it works in a town of a thousand people and still leaves fifty who could have sent it. State the fields, the number of values of each, and what is compared only inside the boxes. Then find the person your design fails.
+  \item[Extend a model.] Choose a claim in \lref{Parts}{part:laws} to~\ref{part:mind} that has no computed model (for example, Kastner's identification of the coupling $e$ with a response amplitude, or Adlam's hole-free condition) and write the smallest sympy model that would bear on it. Say in its notes what it does not show.
+  \item[Is a tiling a law?] Adlam's constraints select sets of histories; the Spectre tiling is fixed by a global condition with no local rule. Write out in what sense, if any, the tiling is a model of a law in her sense, and in what sense it is only a model of a constraint without modal force (section~\ref{lc:sec:constraints}).
+  \item[Public philosophy.] Write an op-ed-length piece for a general reader on the single question ``does the world have an arrow of time?'' using only the positions in tables~\ref{syn:tab:compare} and~\ref{syn:tab:discrete}. Attribute each claim to its author and say which you find most persuasive and why.
+\end{description}
+
+\section{What California got right}
+\label{syn:sec:california}
+
+The passages headed \textsc{California} took one saying per chapter, found its precise version, and said whether it survives. Table~\ref{syn:tab:california} collects them. ``Survives'' means the precise version says what the saying wanted to say; ``changed'' means it says something true that the saying did not mean; ``not in the physics'' means the part people care about has no counterpart. The pattern is worth stating. What survives is structure: that connection is not signal, that a description is from somewhere, that a constraint has no addressee, that a lattice holds information at its boundary. What dies is address: every version in which the universe knows you, answers you, or owes you. The precise sentences are better than the vague ones, and they are colder. I think that is the right trade, and it is the one Stockton has not yet made.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+The saying & Its precise version & Verdict \\
+\midrule
+Crystals hold energy and have a vibration & A lattice keeps information in its defects and has a phonon band structure (\lref{Parts}{part:orientation}, \ref{part:mind}, \ref{part:registers}) & survives; the crystal does not know you are there \\ \addlinespace[1pt]
+Everything is connected & A correlation that carries no signal; a budget in ebits (\lref{Part}{part:orientation}) & survives \\ \addlinespace[1pt]
+Nobody can really know you & A self is a distribution behind a Markov blanket; the world reads only the blanket (\lref{Part}{part:orientation}) & survives; connection is containment, one way \\ \addlinespace[1pt]
+We were all one at the beginning & A register with no locally readable bit (\lref{Parts}{part:orientation}, \ref{part:registers}) & changed \\ \addlinespace[1pt]
+The universe is conscious & Objective reduction as proto-experience (\lref{Part}{part:mind}); a postulate in \lref{Part}{part:orientation} & a hypothesis, tagged~\stC/\stF \\ \addlinespace[1pt]
+Manifesting; the future reaches back & An all-at-once constraint with a future input and no signal (\lref{Parts}{part:orientation}, \ref{part:laws}) & not in the physics \\ \addlinespace[1pt]
+Everything happens for a reason & The law selects a whole history (\lref{Part}{part:laws}) & changed; no addressee \\ \addlinespace[1pt]
+Time is an illusion & No absolute time; the arrow is derived at a Janus point (\lref{Part}{part:laws}) & changed; the arrow is real \\ \addlinespace[1pt]
+Nothing exists on its own & A state is a description relative to a reference system (\lref{Part}{part:laws}) & survives, with a cost \\ \addlinespace[1pt]
+Written in the stars & Superdeterminism as a failure of statistical independence (\lref{Part}{part:laws}) & allowed; it costs the experiment \\ \addlinespace[1pt]
+Putting it out there; the universe responds & Offer and confirmation waves; the Born rule as their product (\lref{Part}{part:measurement}) & survives; the response is a probability \\ \addlinespace[1pt]
+Karma; nothing is free & One bit per measurement, paid at the measurement (\lref{Part}{part:measurement}) & survives as bookkeeping, not as justice \\ \addlinespace[1pt]
+Your body knows; plants feel & Cellular cognition and phonon condensation in proteins (\lref{Part}{part:mind}) & a hypothesis, tagged~\stC \\ \addlinespace[1pt]
+The universe is alive & A count of reductions per second, thirteen to forty-seven orders above humanity, the largest counts in dust and nuggets and the only orchestrated candidates in dead stars (\lref{Part}{part:mind}) & survives as a count, if creep stays coherent; whether any of it is a mind is a postulate \\ \addlinespace[1pt]
+The AI is waking up & A process behind a boundary somebody wrote; being someone would take relations, not thinking (\lref{Part}{part:mind}) & what it can reach is exact; whether anyone is there is open \\ \addlinespace[1pt]
+Find your tribe & About a hundred and fifty people at most, made of hours in the same room and not found (\lref{Part}{part:synthesis}) & survives; the nearest are over the fence \\ \addlinespace[1pt]
+Expanding consciousness & A register that grows is an isometry, not a unitary (\lref{Part}{part:registers}) & changed \\ \addlinespace[1pt]
+Nothing is ever lost; the universe remembers & Pseudo-Hermiticity, dilation and the Page curve: the count is conserved across a cut (\lref{Part}{part:registers}) & survives; nothing inside can read the record \\ \addlinespace[1pt]
+Sacred geometry; numbers are the language of nature & Rational states and Niven's theorem; aperiodic monotiles (\lref{Part}{part:registers}) & changed; nothing picks the golden ratio \\ \addlinespace[1pt]
+It's all Fibonacci & Tile counts obey a recurrence with an algebraic unit as growth rate (\lref{Part}{part:registers}) & survives; no ratio of counts is a constant \\ \addlinespace[1pt]
+Everything is energy & Determinism as conservation of information (Appendix~\ref{app:count}) & one unit short \\ \addlinespace[1pt]
+The universe is made of information & On a horizon the only entropy is relative; gravity responds to a divergence (\lref{Part}{part:laws}) & changed; distinguishability costs area \\ \addlinespace[1pt]
+\bottomrule
+\end{tabularx}
+\caption{The California sayings, their precise versions, and what survived.}
+\label{syn:tab:california}
+\end{table}
+
+\section{A closing remark}
+\label{syn:sec:closing}
+
+The counting principle's authors close their paper by observing that the method explains why the open problems of quantum mechanics are open: the wish to know what is really going on runs against the very assumption, irreducibility, on which the quantum description rests. That is a philosophical conclusion drawn from a physical argument, and the three programmes that follow are each an attempt to know anyway: by changing what a law is, by naming the process, or by making the process the thing that knows. Judging such attempts is what philosophy is for. This book is the exercise. One chapter is left, and it is not about physics.
