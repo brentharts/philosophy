@@ -11,6 +11,7 @@ files no longer build as standalone documents.
     tools/build_book.py --clean all     # remove build files and the PDF
     tools/build_book.py -v              # show the full latexmk output
     tools/build_book.py --engine xelatex
+    tools/build_book.py --alt           # build book/book_alt.pdf, the concise edition (chapters/*_alt.tex sources)
     tools/build_book.py --tiny          # build book/tiny_book.pdf, the condensed edition (9pt, tiny_*.tex sources)
 """
 import argparse
@@ -23,6 +24,7 @@ from pathlib import Path
 BOOK_DIR = Path(__file__).resolve().parent.parent / "book"
 BOOK_TEX = "book.tex"
 TINY_TEX = "tiny_book.tex"
+ALT_TEX = "book_alt.tex"
 ENGINE_FLAGS = {"pdflatex": "-pdf", "xelatex": "-xelatex", "lualatex": "-lualatex"}
 
 
@@ -31,6 +33,8 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tiny", action="store_true",
                     help="build the condensed edition, book/tiny_book.tex, instead of the full book")
+    ap.add_argument("--alt", action="store_true",
+                    help="build the concise edition, book/book_alt.tex (chapters/*_alt.tex sources)")
     ap.add_argument("--engine", choices=ENGINE_FLAGS, default="pdflatex")
     ap.add_argument("--force", action="store_true", help="rebuild even if up to date (latexmk -g)")
     ap.add_argument("--clean", nargs="?", const="aux", choices=["aux", "all"],
@@ -50,7 +54,7 @@ def main() -> int:
         cmd += ["-interaction=nonstopmode", "-file-line-error", "-halt-on-error"]
         if args.force:
             cmd.append("-g")
-    book_tex = TINY_TEX if args.tiny else BOOK_TEX
+    book_tex = ALT_TEX if args.alt else TINY_TEX if args.tiny else BOOK_TEX
     cmd.append(book_tex)
 
     start = time.monotonic()
