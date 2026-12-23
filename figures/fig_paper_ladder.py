@@ -23,7 +23,7 @@ rows = [
     ("1 nm of strange matter displaced by 1 pm", 1.1e-9, None, 3),
     ("Orch OR: 2×10¹⁰ tubulins", 0.025, None, 6),
     ("270 m of one vortex hopping one pinning site", 0.025, 2.8e5, 0),
-    ("70 nm dust grain displaced as a whole", 0.071, 3.8e3, 2),
+    ("70 nm dust grain displaced as a whole", 5.75e4, 3.11e9, 2),
     ("zero-point breathing mode of the nugget", 17 * yr, None, 3),
     ("1 nm of vortex: one tunnelling hop", 210 * yr, 2.4e9 * yr, 0),
     ("one nucleon separated from its copy", 3.2e7 * yr, 1.7e12 * yr, 5),

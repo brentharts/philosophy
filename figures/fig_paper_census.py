@@ -20,7 +20,7 @@ human = g["all human brains, 40 Hz"]
 rows = [("all human\nbrains, 40 Hz", human, 0, None),
         ("dead stars,\ncreep floor\na = 0.54 Å", g["dead stars, creep floor, a = 0.54 A"], 1, "//"),
         ("dead stars,\ncreep floor\na = 1 fm\n(no dynamics)", g["dead stars, creep floor, a = 1 fm"], 1, None),
-        ("cold dust\ngrains\na = 0.54 Å", c["dark-cloud carbon grains, a = 0.54 A"], 2, "//"),
+        ("cold dust\ngrains\na = 0.54 Å\n(ceiling)", c["dark-cloud carbon grains, a = 0.54 A"], 2, "//"),
         ("cold dust\ngrains\na = 1 fm\n(no dynamics)", c["dark-cloud carbon grains, a = 1 fm"], 2, None),
         ("strange-matter\nnuggets\n(if stable)", c["0.1 nm CFL nuggets, if strange matter is stable"], 3, "//")]
 fig, ax = figure(w=7.6, h=4.6)
