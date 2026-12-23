@@ -45,6 +45,17 @@ What the recomputation found:
 
 The same revision reshaped the book around its argument rather than its sources: *How to Read This Book* now comes before the thought experiment; Part IV runs brain → cell → cosmos; the two register chapters open a retitled Part V, *Registers Against the Continuum* (a register can grow, seem to shrink, be rational, fail to stay integer, be a tiling); the thought experiment's claim ledger is merged into the book's single ledger in Part VI; and every chapter's sources are collected at the back.
 
+## The concise edition
+
+`make book_alt` builds `book/book_alt.pdf` from `book/book_alt.tex` and the `chapters/*_alt.tex` sources: about 195 pages against 245.
+
+- **No Appendix D.** The checked equations stay in the full edition and in `models/`; the `[checked: ...]` tags are gone from the text.
+- **One appendix for the foundations.** `chapters/foundation_alt.tex`, *The Counting Principle*, replaces Appendices A-C: four statements, the four places they stop, a thesis on choice, and a section saying whose work it rests on.
+- **Chapter openings, not abstracts.** Each chapter's abstract is now its first paragraph.
+- **Its own vocabulary.** The running text says "the counting principle" and credits Carcassi and Aidala once in Chapter 1, once in the appendix, and in the Sources notes.
+
+The `_alt` files are hand-edited forks. `tools/fork_alt.py` made the first cut and will not overwrite them unless given `--force`.
+
 ## It thinks, in a box
 
 A chapter on artificial intelligence closes Part IV (*It Thinks, in a Box*, `chapters/ai_box.tex`; `models/ai_box.py`, 12 checks, 3 equations in Appendix D). It condenses the containment and school arguments of the companion [Linux-Notes](https://github.com/brentharts/Linux-Notes) book and reads them in this book's terms.

@@ -1,8 +1,13 @@
 # The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
-.PHONY: book appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean
+.PHONY: book book_alt appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean
 
 book: appendix
 	python3 tools/build_book.py
+
+# The concise edition: book/book_alt.tex and chapters/*_alt.tex (hand-edited forks; tools/fork_alt.py made the first cut).
+# No Appendix D, Appendices A-C as one, abstracts as chapter openings.
+book_alt:
+	python3 tools/build_book.py --alt
 
 # Regenerate chapters/appendix_checks.tex from kb/equations.json (the checked equations the chapters cite)
 appendix:
