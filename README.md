@@ -69,6 +69,17 @@ The `_alt` files are hand-edited forks. `tools/fork_alt.py` made the first cut a
 
 The `_tiny` files are hand-edited forks of the `_alt` files. `tools/fork_tiny.py` made the first cut (it strips figures and tables) and will not overwrite them unless given `--force`.
 
+## The micro edition
+
+`make book_micro` builds `book/book_micro.pdf` from `book/book_micro.tex` and the `chapters/*_micro.tex` sources: under 100 pages, for the reader who is not an expert in mathematics or physics.
+
+- **Small type.** The working (equations, numbers, proofs' statements, pointers into the literature) is set in `\footnotesize` inside a `technical` environment, defined in `book/book_micro.tex`. The Preface tells the reader to skip it; the argument is carried by the full-size text.
+- **Cut.** Every proof. From the closure chapter: the counting of frames, the recurrence bound, the two lenses on entropy and the Bell cost. From Parts II and III: where a count and a constraint part, the derivation and the squeezed states on the Nariai horizon, frames and clocks, the detector array. From Part V: pseudo-Hermiticity, the Kasner orbit, the elliptic curve and the fixed-width register of the Somos chapter, and the tilings in three dimensions with the moving curvature. From the last chapter: the reading path and the projects.
+- **Openings.** A few chapters open with a plain-language paragraph written for this edition; each is marked `% MICRO:` in its source.
+- **Layout.** Parts do not take a page, the margins are one inch, the sources and the bibliography are in two columns, and `tools/micro_refs.py` writes `book/references_micro.tex` with only the entries the edition cites (the Makefile runs it before each build).
+
+The `_micro` files are hand-edited forks of the `_tiny` files. `tools/fork_micro.py` made the first cut from a plan of what to keep, set small or drop (`tools/fork_micro.py --plan` prints it with word counts) and will not overwrite them unless given `--force`.
+
 ## Laws Without a Clock
 
 `make paper-noclock` builds `papers/no_clock/no_clock.pdf`, a philosophy-of-physics paper drawn from the tiny edition: Barbour's shapes against Adlam's constraints, where each leaves the observer, and how a theory with a future input closes its loops. See `papers/no_clock/README.md`.
