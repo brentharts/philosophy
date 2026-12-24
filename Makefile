@@ -1,5 +1,5 @@
 # The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
-.PHONY: book book_alt book_tiny book_micro appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean paper-noclock
+.PHONY: book book_alt book_tiny book_micro book_simple appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean paper-noclock
 
 book: appendix
 	python3 tools/build_book.py
@@ -20,6 +20,13 @@ book_tiny:
 book_micro:
 	python3 tools/micro_refs.py
 	python3 tools/build_book.py --micro
+
+# The simple edition: book/book_simple.tex and chapters/*_simple.tex. Written from the author's sketch and the
+# micro edition, for readers of all ages: Part I for elementary school, Part II for high school, Part III for
+# the advanced reader. About sixty pages at most, with figures. Tags are [FACT], [IDEA], [GUESS].
+book_simple:
+	python3 tools/micro_refs.py simple
+	python3 tools/build_book.py --simple
 
 # Regenerate chapters/appendix_checks.tex from kb/equations.json (the checked equations the chapters cite)
 appendix:

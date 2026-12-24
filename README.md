@@ -80,6 +80,16 @@ The `_tiny` files are hand-edited forks of the `_alt` files. `tools/fork_tiny.py
 
 The `_micro` files are hand-edited forks of the `_tiny` files. `tools/fork_micro.py` made the first cut from a plan of what to keep, set small or drop (`tools/fork_micro.py --plan` prints it with word counts) and will not overwrite them unless given `--force`.
 
+## The simple edition
+
+`make book_simple` builds `book/book_simple.pdf` from `book/book_simple.tex` and the `chapters/*_simple.tex` sources: about 50 pages, for readers of all ages. It is not a fork. It is written from the author's sketch and the micro edition, and it gets harder as it goes; the line above each chapter title shows the level.
+
+- **Part I, Start Here** (six chapters, for everyone). Readers starting in elementary school can keep up; there are no equations. A particle as an ordered list of events, why order matters, keeping count, the boundary, the falling tree, and checking what people say.
+- **Part II, Going Further** (eleven chapters, for high school). Barbour, Adlam and the monotiles, clocks and the light clock, bits and horizons, the perfect glass, Kastner's handshake and the zero-capacity rule, the cost of a bit, Big Bangless, objective reduction and the cell, the census of dead stars, and AI in a box.
+- **Part III, The Deep End** (five chapters, for the advanced reader). The event horizon of the self, registers, the Alpha and Omega closure, gravity from a divergence, and the ledger, stated as the longer editions state them.
+- **Tags and boxes.** The tags are `[FACT]`, `[IDEA]` and `[GUESS]` (the `[E]`, `[C]`, `[F]` of the other editions). `tryit` and `trymath` boxes give something to do or a short sum; `saying` passages are the California passages. All are defined in `book/book_simple.tex`, with the figures drawn in TikZ in the chapter files.
+- **Back matter.** A glossary, a short page of sources, and `book/references_simple.tex`, written by `tools/micro_refs.py simple` (the Makefile runs it before each build).
+
 ## Laws Without a Clock
 
 `make paper-noclock` builds `papers/no_clock/no_clock.pdf`, a philosophy-of-physics paper drawn from the tiny edition: Barbour's shapes against Adlam's constraints, where each leaves the observer, and how a theory with a future input closes its loops. See `papers/no_clock/README.md`.
