@@ -1,0 +1,59 @@
+% SIMPLE EDITION, Part II (level 2). From the author's sketch (sections 3.2, 3.3) and the constraints and tilings chapters.
+Ever since Newton, a law of nature has meant one kind of thing: a rule that takes the world as it is now and produces the world a moment later. A video game works that way. The game engine looks at the current frame and computes the next frame, sixty times a second. Physicists call it \term{time evolution}.
+
+\Idea\ The philosopher of physics Emily Adlam thinks that picture is too narrow. She proposes that the deepest laws are not rules for making the next frame. They are \term{constraints on whole histories}: rules that a complete story of the universe, from one end to the other, either obeys or does not.
+
+\section{Sudoku}
+Think of a Sudoku puzzle. The rule is that every row, every column and every box contains each number exactly once. That rule does not say ``start at the top left and work downward.'' It has no first square and no direction. It is a condition on the \emph{finished grid}, all at once.
+
+\begin{center}
+\begin{tikzpicture}[font=\normalsize, x=0.62cm, y=0.62cm]
+  \draw[step=1, gray] (0,0) grid (4,4);
+  \draw[very thick] (0,0) rectangle (4,4);
+  \draw[very thick] (2,0) -- (2,4); \draw[very thick] (0,2) -- (4,2);
+  \foreach \x/\y/\n in {0/3/1,1/3/2,2/3/3,3/3/4, 0/2/3,1/2/4,2/2/1,3/2/2, 0/1/2,1/1/1,2/1/4,3/1/3, 0/0/4,1/0/3,3/0/1}
+    \node at (\x+0.5,\y+0.5) {\n};
+  \fill[accent!20] (2,0) rectangle (3,1);
+  \draw[very thick, accent] (2,0) rectangle (3,1);
+  \node[accent] at (2.5,0.5) {\textbf{?}};
+  \node[align=left, anchor=west, font=\small] at (5.0,2.0) {A small Sudoku: each row, column and\\ $2\times2$ box holds 1, 2, 3 and 4 once.\\[3pt] The shaded square must be \textbf{2}.\\ Nothing \emph{pushed} a 2 into it. The rest of\\ the grid, taken as a whole, allows nothing else.};
+\end{tikzpicture}
+\end{center}
+
+Adlam calls a complete history of the universe a \term{mosaic}: everything that happens, everywhere, at all times, laid out like a finished grid. A law, for her, is a rule that says which mosaics are allowed. The old kind of law is still there as a special case. ``Each frame must follow from the frame before'' is one particular rule about mosaics. But many other rules are possible that are not of that kind.
+
+\Fact\ Physics has in fact been drifting away from the frame-by-frame picture for a long time. Here are three examples that are established science.
+\begin{itemize}
+  \item \textbf{The action principle.} A thrown ball follows the one path, out of all the paths from your hand to the ground, for which a certain total called the \emph{action} is as small as it can be. That is a rule about the whole path. You can rewrite it as a frame-by-frame rule, and you get Newton's laws, but it was not born as one.
+  \item \textbf{Einstein's gravity.} A solution of Einstein's equations is a whole spacetime, not a film. You can slice it into moments, but there are many ways to slice it and none of them is special.
+  \item \textbf{Rules about what is impossible.} Several of the deepest facts in quantum physics are stated as things no process can ever do, such as copying an unknown quantum state. They are not rules for what happens next.
+\end{itemize}
+What is new in Adlam's proposal is not the examples. It is the claim that this all-at-once form is the basic one, and the frame-by-frame form is the special case. That claim is a live idea, not a result.
+
+\section{A floor that decides all at once}
+You might wonder how a whole pattern could be fixed all at once, without something stepping through it square by square. Mathematicians recently found a beautiful example.
+
+\Fact\ In 2023 a single shape was discovered, called the \term{Hat}, whose copies cover an endless flat floor without the pattern ever repeating. (It has 13 sides, or 14 if you count one flat corner.) A cousin called the \term{Spectre} followed a few months later, and it does the same thing without even needing its mirror image. A bathroom floor of square tiles repeats over and over. A Spectre floor never does.
+
+\Fact\ In a Spectre floor you cannot lift a few tiles in the middle, turn them and put them back a different way. A computer search found no such small swap at all. Every change you can make runs in a long \emph{ribbon} right across the floor, and a hole can be filled in only one way.
+
+So here is a perfectly clear picture of an all-at-once rule. Nothing in it is quantum and no clock is ticking, yet the whole floor decides what belongs in each spot. It does not prove that nature works this way. It proves that the idea makes sense.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Picture} & \textbf{What is basic?} & \textbf{Like\ldots} \\ \midrule
+Newton's clockwork & a rule pushing \emph{now} to \emph{next} & a film, frame by frame \\
+Barbour's shape space & ratios of distances in a shape & the changing angles of a triangle \\
+Adlam's constraints & a rule on the whole history & a finished Sudoku \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{The best objection}
+There is a strong objection to all this, and you may already have thought of it. \emph{We only ever see things happen frame by frame.} Nobody has ever observed a whole history at once. So is the all-at-once form just decoration?
+
+The answer comes from Chapter~\ref{ch:boundary}. An observer is an inside, behind a boundary, and can know only what her doorway carries. A law could tie together things that are very far apart in space and time, and she would still meet those ties one at a time, as they cross her boundary. From the inside, an all-at-once world \emph{looks} local and frame-by-frame. Seeing only frames is what you would expect either way, so it cannot settle the question. Chapter~\ref{ch:bits} puts a number on that doorway.
+
+\begin{saying}{Everything happens for a reason.}
+The exact version, on Adlam's view: the reason a thing happens is not a cause that came before it. It is the whole history it belongs to. The law picks the history, and the event is in it. That is a real sense in which everything happens for a reason, and it covers the parking ticket just as thoroughly as the meeting that changed your life. What it does not give you is a reason \emph{for you}. A constraint is not addressed to anybody. \emph{Changed: no address.}
+\end{saying}

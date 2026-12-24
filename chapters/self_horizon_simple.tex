@@ -1,0 +1,30 @@
+% SIMPLE EDITION, Part III (level 3). From the self-horizon and relational chapters.
+Part III says again, in the language of the field, what Parts I and II said in pictures. It is short, and each chapter points to where the longer editions do the work. This first chapter gives ``I am because you are'' a form small enough to compute with. It uses nothing but probability distributions.
+
+\section{A self as a distribution behind a blanket}
+\Fact\ Take internal states $x$, external states $y$ and boundary states $b$. The boundary is a \term{Markov blanket} in Pearl's sense when it screens the inside from the outside: $x$ and $y$ are conditionally independent given $b$, so that $I(x;y\,|\,b)=0$ while $I(x;y)>0$. Friston proposed the blanket as the statistical signature of a living thing. The data-processing inequality then gives the doorway rule of Chapter~\ref{ch:bits}, now in natural units (nats; one bit is $\ln 2$ nats):
+\begin{equation}
+I(\text{int};\text{ext})\ \le\ H(B)\ \le\ \ln|B| .
+\end{equation}
+\Idea\ The philosophical choice is to say that this is what a self \emph{is}, for the purposes of the book: not a substance and not an act of thinking, but a region screened from the rest by a boundary, together with the distribution over its own states.
+
+\section{The horizon, and why it is one-sided}
+\Fact\ Let $\rho_{\rm self}$ be the self's distribution over the states it can be in, and $\rho_{\rm world}$ the distribution the world assigns to the same states. The Kullback--Leibler divergence
+\begin{equation}
+D(\rho_{\rm self}\,\|\,\rho_{\rm world})=\sum_x\rho_{\rm self}(x)\,\ln\frac{\rho_{\rm self}(x)}{\rho_{\rm world}(x)}
+\end{equation}
+is never negative, is zero only when the two agree, and is finite exactly when every state the self occupies is one the world gives nonzero probability. Move one tenth of the self's weight onto a state the world excludes and $D\to\infty$. That surface is the \term{event horizon of the self}: the point at which a self has states the world's description cannot reach.
+
+The divergence is not symmetric, and that is the content of the chapter. When the self's support lies strictly inside the world's, $D(\rho_{\rm self}\|\rho_{\rm world})$ is finite while $D(\rho_{\rm world}\|\rho_{\rm self})$ is infinite. A self concentrated on one allowed state $x$ sits at distance $-\ln\rho_{\rm world}(x)$, the surprise of that state. The world, which has states the self never occupies, is infinitely far from the self. \Idea\ Being inside is a relation with a direction. Descartes's \emph{I} was to be certain of itself alone; this \emph{I} is defined by a divergence with the world in its denominator. Whether that is the right model of a self is a philosophical claim. That the model has the structure the thesis asked for is a theorem.
+
+\section{Message and dictionary}
+\Fact\ A communication is a pair: a context $c$ (the dictionary) and a content $m$ (the message). The chain rule for divergence splits the disagreement between speaker $p$ and listener $q$ accordingly:
+\begin{equation}
+D\big(p(c,m)\,\|\,q(c,m)\big)=D\big(p(c)\,\|\,q(c)\big)+\sum_c p(c)\,D\big(p(m|c)\,\|\,q(m|c)\big).
+\end{equation}
+If the listener adopts the speaker's distribution over contexts, the first term vanishes and only the message remains. If the listener's dictionary has no entry for a context the speaker uses, the divergence is infinite however well the contents agree. The horizon is in the dictionary, not in the message. Two people with the same words and different worlds are infinitely far apart; two people with different words and a shared world are at a finite distance that a conversation can reduce. Communication, on this account, does not transmit the self. It aligns contexts for the length of the exchange and leaves both horizons where they were.
+
+\section{Described relative to what}
+The thesis has a counterpart in physics that is older and more exact: a state is a description of one system \emph{relative to another}. Velocity is the familiar case. \Idea\ Relational quantum mechanics holds that a quantum state is like that too, and Adlam develops a version in which a ``collapse'' is the jump in a description when a system interacts with the very reference system relative to which it is described, because a reference system is not described relative to itself. The price is that quantum mechanics does not then describe all physical facts.
+
+The standard test is Wigner's friend. A friend in a sealed laboratory measures a system and finds a definite result. Wigner, outside, describes friend and system together and finds an entangled state with no definite result yet. The predictions each can check come out the same on either reading; what differs is whether the friend's result is an absolute fact. The counting principle of the longer editions can accept that an observer's record is relative to what she can access. It cannot explain it.

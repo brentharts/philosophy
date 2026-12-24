@@ -1,0 +1,74 @@
+% SIMPLE EDITION, Part I (level 1). From the author's sketch (section 2.1, 2.2).
+In everyday life, order matters all the time. Put on your \term{socks, then your shoes}, and you are ready to go outside. Put on your \term{shoes, then your socks}, and you are going to have a very strange afternoon. The same two things happened. You ended up somewhere completely different.
+
+Not everything is like that. Put on your hat and then your coat, or your coat and then your hat, and nobody can tell which you did first. So there are two kinds of pairs: the kind where order does not matter, like hat and coat, and the kind where it does, like socks and shoes. The surprise of modern physics is how much of nature is the socks-and-shoes kind.
+
+\begin{tryit}{turning a book}
+Put a book on the table in front of you, cover up, the right way round to read. You are allowed two moves.
+
+\textbf{Move A:} flip it over, left side over to the right, the way you turn a page.\\
+\textbf{Move B:} give it a quarter turn clockwise, flat on the table.
+
+Do A and then B. Look at which way the top of the book points. Now put the book back the way it started and do B and then A. The top of the book points the opposite way. Same two moves, different order, different ending.
+\end{tryit}
+
+\section{A walk around the world}
+Here is the same thing on a bigger scale. You can do it with a finger on a ball.
+
+\Fact\ Start at the North Pole and walk straight south until you reach the equator. Turn left, a square corner, and walk a quarter of the way around the world. Turn left again, another square corner, and walk straight on. You arrive back at the North Pole.
+
+Try that on a flat playground. Walk, turn left, walk, turn left, walk. You never get home with only two turns. On the round Earth you do, and when you get there you are facing a quarter turn away from the way you set off. You have walked a triangle with \emph{three} square corners, which no flat triangle can have.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, font=\small]
+  \draw[thick] (0,0) circle (2);
+  \draw[densely dashed, gray] (-2,0) arc (180:0:2 and 0.55);
+  \draw[gray] (-2,0) arc (180:360:2 and 0.55);
+  % the walk: pole -> equator (front-left), along the equator, back to the pole
+  \coordinate (N) at (0,2);
+  \coordinate (A) at (-0.75,-0.51);
+  \coordinate (B) at (1.55,-0.35);
+  \draw[very thick, accent, -{Stealth}] (N) to[bend right=18] (A);
+  \draw[very thick, accent, -{Stealth}] (A) arc (248:321:2 and 0.55);
+  \draw[very thick, accent, -{Stealth}] (B) to[bend right=22] (N);
+  \fill (N) circle (2pt) node[above] {North Pole};
+  \node[anchor=east] (l1) at (-2.5,1.0) {1. walk south};
+  \draw[gray, thin] (l1.east) -- (-0.62,0.8);
+  \node[anchor=west] (l3) at (2.5,1.0) {3. walk north};
+  \draw[gray, thin] (l3.west) -- (1.12,0.95);
+  \node[anchor=north] (l2) at (0.4,-2.25) {2. walk along the equator};
+  \draw[gray, thin] (l2.north) -- (0.4,-0.6);
+  \node[gray, anchor=west] at (2.1,0) {equator};
+\end{tikzpicture}
+\figcap{\centering Three straight walks and two left turns bring you home, facing a new way.}
+\end{center}
+
+The ball remembered your path. Nothing was written down, and no clock was needed. The \emph{order} of your walks and turns left a mark, and the mark is the direction you are facing at the end. Scientists have a big word for a mark like that. They call it \term{holonomy}. You do not need the word yet. You need the idea: \emph{a path can leave a memory}.
+
+\section{Bumps are like turns}
+\Fact\ Down in the world of the very small, order matters in just this way. Measure where a particle is and then how fast it is going, and you get one answer. Measure how fast it is going and then where it is, and you get a different one. Scientists say the two measurements \term{do not commute}, which only means that they are a socks-and-shoes pair.
+
+So when we say a particle is an ordered list, we mean \emph{ordered}. Shuffle the lines of the list and you have a different particle history, the way shuffling your walks and turns takes you to a different place on the ball.
+
+\section{A family tree for the universe}
+How do you keep track of order without a clock? You already know a way. Think of a family tree.
+
+You do not need to know the birthday of every ancestor to know who came before whom. The arrows from parent to child already tell you. Your grandmother came before your mother, and your mother came before you. Your cousin is neither before you nor after you. The tree does not say, and it does not need to.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, ev/.style={circle, fill=accent, inner sep=2.2pt}, >={Stealth}]
+  \node[ev] (a) at (0,0) {}; \node[ev] (b) at (2,0) {};
+  \node[ev] (c) at (-0.8,1.1) {}; \node[ev] (d) at (1,1.1) {}; \node[ev] (e) at (2.8,1.1) {};
+  \node[ev] (f) at (0.1,2.2) {}; \node[ev] (g) at (1.9,2.2) {};
+  \draw[->] (a)--(c); \draw[->] (a)--(d); \draw[->] (b)--(d); \draw[->] (b)--(e);
+  \draw[->] (c)--(f); \draw[->] (d)--(f); \draw[->] (d)--(g); \draw[->] (e)--(g);
+  \node[right] at (3.4,0) {earlier events};
+  \node[right] at (3.4,2.2) {later events};
+  \node[left] at (-1.4,1.1) {an arrow means ``came before''};
+\end{tikzpicture}
+\figcap{\centering Events joined by before-and-after arrows. No clock, no map, only order.}
+\end{center}
+
+\Idea\ Some scientists think the whole universe is like that. Their idea is called \term{causal set theory}. It says that deep down, space and time are not a smooth sheet of graph paper. They are a huge collection of events, like ``a flash of light was sent'' and ``a particle was bumped,'' joined only by arrows that say which came \emph{before} which. There are no little numbers printed on the events to say where and when. There is only the order. It is a family tree for everything that has ever happened.
+
+That is the list idea from Chapter~\ref{ch:particle}, taken as seriously as it can be taken. Nobody knows yet whether it is right.

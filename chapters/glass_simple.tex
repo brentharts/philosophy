@@ -1,0 +1,50 @@
+% SIMPLE EDITION, Part II (level 2). From the author's sketch (section 6) and the self-horizon chapter's test case.
+In Chapter~\ref{ch:tree} we decided that a falling tree makes a sound relative to a boundary, and that the air draws the boundary for itself. Now we can put numbers on that answer, and find the one case where it changes.
+
+\section{How far is a sound from the bottom layer?}
+\Idea\ At the deepest level we know, a tree falling in a forest is something like $10^{30}$ atomic nuclei and fuzzy clouds of electrons, all interacting. Nothing down there is labelled ``trunk'' or ``air.'' Nothing says that this parcel of air is moving up while that one moves down. A sound wave is a statement about \emph{parcels}, and a parcel exists only after the particles have been sorted into a few things we follow and a great many we average over.
+
+\Fact\ Physics can measure how far that sorted-out description sits from the layer underneath it, and the answer is: very far. Sound is slow.
+\begin{itemize}
+  \item In air it travels at 343 metres a second, about one millionth of the speed of light.
+  \item In any ordinary material it can never go faster than about 36 kilometres a second. That limit is set by two of the basic numbers of nature, the strength of the electric force and the ratio of the electron's mass to the proton's.
+\end{itemize}
+Draw the region that a flash of light could reach as time goes on. It is a cone, the \term{light cone}. Do the same for a sound, and you get a far narrower cone inside the first one. There is an enormous amount of room between them, and that room is the layer of fast, fine detail that sound is an average over.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >={Stealth}]
+  \draw[->] (-3.6,0) -- (3.6,0) node[right] {space};
+  \draw[->] (0,0) -- (0,2.9) node[above] {time};
+  \fill[accent!10] (0,0) -- (-2.6,2.6) -- (2.6,2.6) -- cycle;
+  \draw[thick, accent] (-2.6,2.6) -- (0,0) -- (2.6,2.6);
+  \fill[guesscolor!35] (0,0) -- (-0.22,2.6) -- (0.22,2.6) -- cycle;
+  \draw[thick, guesscolor] (-0.22,2.6) -- (0,0) -- (0.22,2.6);
+  \node[accent, anchor=west] at (2.2,1.55) {where light can reach};
+  \node[guesscolor, anchor=east] (snd) at (-2.6,1.55) {where sound can reach};
+  \draw[->, guesscolor] (snd.east) -- (-0.14,1.55);
+  \fill (0,0) circle (1.6pt) node[below] {the tree falls};
+\end{tikzpicture}
+\figcap{\centering The sound cone lies deep inside the light cone. (Drawn to scale it would be too thin to see.)}
+\end{center}
+
+\section{The perfect glass}
+There is one case where the gap closes.
+
+\Fact\ The laws of physics allow a material to be only so stiff. The limit is reached when its pressure is equal to its energy density, and in such a material sound would travel at exactly the speed of light. Nothing can be stiffer, because then a sound would outrun light.
+
+\Guess\ Imagine a tree, and a forest, made of that stuff. I call it a \term{perfect glass}. In it the sound cone and the light cone are the \emph{same cone}. There is no faster, finer layer underneath for the sound to be an average over. Mathematically, the sound waves in such a material are the basic waves themselves.
+
+So the full answer to the riddle has two parts.
+\begin{enumerate}
+  \item A tree of \textbf{perfect glass}, falling with nobody there, makes a sound with no ifs or buts.
+  \item An \textbf{ordinary tree} makes a sound \emph{relative to a boundary}, a sorting of its particles into parcels. A plain ``yes'' hides the sorting.
+\end{enumerate}
+
+\section{Two objections, and what they change}
+The first objection is that my test is too strict. A pattern that lets you describe a thing briefly and predict what it will do is as real as anything, the philosopher Daniel Dennett would say. By my test, temperature is not ``simply there'' either, and neither is the tree. I accept that. Temperature and trees are real \emph{relative to a sorting}, too.
+
+The second objection changes the answer, and for the better. \Idea\ The sorting does not need us. Each parcel of air is struck constantly by the air around it, and those collisions single out the parcel's position as the thing that stays definite. Physicists call this \term{decoherence}. It goes on whether or not anybody is describing the forest. So the ordinary tree \emph{does} make a sound when nobody is there, relative to a boundary the forest drew for itself.
+
+That is where the sentence from Chapter~\ref{ch:tree} comes from: \emph{the first listener of a falling tree is the air}. A boundary does not have to be a mind.
+
+The perfect glass will come back once more. In Chapter~\ref{ch:bigbangless} it turns up as my guess about how the universe ends.

@@ -1,0 +1,56 @@
+% SIMPLE EDITION, Part II (level 2). From the author's sketch (section 3, 3.1) and the Barbour chapter.
+Isaac Newton imagined that the universe sits on a giant invisible stage made of \term{absolute space} and \term{absolute time}. Take away every planet and every atom, and Newton thought the empty stage and its ticking wall clock would still be there.
+
+Gottfried Wilhelm Leibniz, who lived at the same time, argued back. Suppose you moved the entire universe three feet to the left, or started it five minutes later. Could anyone tell? No. Nothing anyone could measure would be different. So what reason could nature have for putting it here and not there, now and not then? None, said Leibniz, and a difference that nothing can detect is not a real difference. Absolute place and absolute time are not real.
+
+Newton's physics worked so well that Leibniz's objection was mostly set aside for three hundred years. Today two research programmes take it seriously, in different ways. This chapter is about the first. The next chapter is about the second.
+
+\section{Julian Barbour and shape space}
+\Idea\ The physicist Julian Barbour asks: what is left if you strip away everything Newton assumed and could not justify?
+\begin{enumerate}
+  \item Remove \textbf{absolute position and direction}. Only the distances between things matter.
+  \item Remove \textbf{absolute time}. There is no film running at a fixed number of frames a second. There is only a sequence of arrangements, one after another.
+  \item Remove \textbf{absolute size}. If everything in the universe doubled overnight, rulers included, nobody could tell. So only the \emph{ratios} of distances matter.
+\end{enumerate}
+
+What survives all three is \term{shape}. Think of three stars at the corners of a triangle. You do not need a ruler to say what shape the triangle is. You only need the ratios of its sides, such as $3:4:5$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[thick, accent] (0,0) -- (1.6,0) -- (0,1.2) -- cycle;
+  \node[below] at (0.8,0) {4}; \node[left] at (0,0.6) {3}; \node[above right] at (0.75,0.55) {5};
+  \draw[thick, accent] (3.2,0) -- (6.4,0) -- (3.2,2.4) -- cycle;
+  \node[below] at (4.8,0) {8}; \node[left] at (3.2,1.2) {6}; \node[above right] at (4.75,1.15) {10};
+  \node[align=left, anchor=west] at (7.0,1.2) {Two sizes, \textbf{one shape}.\\ The ratios are the same:\\ $3:4:5 \;=\; 6:8:10$.};
+\end{tikzpicture}
+\end{center}
+
+Barbour calls the collection of all possible shapes \term{shape space}. One point in shape space is one arrangement of the whole universe, with its position, its direction and its size thrown away. A history of the universe is a curve through shape space. What we call time is read off from how the shape changes: a clock is just a part of the universe whose shape changes in a regular way.
+
+\Fact\ This is not only a picture. Over about twenty years Barbour and his co-workers showed that Newton's theory of gravity, applied to the whole universe, can be rewritten using shapes alone. (The universe as a whole must have zero total energy and zero total spin for this to work.) The stage turns out to be needed only when you describe one part of the universe against the rest.
+
+\section{An arrow that points both ways}
+Chapter~\ref{ch:counting} left us a puzzle: the laws are perfect shuffles, with no difference between forwards and backwards, so where does the arrow of time come from? Barbour's theory gives a surprising answer.
+
+\Idea\ In his theory, every history of the universe has exactly one moment at which the universe is smallest and its matter is spread most evenly. He calls it the \term{Janus point}, after the Roman god with two faces who looks both ways. Move away from the Janus point in \emph{either} direction along the curve, and gravity pulls the matter into clumps: clusters, galaxies, stars. Structure grows both ways.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >={Stealth}]
+  \draw[->] (-4.6,0) -- (4.6,0);
+  \draw[->] (0,-0.1) -- (0,2.4) node[above] {how clumpy the universe is};
+  \draw[very thick, accent, domain=-4.1:4.1, samples=60] plot (\x,{0.25+0.115*\x*\x});
+  \fill (0,0.25) circle (2pt);
+  \node[below] at (0,-0.1) {Janus point};
+  \draw[->, thick] (1.3,-0.85) -- (4.3,-0.85) node[midway, below, align=center] {``the future,''\\ for people on this side};
+  \draw[->, thick] (-1.3,-0.85) -- (-4.3,-0.85) node[midway, below, align=center] {``the future,''\\ for people on this side};
+\end{tikzpicture}
+\figcap{\centering Structure grows away from the Janus point in both directions.}
+\end{center}
+
+Anyone who lives on either side looks toward the Janus point and sees a smoother, simpler universe. They call that direction the past. They look the other way, see more structure, and call it the future. People on the two sides have opposite futures, and neither is wrong. The arrow of time is not put in by hand at the start. It grows out of the middle.
+
+This matters because of an old worry. The usual view, from Ludwig Boltzmann and Roger Penrose, is that our universe began in a fantastically tidy, fantastically unlikely state, and that nobody knows why. \Idea\ On Barbour's view there is nothing to explain. A smooth early universe is the Janus point, which every history has. The two views are rivals, and they have not yet been put in a form where an experiment could choose between them. So far Barbour's has been worked out only for Newton's gravity, not Einstein's, and its authors say so.
+
+\begin{saying}{Time is an illusion.}
+If any physicist has said what California says, it is Barbour, who called one of his books \emph{The End of Time}. The exact version: there is no absolute time. Time is read off the change of shape. But the \emph{arrow} is real. Shapes become more structured in one direction away from the Janus point, and that direction is the one we live by. The saying usually comes with ``so nothing matters.'' Barbour's version is that time is not basic, and therefore the arrow has to be earned. \emph{Changed: the arrow is real.}
+\end{saying}

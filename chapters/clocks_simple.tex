@@ -1,0 +1,46 @@
+% SIMPLE EDITION, Part II (level 2). From the author's sketch (section 4) and his notes on the introduction.
+Now we can connect the idea we started with, a particle as an ordered list, to Albert Einstein's theory of gravity, which is called \term{general relativity}.
+
+\Fact\ In Einstein's theory there is no single clock for the whole universe. Every traveller carries a personal clock, and the time it shows is called \term{proper time}. Proper time is like the odometer of a car. Two cars can leave the same house and arrive at the same school having driven different numbers of miles, because they took different roads. In the same way, two clocks can start together, travel by different routes through space and time, meet again, and disagree.
+
+This is not a trick of bad clocks. It has been measured many times. The clocks on navigation satellites run fast compared with clocks on the ground by about 38 millionths of a second every day. They run a little slow because the satellites move quickly, and rather more fast because they sit higher up, where the Earth's gravity is weaker. If the engineers did not correct for it, the position shown on a phone would drift by kilometres within a day.
+
+\section{Why clocks slow down: the light clock}
+Picture the simplest clock there could be. Two mirrors face each other, and a flash of light bounces between them. Each bounce is one tick. Put the clock on a train.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >={Stealth}]
+  % on the train
+  \draw[very thick] (-4.6,0) -- (-3.4,0); \draw[very thick] (-4.6,1.8) -- (-3.4,1.8);
+  \draw[<->, thick, accent] (-4.0,0.06) -- (-4.0,1.74);
+  \node[right] at (-3.9,0.9) {$L$};
+  \node[align=center] at (-4.0,-0.7) {seen by a passenger:\\ straight up and down};
+  % from the platform
+  \foreach \x in {0,1.5,3.0} { \draw[very thick] (\x-0.45,0) -- (\x+0.45,0); \draw[very thick] (\x-0.45,1.8) -- (\x+0.45,1.8); }
+  \draw[->, thick, accent] (0,0.06) -- (1.5,1.74);
+  \draw[->, thick, accent] (1.5,1.74) -- (3.0,0.06);
+  \draw[->] (0.2,2.25) -- (2.8,2.25) node[midway, above] {the train moves this way};
+  \node[align=center] at (1.5,-0.7) {seen from the platform:\\ a longer, slanted path};
+\end{tikzpicture}
+\end{center}
+
+A passenger sees the light go straight up and straight down. Someone on the platform sees the mirrors moving sideways while the light is in flight, so for her the light travels a longer, slanted path.
+
+\Fact\ Here is the strange and well-tested fact that Einstein built on: \emph{everybody measures the same speed for light}, whether they are moving or not. If the light has farther to go and its speed is the same, each tick must take longer. So the person on the platform sees the train's clock tick more slowly than her own.
+
+\begin{trymath}{how much slower?}
+Let the mirrors be a distance $L$ apart, let the train move at speed $v$, and call the speed of light $c$. For the passenger one tick takes $t_0 = L/c$. For the platform, one tick takes a time $t$, during which the light covers the slanted side of a right triangle: $ct$. The other two sides are $L = ct_0$ (up) and $vt$ (along). Pythagoras gives
+\[ (ct)^2 = (ct_0)^2 + (vt)^2 \qquad\text{so}\qquad t = \frac{t_0}{\sqrt{1 - v^2/c^2}}. \]
+At $v = 0.6\,c$ the square root is $0.8$, so $t = 1.25\,t_0$: the moving clock takes five of the platform's seconds to tick off four of its own. At the speed of a jet plane the difference is less than one part in a million million, which is why nobody noticed before Einstein.
+\end{trymath}
+
+\section{Where the list idea shines, and where physics pushes back}
+The list idea gives a vivid picture of why clocks disagree. No real clock reads an invisible cosmic timer. A pendulum, a quartz crystal, a vibrating atom or a beating heart \emph{counts its own events}, one after another. Two clocks that travel by different routes pass through different sequences of events, so it is no surprise that their counts differ.
+
+Now for the honest catch. \Fact\ The light clock ticks slowly when it moves, or when it sits deep in a gravity well, even if it is in a perfect vacuum where the flash of light bumps into nothing at all between the mirrors. So proper time cannot simply be ``the number of bumps this particle happened to have.'' It is built into the \emph{geometry of the route}, and physicists describe that geometry with a rule called the \term{metric}, which says how much proper time each little step of a journey is worth.
+
+So if the list idea is to survive, the list cannot belong to one particle alone. \Guess\ The web of \emph{all} the particles and all their events, taken together, would have to build the metric. The net from Chapter~\ref{ch:particle} would have to be what tells each traveller how much time a step is worth: tighter here, looser there.
+
+\Idea\ Causal set theory, the family-tree idea from Chapter~\ref{ch:order}, makes exactly this proposal. In it, the proper time between two events is counted, not measured: it is the number of events on the longest chain of before-and-after arrows that joins them. A route that passes through more events is a longer time. Its motto is \emph{order plus number equals geometry}. If that is right, then the reason clocks must tick at different rates is that different routes through the web simply contain different numbers of events.
+
+That is where the opening idea of this book ends up when it is taken seriously. It is not established. But it is a real research programme, and the question it asks, whether space and time are made of ordered events, is one of the best open questions in physics.

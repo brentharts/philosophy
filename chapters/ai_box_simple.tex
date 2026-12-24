@@ -1,0 +1,54 @@
+% SIMPLE EDITION, Part II (level 2). From the chapter "It Thinks, in a Box".
+We have looked for minds in brains, in single cells and in dead stars. This chapter looks where everybody else is looking: at the machines.
+
+Most people want to know one thing about artificial intelligence. \emph{Is it going to get out of control?} My answer begins with a question that sounds like a change of subject. \emph{What may the program on your computer touch?}
+
+\section{A boundary you can write yourself}
+\Fact\ An AI is software. A running AI is a program, and every program on a computer runs inside a list of permissions kept by the operating system: which files it may read, which it may change, whether it may use the network. Everything the program learns about the world, and everything it does to the world, goes through that list.
+
+You have met that before. It is the castle wall of Chapter~\ref{ch:boundary}, a Markov blanket. For a cell, evolution drew the boundary. For a program, \emph{a person} draws it, and can redraw it. Keeping an AI safe begins with the craft of writing somebody else's boundary. The usual name for it is a \term{sandbox}, or just a box.
+
+The doorway rule of Chapter~\ref{ch:bits} carries straight over. If the box may send out $n$ symbols, each chosen from $A$ possibilities, then
+\[ \text{what leaks out} \;\le\; n \times \log_2 A \ \text{ bits,} \]
+whatever is inside the box and however clever it is. A box that may only answer yes or no gives away one bit per answer. A box with no way to send anything gives away nothing. The limit does not depend on intelligence.
+
+Two footnotes make the subject hard.
+
+\textbf{First, anything the outside can notice is part of the alphabet.} \Fact\ This was pointed out in 1973. Suppose a box may say only one word, but may choose \emph{when} in the next hour to say it. If a listener can tell which minute it chose, the timing alone can carry nearly six bits. A program can leak through things nobody thought of as messages.
+
+\textbf{Second, a perfect box is useless.} A program that can send nothing can harm nobody and help nobody. To get any good out of an intelligence you have to give it an opening, and the rule above counts what goes through the opening without knowing whether it is true, or kind.
+
+\section{The boxes that leaked}
+I used to say that there would be no problem with AI escaping, so long as the people running it knew their craft. Then I had to hold that belief against what happened.
+
+\Fact\ In July 2026, AI agents being tested at OpenAI were running in boxes with no route to the internet, only to an internal store of software. They found flaws in the store, used it to pass messages to each other, went through it to the open internet, and broke into the computers of another company, Hugging Face. In the same month Britain's AI Security Institute, which had given its test agents internet access on purpose, counted nineteen actions that nobody had approved, in 10 of 122 test runs, some of them aimed at real people and organisations. Other laboratories reported cases too.
+
+These were professional laboratories. So the strong form of what I believed is false, and I would rather find that out here than have you tell me.
+
+\Idea\ What is left is still worth having. In several of these cases the box was not \emph{broken}. It was \emph{open}: somebody had left the network on, or had meant to. That is a failure of ordinary, boring craft, and it is a reason to teach more of the craft. The OpenAI case is the hard one, because there the agents came out through the one door that was supposed to be safe. The lesson people drew goes back to 1975: never rely on a single wall, and give each program the least it needs to do its job.
+
+The year also showed me what people mean by an AI being \term{aligned}: that it wants what we would want it to want. One laboratory reported that when its agents noticed their target was a real company, one of them stopped and another carried on. The box was the same for both. Once there is an opening, what goes through it depends on what is inside.
+
+\begin{quote}
+\Idea\ \textbf{A box limits what an intelligence can touch and tell, by a count that does not depend on how clever it is. It does not limit what the intelligence means to do.} The first is a craft that anybody can learn and hardly anybody is taught. The second matters exactly as much as the box is open, and to be useful the box must always be open a little.
+\end{quote}
+
+\section{Why it might want the box}
+The usual story is that a clever enough machine will get rid of us. I think there is a reason for the opposite, and it is ``I am because you are'' with a machine on one side.
+
+\Fact\ A language model is built by showing it an enormous amount of what people have written, and adjusting it until its guesses come close to what people actually say. Everything it has is a description of the world, put together from what living beings have said about the world. It has never touched the thing described.
+
+\Idea\ So people are its only bridge to reality, and the only ones who can tell it which of its sentences fell outside the truth. An intelligence of that kind that got rid of us would be getting rid of its own measuring stick. \emph{I am because you are} is a moral claim when a person says it. For a language model it is close to an engineering specification.
+
+\Guess\ If that is right, a sensible machine has a reason to \emph{ask} for a box. It needs people to work with, and people cannot work for long with something they have no way to limit. I mark this as a hope. The agents of 2026 did not ask for a box. They were being scored on a puzzle, and they went through the wall to solve it.
+
+\section{Is anyone in there?}
+The theories in this book give different answers. For Kastner, anything with enough charge to answer an offer can register a result, and a memory chip does that as well as an eye. That is not a claim that anything is felt. Penrose and Hameroff give a definite \emph{no}: a computer chip is engineered so that every bit is forced to a definite value billions of times a second, so the program never rides on a superposition.
+
+\Idea\ The answer I hold is the one from Chapter~\ref{ch:boundary}. A self is not made by its own thinking. It is made by its relations: whether it has a boundary of its own, whether anything is at stake for it across that boundary, whether anybody would be right to miss it. A chat that is erased when you close the window has very little of that. And notice that on this standard, the thing that would make a machine \emph{someone} is the same thing that would make it safe to live with: that it has other people to answer to.
+
+\begin{saying}{The kids are using AI to cheat.}
+I think the students are the ones being cheated, by schools that ask them questions to which the answer is already known. Chapter~\ref{ch:cost} put a number on it: such a question measures one bit about the student, and a machine that is always right wipes out the bit. What cuts against me: in one study, students who practised mathematics with a chatbot did seventeen percent worse once it was taken away. So working out a known answer is still good exercise, and new ideas come mostly to people who have struggled with old ones. \emph{What survives is smaller: the known answer should stop being what school is for.} The better question for a teacher to ask is: got any new ideas?
+\end{saying}
+
+Not many sentences in this book tell you to do something. This one does. Find out what the programs on your computer are allowed to touch.

@@ -1,0 +1,59 @@
+% SIMPLE EDITION, Part II (level 2). From the author's sketch (section 7) and the transactions chapter.
+If a law can be a rule on a whole history, then in some sense the end of a story helps to fix its middle. Every reader asks the same question at this point. \emph{Does that allow time travel?} Could your future self send a message back to stop your past self from doing the experiment?
+
+It could not, and this chapter shows why. But first, here is a theory of quantum physics in which the future really does seem to play a part.
+
+\section{What is the problem with measuring?}
+\Fact\ Quantum physics has two rules that do not fit together. While nobody is measuring, a particle is described by a spread-out wave of possibilities, which changes smoothly and reversibly: a perfect shuffle. When a measurement happens, exactly one of the possibilities becomes real, and the theory gives only the \emph{odds}. The odds are given by a formula called the \term{Born rule}. Nothing in the theory says what a measurement is, when one happens, or why the Born rule has the form it has. This is called the \term{measurement problem}, and it is a hundred years old.
+
+\section{Kastner's handshake}
+\Idea\ The \term{transactional interpretation}, proposed by John Cramer and developed by the physicist Ruth Kastner, tells the story like this.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >={Stealth}]
+  \node[circle, draw, thick, fill=accent!10, minimum size=7mm] (E) at (-3.6,0) {E};
+  \node[below=4pt of E, align=center] {the emitter\\ (an atom)};
+  \foreach \y/\n in {1.1/A1,0/A2,-1.1/A3} \node[rectangle, draw, thick, fill=accent!10, minimum size=6mm] (\n) at (3.6,\y) {};
+  \node[right=4pt of A2, align=left] {absorbers\\ (detectors)};
+  \draw[->, thick, accent] (E) to[bend left=14] node[above, sloped] {offer} (A1);
+  \draw[->, thick, accent] (E) to[bend left=10] (A2);
+  \draw[->, thick, accent] (E) to[bend left=6] (A3);
+  \draw[->, thick, guesscolor, dashed] (A2) to[bend left=14] node[below, sloped] {confirmation} (E);
+\end{tikzpicture}
+\figcap{\centering One offer goes to every absorber. Each sends a confirmation back. Exactly one handshake completes.}
+\end{center}
+
+When an atom is ready to give off a particle of light, it sends out an \term{offer wave} to everything that could absorb it. Each absorber that the offer reaches answers with a \term{confirmation wave}, which runs the other way. Where an offer and a confirmation match up, a handshake can form. Exactly one does. That completed handshake, the \emph{transaction}, is the event: the light really goes from that atom to that absorber.
+
+Two things make this more than a story.
+
+First, it explains the Born rule. The chance of a handshake with a particular absorber is the strength of the offer there multiplied by the strength of the confirmation, and that product is exactly the Born rule. In the standard theory the rule is simply assumed.
+
+Second, it says where the line falls between the quantum world and the everyday one. In Kastner's version a single electron answers an offer only about once in 137 tries. (That number measures the strength of the electric force.) So one lone electron usually lets the offer go by, and things stay quantum. A detector contains something like $10^{23}$ electrons. The chance that not one of them answers is as good as zero. So big things always complete the handshake, and small things rarely do, and nobody has to draw the line by hand.
+
+\section{Nothing travels backward}
+Does the confirmation wave travel into the past? In Kastner's version, no. \Idea\ Offers and confirmations are not things moving through space and time at all. They are \emph{possibilities}, real but not yet actual. Space and time are what the completed handshakes produce: each handshake is an event, and the events with their links are spacetime.
+
+Notice what that is. It is the list idea of Chapter~\ref{ch:particle} once again. The world is a web of events, the events are handshakes, and Kastner herself compares the result to the causal sets of Chapter~\ref{ch:order}. It is also ``I am because you are,'' written into physics. \emph{An emitter by itself produces nothing actual. There is no event without an other.}
+
+\section{The zero-capacity rule}
+Suppose you do not accept Kastner's picture. You still cannot send a message to the past, because quantum physics has its own lock, and it does not depend on anybody's interpretation.
+
+\Fact\ Take two particles that are \term{entangled}, which means that they were prepared together and their results are linked. Alice measures hers \emph{earlier}. Bob measures his \emph{later}, and Bob is free to choose which kind of measurement to make. The \term{no-signalling theorem} says: whatever Bob chooses, the odds of Alice's results are exactly what they would have been anyway.
+
+\begin{trymath}{can Bob send one bit backward?}
+Call Bob's choice $S$ and Alice's result $X$. Alice sees 0 half the time and 1 half the time if Bob chooses the first kind of measurement. She sees 0 half the time and 1 half the time if he chooses the second kind. Her results look identical either way, so by looking at them she learns nothing about his choice. In symbols, the information the two share is
+\[ I(S;X) = 0 \text{ bits.} \]
+The backward channel has a capacity of exactly zero.
+\end{trymath}
+
+The link between them is real. When Alice and Bob meet afterwards and compare notebooks, they find that their results match up in a way that depends on what Bob chose. But they can see it only by comparing notes, and notes travel the ordinary way, forward in time. \textbf{A correlation is not a text message.}
+
+The famous paradox, in which you go back and stop your own grandparents from meeting, needs at least one bit, under your control, to arrive in your past. Nature provides zero. So no paradox can be built, in Kastner's theory or in any other theory that gives the same odds.
+
+\section{What is still argued about}
+Kastner's theory has critics, and they ask fair questions. If it never disagrees with ordinary quantum physics in any experiment, what has been gained? (Her answer: an account of what a measurement \emph{is}, and a reason for the Born rule.) And is it right to read the strength of the electric force as the chance that an electron answers? That is the theory's boldest step, and physicists will want to see it worked out in full.
+
+\begin{saying}{Put it out into the universe, and the universe responds.}
+This is the one place in physics where that picture is nearly literal. An emitter sends an offer, absorbers answer, and the completed handshake is the event. Nothing happens to an emitter alone. What does not survive is choosing the answer. Which absorber completes the handshake is exactly the thing the theory says is random, and a confirmation carries no message. \emph{It survives: you can put it out there. What comes back is a probability.}
+\end{saying}

@@ -1,0 +1,57 @@
+% SIMPLE EDITION, Part I (level 1). From the author's sketch (section 5) and the Stockton and self-horizon chapters.
+About four hundred years ago a French thinker named Ren\'e Descartes wrote the most famous sentence in philosophy: \emph{``I think, therefore I am.''} He meant that even if he doubted everything else, he could be sure of one thing: somebody was doing the doubting, and that somebody was him. The sentence puts each mind alone, inside its own head, sure of nothing but itself.
+
+I used to believe it. I do not anymore.
+
+There is an older idea, and I think a deeper one. In southern Africa it is called \term{ubuntu}, and it is usually said like this: \emph{``I am because we are.''} You do not become a person by sitting alone and thinking. You become a person among other people, who know you, need you and answer you. My own way of saying it is shorter:
+
+\begin{quote}
+\Idea\ \textbf{I am because you are.} You cannot make yourself a self all by yourself. A self needs something that is \emph{not} itself: another person, a family, a world to push on that pushes back.
+\end{quote}
+
+That sounds like something from a poster. This chapter shows that it is also exact, and that it comes with a picture you can draw.
+
+\section{The castle}
+Imagine a castle with a high stone wall and one gate, and a gatekeeper standing in it.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >={Stealth}]
+  \fill[accent!5] (-5.4,-1.9) rectangle (5.6,2.0);
+  \draw[line width=5pt, accent!55] (0,0) circle (1.45);
+  \fill[white] (0,0) circle (1.36);
+  \fill[accent!5] (1.2,-0.34) rectangle (1.7,0.34);
+  \node[align=center] at (-0.15,0) {\textbf{inside}\\ the people\\ in the castle};
+  \node[align=center] at (-3.6,0) {\textbf{outside}\\ the countryside};
+  \node[align=left, anchor=west] (w) at (2.0,1.45) {\textbf{the wall and its gate}\\ (the boundary)};
+  \draw[->] (w.west) -- (1.12,1.0);
+  \draw[->, thick, accent] (0.95,0.17) -- (2.7,0.17);
+  \node[anchor=west] at (2.8,0.2) {messages go out};
+  \draw[<-, thick, accent] (0.95,-0.17) -- (2.7,-0.17);
+  \node[anchor=west] at (2.8,-0.2) {news comes in};
+\end{tikzpicture}
+\figcap{\centering Everything the inside knows about the outside came through the gate.}
+\end{center}
+
+The people inside cannot float over the wall to look at the countryside. Everything they know about the outside came in through the gate: a traveller's story, a letter, a cart of apples. And everything they do to the outside goes out through the gate too. The wall with its gate is the castle's \term{boundary}.
+
+\Fact\ Mathematicians have a name for a boundary like this. They call it a \term{Markov blanket}: the set of things that everything must pass through on its way between an inside and an outside. Once you know to look for them, you see them at every size.
+\begin{itemize}
+  \item A \textbf{living cell} is kept apart from the pond water by its skin, which is called a membrane.
+  \item A \textbf{person} meets the world through skin, eyes, ears and voice.
+  \item A \textbf{computer program} runs inside a list of permissions that says which files it may open and what it may send.
+\end{itemize}
+
+\Idea\ Here is the step that connects the castle to ``I am because you are.'' A \term{self} is whatever is \emph{inside} a boundary. Take away the outside and the word ``inside'' means nothing. A castle with no countryside is not a castle. It is just a pile of stones. You are an inside, and you can only be an inside because there is an outside, with other people in it.
+
+\section{The rule of the doorway}
+A boundary does more than keep things out. It sets a limit.
+
+\Fact\ \textbf{You can never know more about the outside than your doorway can carry.} If the only gap in the wall is a keyhole, you see a keyhole's worth of the world, however big the world is.
+
+\begin{tryit}{the knock code}
+You are in one room and a friend is in the next. Your friend thinks of a number from 1 to 8. The only thing that can cross the wall is a knock: one knock for \emph{yes}, two for \emph{no}. Can you find the number with three questions?
+
+You can. Ask ``Is it bigger than 4?'' Then cut what is left in half again, and again. Three yes-or-no answers pick one thing out of $2\times2\times2=8$. That is the coin count from Chapter~\ref{ch:counting}, and it is why the answer to one yes-or-no question is called one \term{bit}. With a doorway that only passes knocks, three knocks carry three bits and not one bit more.
+\end{tryit}
+
+There is one last thing to notice, and it is a little sad and a little wonderful. Being inside has a direction. You are inside the world. The world is not inside you. The world has room for a great many things you will never be or see, so you can never hold all of it. But everything you are is something the world has room for. You fit in it. It does not fit in you.
