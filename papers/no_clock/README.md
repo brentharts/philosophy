@@ -4,4 +4,4 @@
 
     make paper-noclock    # from the repository root: no_clock.pdf from no_clock.tex
 
-No figures and no models. Part I compares Barbour and Adlam and proposes a Markov blanket as the missing boundary of the observer; Part II compares Kastner's ontological answer to causal loops with a zero-capacity bound on the backward channel.
+No figures and no models. Part I compares Barbour and Adlam, proposes a Markov blanket as the missing boundary of the observer, and tests it on the tree that falls unheard; Part II compares Kastner's ontological answer to causal loops with a zero-capacity bound on the backward channel.

@@ -8,7 +8,6 @@
 \usepackage[margin=1.05in]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array,tabularx}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
@@ -35,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-Three programmes in the foundations of physics give up the picture of a law as a rule that carries the present into the future: Barbour's relational mechanics on shape space, Adlam's laws as constraints on whole histories, and Kastner's transactional interpretation, in which spacetime is what completed transactions produce. This paper compares them on two questions. The first is where each puts the necessity of a law once the clock is gone, and where each stops short of an observer inside the world. I argue that the usual contrast, local for Barbour and global for Adlam, is wrong, since best matching is itself a condition on a whole curve; the real difference is between a modal fact about a set of histories and a structural fact about one configuration. Neither supplies what an observer needs, which is a boundary. I give the minimal formal version of one, a Markov blanket with the bound $I(\mathrm{int};\mathrm{ext})\le H(B)$, and say what it does and does not add to each programme. The second question is how a theory with a future input avoids paradox. Kastner's answer is ontological: nothing travels back, because offers and confirmations are not in spacetime. I set beside it an operational answer, that the capacity of the backward channel is zero, and show that it is a sufficient condition and not a necessary one, that it holds in Kastner's theory whatever one makes of her ontology, and that the ontology is therefore answering a different question. The two parts meet in one ledger: in each case what decides the matter is a boundary and a count of what can cross it.
+Three programmes in the foundations of physics give up the picture of a law as a rule that carries the present into the future: Barbour's relational mechanics on shape space, Adlam's laws as constraints on whole histories, and Kastner's transactional interpretation, in which spacetime is what completed transactions produce. This paper compares them on two questions. The first is where each puts the necessity of a law once the clock is gone, and where each stops short of an observer inside the world. I argue that the usual contrast, local for Barbour and global for Adlam, is wrong, since best matching is itself a condition on a whole curve; the real difference is between a modal fact about a set of histories and a structural fact about one configuration. Neither supplies what an observer needs, which is a boundary. I give the minimal formal version of one, a Markov blanket with the bound $I(\mathrm{int};\mathrm{ext})\le H(B)$, and say what it does and does not add to each programme. The riddle of the tree that falls unheard is the test case: a sound wave needs a boundary before it needs an ear, in ordinary matter decoherence draws that boundary, and in a perfectly stiff medium, where sound travels at the speed of light, none has to be drawn. The second question is how a theory with a future input avoids paradox. Kastner's answer is ontological: nothing travels back, because offers and confirmations are not in spacetime. I set beside it an operational answer, that the capacity of the backward channel is zero, and show that it is a sufficient condition and not a necessary one, that it holds in Kastner's theory whatever one makes of her ontology, and that the ontology is therefore answering a different question. The two parts meet in one ledger: in each case what decides the matter is a boundary and a count of what can cross it.
 \end{abstract}
 
 \section{Introduction}
@@ -44,9 +43,9 @@ Newton gave physics a template for a law: take the state of the world at one ins
 
 Three current programmes drop the template, from different sides. Barbour removes from mechanics every structure that Leibniz's principle of sufficient reason cannot justify, time first and scale last, and is left with a curve in a space of shapes \cite{BarbourLourenco2026a,BarbourLourenco2026b}. Adlam proposes that a law is a constraint on the whole history of the world, with modal force, of which laws of time evolution are a special case \cite{AdlamConstraints,AdlamDeterminism}. Kastner holds that the quantum state is a real possibility that is not in spacetime, and that spacetime is the set of events that completed transactions leave behind \cite{KastnerBook2022}.
 
-The paper has two parts. Part~I compares Barbour and Adlam on where a law's necessity sits and on what I shall call the \emph{observer gap}: the requirement that a description of the whole world say what it is to be a bounded, record-keeping part of it. Part~II takes the oldest objection to any theory with a future input, that it invites causal loops, and compares Kastner's way of closing the loop with an information-theoretic one.
+The paper has two parts. Part~I compares Barbour and Adlam on where a law's necessity sits and on what I shall call the \emph{observer gap}: the requirement that a description of the whole world say what it is to be a bounded, record-keeping part of it. Its test case is the riddle of the tree that falls in a forest with nobody there. Part~II takes the oldest objection to any theory with a future input, that it invites causal loops, and compares Kastner's way of closing the loop with an information-theoretic one.
 
-Two matters of method. I separate throughout what is established mathematics or physics from what is a philosophical hypothesis, and I say which claims are mine. And where a vague statement has a precise version, I give the precise version and report what survives; several statements that are commonly made about these programmes do not survive, and I note them as I go. The paper is drawn from a longer work in which the same comparisons are made alongside small computed models \cite{HartshornBook}.
+Two matters of method. I separate throughout what is established mathematics or physics from what is a philosophical hypothesis, and I say which claims are mine. And where a vague statement has a precise version, I give the precise version and report what survives; several statements that are commonly made about these programmes do not survive, and I note them as I go.
 
 \part*{Part I. Shapes and constraints}
 \addcontentsline{toc}{part}{Part I. Shapes and constraints}
@@ -77,25 +76,13 @@ It is tempting to draw the contrast as local against global: Barbour's necessity
 
 Best matching is not a local rule. It is a variational principle: the curve in shape space is the one that extremizes an action over its whole length, after the gauge freedom has been minimized away at each step. That is Jacobi's principle, and Jacobi's principle is on Adlam's own list of laws that are not of the time-evolution form. \emph{Barbour's classical theory is a constraint theory in Adlam's sense.} Its law selects a set of mosaics, each a curve in shape space, and it can be written as a differential equation along the curve or as a condition on the whole of it, as any action principle can.
 
-The difference lies elsewhere, and it appears only in Barbour's most recent work. Applying sufficient reason to whole $N$-body universes, Barbour and Louren\c{c}o look for a principle that would remove the arbitrariness of which solution is ours, and suggest that in the limit of infinitely many bodies correlation might take the place of causation: each state looks like the product of a past evolution but might be explained by the present state alone, through its spatial correlations \cite{BarbourLourenco2026a,BarbourLourenco2026b}. They flag this as a speculation in need of a theory. It is, however, where the two programmes truly part:
+The difference lies elsewhere, and it appears only in Barbour's most recent work. Applying sufficient reason to whole $N$-body universes, Barbour and Louren\c{c}o look for a principle that would remove the arbitrariness of which solution is ours, and suggest that in the limit of infinitely many bodies correlation might take the place of causation: each state looks like the product of a past evolution but might be explained by the present state alone, through its spatial correlations \cite{BarbourLourenco2026a,BarbourLourenco2026b}. They flag this as a speculation in need of a theory. It is, however, where the two programmes truly part.
 
-\begin{center}
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
- & Barbour & Adlam \\
-\midrule
-Primary arena & Shape space; a history is a curve in it & The space of mosaics \\
-What explains & A structural fact about one configuration (its correlations) & A modal fact about the set of allowed histories \\
-Criterion for what is real & Sufficient reason: no difference without a reason & What the laws, as modal facts, select \\
-Time & A reading taken from change of shape & One kind of order a constraint may impose, or not \\
-Arrow & Derived: growth of structure away from a Janus point, in both directions & Not required by the account of law; a matter for particular constraints \\
-\bottomrule
-\end{tabularx}
-\end{center}
+Set side by side, they differ on five points. The arena: for Barbour it is shape space, and a history is a curve in it; for Adlam it is the space of mosaics. What explains: a structural fact about one configuration, namely its correlations, against a modal fact about the set of allowed histories. The criterion for what is real: sufficient reason, no difference without a reason, against whatever the laws, as modal facts, select. Time: a reading taken from the change of shape, against one kind of order that a constraint may or may not impose. And the arrow: derived, as the growth of structure away from a Janus point in both directions, against not required by the account of law at all, and so a matter for particular constraints.
 
 Both deny that explanation must run along time. For Adlam the explanation of an event is the history it belongs to and the law that selects that history. For Barbour, at his most radical, it is the configuration the event belongs to. The first is modal and the second is not: a shape is explained by itself.
 
-One row of the table corrects a common attribution. It is sometimes said that a constraint account gets its arrow from asymmetric boundary conditions. Nothing in Adlam's account of law requires an arrow at all; the account is neutral, and that neutrality is the point of it. Barbour's result, by contrast, is an arrow obtained without a special boundary condition, and it bears on Adlam's programme as a case study: here is a constraint whose generic solutions have a direction, twice over.
+The last of the five corrects a common attribution. It is sometimes said that a constraint account gets its arrow from asymmetric boundary conditions. Nothing in Adlam's account of law requires an arrow at all; the account is neutral, and that neutrality is the point of it. Barbour's result, by contrast, is an arrow obtained without a special boundary condition, and it bears on Adlam's programme as a case study: here is a constraint whose generic solutions have a direction, twice over.
 
 \section{Determinism without evolution}
 
@@ -180,6 +167,24 @@ It does not close the gap in Claim~\ref{cl:unstated}. Proposition~\ref{pr:kl} sa
 
 What the two programmes share, then, is a trade. Put the explanation in one configuration and you must say afterwards what a part of a configuration is. Put it in the set of histories and you must say afterwards what a place in a history is. In both cases the missing ingredient is a boundary, and a boundary comes with a number.
 
+\section{A test case: the tree in the forest}\label{sec:tree}
+
+The oldest form of the observer gap is a riddle. When a tree falls in a forest and nobody is there, does it make a sound? The usual answer divides the word: there are pressure waves in the air and the ground, which are physics, and there is a sensation, which needs an ear and a brain. On that answer the waves are simply there, and the only thing an observer adds is the hearing.
+
+I do not think the first half is as innocent as it looks, and the reason is the subject of this paper. At the level of the fundamental description there is a quantum state of some $10^{30}$ nuclei and electrons. Nothing in that state says which part is the trunk and which the air, or that this parcel is moving up while that one moves down. A sound wave is a statement about parcels: about the mean displacement of regions large enough to have a density and a pressure and small compared with a wavelength. It is defined only after the degrees of freedom have been divided into a few collective ones and a great many that are averaged over. In the terms of the last section, \emph{a sound wave needs a boundary before it needs an ear}. What the riddle asks is whether that boundary is in the world or in the description.
+
+Physics measures how far the collective description sits from the fundamental one. Sound is slow. In air it travels at $343$~m/s, about a millionth of the speed of light, and in any ordinary condensed matter its speed is bounded by the fundamental constants, at roughly $c\,\alpha\sqrt{m_e/2m_p}\approx36$~km/s \cite{Trachenko2020}. The excitations that carry it, phonons, are quasiparticles: they are defined relative to a ground state, their dispersion relation ends at the spacing of the atoms, and at shorter wavelengths there is no sound to speak of. The causal structure of sound, the cone outside which one acoustic event cannot affect another, lies deep inside the light cone \cite{Unruh1981}. So the ordinary tree's sound is real at one level of description and absent at the level beneath it, and the gap between the levels is six orders of magnitude wide.
+
+There is one case in which the gap closes, and it decides how I answer the riddle. Suppose the tree and the forest were made of a perfectly stiff material, a perfect glass, with pressure equal to energy density. Zel'dovich showed that this is the stiffest equation of state that causality allows, and that in it the speed of sound is the speed of light \cite{Zeldovich1962}. The sound cone and the light cone are then the same cone. A disturbance of the medium moves as fast as anything in the underlying state can move, and there is no finer causal structure for it to be an average over. More can be said: an irrotational fluid of this kind is equivalent to a massless scalar field, the fluid's velocity being the gradient of the field \cite{Madsen1988}. Its sound waves are the waves of the field. The collective mode and the fundamental excitation are one thing under two names, and no division into parcels is needed to say that it is there.
+
+So my answer has two parts. A tree of perfect glass, falling in a forest of perfect glass with nobody present, makes a sound, without qualification, because in that medium ``sound'' names something at the fundamental level. An ordinary tree makes a sound relative to a division of its degrees of freedom into collective and averaged, and the unqualified ``yes'' of the usual answer conceals the division. This is a proposal about the word \emph{real}, and I state it as one: a pattern is real without qualification when no boundary has to be drawn to define it.
+
+Two objections seem to me strong, and the second changes the conclusion. The first is that scale-relative patterns are real in every sense that matters. Dennett's criterion is that a pattern is real if describing the system by means of it is more efficient than the bit-by-bit description and supports predictions that cannot be had otherwise \cite{Dennett1991}; by that test a sound wave in air is as real as anything, and my criterion is too demanding, since it would also disqualify temperature, the tree, and the forest. I accept the consequence. The riddle has always been about what an unobserved world contains, and ``what it contains relative to a coarse-graining'' is a different and a longer answer than ``yes''.
+
+The second objection is that the division is not ours to draw. Decoherence selects the collective variables: the interaction of each parcel of air with the rest picks out its centre of mass as the quantity that stays definite, and it does so whether or not anyone is describing the forest \cite{Zurek2003}. If that is right, and I think it largely is, then the boundary that sound needs is supplied by the dynamics. The ordinary tree does make a sound when nobody is there. But it makes it relative to a boundary the forest drew for itself, and that is precisely the claim of the previous section, moved from the observer to the thing observed: a blanket need not be a mind, and the first observer of the falling tree is the air.
+
+The case bears on both programmes of Part~I. In a mosaic the sound is a pattern in the history, and whether it is in the mosaic ``by itself'' is the question of which conditional independences the constraint contains. In shape space it is a correlation among ratios of separations, and the same question is which of those ratios are screened from which. Neither programme can say that the tree made a sound until it can say what a part is. The perfect glass is the limiting case in which it does not have to.
+
 \part*{Part II. Closing the loop}
 \addcontentsline{toc}{part}{Part II. Closing the loop}
 
@@ -226,33 +231,19 @@ It would be neater to say that a loop is free of paradox \emph{if and only if} i
 
 Kastner's interpretation is meant to agree with standard quantum mechanics wherever the standard theory makes a prediction. Proposition~\ref{pr:nosig} is a consequence of those predictions. So the transactional interpretation has zero backward capacity, and by Corollary~\ref{co:suff} no paradoxical loop, \emph{whatever one makes of its ontology}. Cramer's version, with its waves in spacetime, has the same protection for the same reason. Maudlin's objection is not touched by this, since it concerns the coherence of the account of how a transaction forms and not the possibility of sending a message; Kastner's reply to it, that an offer is not emitted without the participation of the absorbers and that a slow massive system is not an offer wave, is a separate matter.
 
-The comparison therefore comes out as follows.
-
-\begin{center}
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
- & Possibilist ontology & Capacity bound \\
-\midrule
-What blocks the paradox & Nothing travels back: offers and confirmations are not in spacetime & Nothing controllable arrives: $I(S;X)=0$ \\
-What it assumes & A real, non-actual mode of being; actualization as primitive & The statistics of quantum theory \\
-Scope & The transactional interpretation & Every theory with those statistics \\
-What it explains & Why there is no fixed past to return to; where the non-unitary step is & Why no agent can exploit a loop \\
-What it leaves open & Whether the coupling argument is physics or a reading & Why the statistics are what they are \\
-\bottomrule
-\end{tabularx}
-\end{center}
+The comparison therefore comes out as follows. On the possibilist ontology the paradox is blocked because nothing travels back: offers and confirmations are not in spacetime. On the capacity bound it is blocked because nothing controllable arrives: $I(S;X)=0$. The first assumes a real, non-actual mode of being and takes actualization as primitive; the second assumes the statistics of quantum theory and nothing else. The first applies to the transactional interpretation; the second to every theory with those statistics. The first explains why there is no fixed past to return to, and where the non-unitary step is; the second explains why no agent can exploit a loop. And each leaves something open: whether the coupling argument is physics or a reading of physics, and why the statistics are what they are.
 
 The two do not compete. The capacity bound does the work of excluding paradox and needs no ontology. The ontology is doing something else: it is an account of what an event is and of why the Born weight is a product of two amplitudes. It should be assessed as that, against the other accounts of actualization, and not credited with a consistency that the formalism already guarantees. This is, I think, a clarification that helps Kastner's case more than it hurts it, since it removes from her interpretation the burden of an argument it does not need to win.
 
 \section{Conclusion}
 
-Doing without a clock does not by itself say what a law is, and the three programmes say three things: a law is what sufficient reason leaves; a law is a modal fact that selects histories; the lawful evolution of possibilities is one thing and the coming-to-be of events another. I have argued for four claims about them.
+Doing without a clock does not by itself say what a law is, and the three programmes say three things: a law is what sufficient reason leaves; a law is a modal fact that selects histories; the lawful evolution of possibilities is one thing and the coming-to-be of events another. I have argued for five claims about them.
 
-Barbour's classical theory is a constraint theory, and the contrast between him and Adlam is between structural and modal explanation and not between local and global. In Adlam's grades of determinism his theory is weak and hole-free, his principle of sufficient reason is a demand for the strong grade, and any theory that fixes statistics and not outcomes fails to be hole-free. Neither programme has, in its ontology, a place for an observer; what each lacks is a boundary, and the least that a boundary can be is a Markov blanket, which bounds what an inside can share with its outside by the entropy of what lies between them. And the consistency of a theory with a future input is secured by the zero capacity of the backward channel, a sufficient condition that Kastner's interpretation satisfies independently of its ontology.
+Barbour's classical theory is a constraint theory, and the contrast between him and Adlam is between structural and modal explanation and not between local and global. In Adlam's grades of determinism his theory is weak and hole-free, his principle of sufficient reason is a demand for the strong grade, and any theory that fixes statistics and not outcomes fails to be hole-free. Neither programme has, in its ontology, a place for an observer; what each lacks is a boundary, and the least that a boundary can be is a Markov blanket, which bounds what an inside can share with its outside by the entropy of what lies between them. A sound wave is real relative to such a boundary, which in ordinary matter the dynamics draws and which a perfectly stiff medium does not need. And the consistency of a theory with a future input is secured by the zero capacity of the backward channel, a sufficient condition that Kastner's interpretation satisfies independently of its ontology.
 
 The parts meet in one observation. In Part~I the question was what an embedded observer can know of a world selected as a whole, and the answer was a count on her boundary. In Part~II it was what a later choice can do to an earlier event, and the answer was a count on the channel between them: no controllable bits, and correlation up to twice the entropy of entanglement. A world without a clock is still a world with boundaries, and in the cases examined here what crosses a boundary can be counted. Whether that is a fact about these three programmes or about lawhood is the question I would put next.
 
-\paragraph{Limits.} The comparison of Barbour and Adlam rests on Barbour's Newtonian results; nothing here bears on whether they extend to general relativity. Claims~\ref{cl:barbour} and~\ref{cl:unstated} apply Adlam's definitions to theories she did not apply them to, and she might draw the lines differently. The proposal that an observer is a blanketed region gives a necessary condition only. Proposition~\ref{pr:nosig} is textbook; what is argued is its bearing on the transactional interpretation.
+\paragraph{Limits.} The comparison of Barbour and Adlam rests on Barbour's Newtonian results; nothing here bears on whether they extend to general relativity. Claims~\ref{cl:barbour} and~\ref{cl:unstated} apply Adlam's definitions to theories she did not apply them to, and she might draw the lines differently. The proposal that an observer is a blanketed region gives a necessary condition only. The perfect glass is a hypothetical: no known material has the stiff equation of state, and the criterion of reality it illustrates is a proposal. Proposition~\ref{pr:nosig} is textbook; what is argued is its bearing on the transactional interpretation.
 
 \begin{thebibliography}{99}\small
 \bibitem{AdlamConstraints} E.~Adlam, Laws of nature as constraints, \emph{Found.\ Phys.} \textbf{52}, 28 (2022). arXiv:2109.13836
@@ -272,12 +263,12 @@ The parts meet in one observation. In Part~I the question was what an embedded o
 \bibitem{ChenGoldstein2022} E.~K.~Chen, S.~Goldstein, Governing without a fundamental direction of time: minimal primitivism about laws of nature, in Y.~Ben-Menahem (ed.), \emph{Rethinking the Concept of Law of Nature}, Springer (2022). arXiv:2109.09226
 \bibitem{cover-thomas} T.~M.~Cover, J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley (2006)
 \bibitem{Cramer1986} J.~G.~Cramer, The transactional interpretation of quantum mechanics, \emph{Rev.\ Mod.\ Phys.} \textbf{58}, 647 (1986)
+\bibitem{Dennett1991} D.~C.~Dennett, Real patterns, \emph{J.\ Phil.} \textbf{88}, 27 (1991)
 \bibitem{Deutsch1991} D.~Deutsch, Quantum mechanics near closed timelike lines, \emph{Phys.\ Rev.\ D} \textbf{44}, 3197 (1991)
 \bibitem{Earman1986} J.~Earman, \emph{A Primer on Determinism}, Reidel (1986)
 \bibitem{EarmanNorton1987} J.~Earman, J.~Norton, What price spacetime substantivalism? The hole story, \emph{Brit.\ J.\ Phil.\ Sci.} \textbf{38}, 515 (1987)
 \bibitem{friston-2013} K.~Friston, Life as we know it, \emph{J.\ R.\ Soc.\ Interface} \textbf{10}, 20130475 (2013)
 \bibitem{GomesGrybKoslowski2011} H.~Gomes, S.~Gryb, T.~Koslowski, Einstein gravity as a 3D conformally invariant theory, \emph{Class.\ Quantum Grav.} \textbf{28}, 045005 (2011). arXiv:1010.2481
-\bibitem{HartshornBook} B.~Hartshorn, \emph{The Hidden State Has No Address, Only the Words We Left: From Before the Big Bang to the Quantum Minds of Dead Stars}, tiny edition (2026). \url{https://github.com/brentharts/philosophy}
 \bibitem{kastner-demon} R.~E.~Kastner, Maxwell's demon is foiled by the entropy cost of measurement, not erasure. arXiv:2503.18186 (2025)
 \bibitem{KastnerBook2022} R.~E.~Kastner, \emph{The Transactional Interpretation of Quantum Mechanics: A Relativistic Treatment}, 2nd ed., Cambridge University Press (2022)
 \bibitem{KastnerLoops2006} R.~E.~Kastner, Cramer's transactional interpretation and causal loop problems, \emph{Synthese} \textbf{150}, 1 (2006)
@@ -286,10 +277,15 @@ The parts meet in one observation. In Part~I the question was what an embedded o
 \bibitem{kullback-leibler} S.~Kullback, R.~A.~Leibler, On information and sufficiency, \emph{Ann.\ Math.\ Statist.} \textbf{22}, 79 (1951)
 \bibitem{landauer61} R.~Landauer, Irreversibility and heat generation in the computing process, \emph{IBM J.\ Res.\ Dev.} \textbf{5}, 183 (1961)
 \bibitem{Lloyd2011} S.~Lloyd et al., Closed timelike curves via postselection: theory and experimental test of consistency, \emph{Phys.\ Rev.\ Lett.} \textbf{106}, 040403 (2011). arXiv:1005.2219
+\bibitem{Madsen1988} M.~S.~Madsen, Scalar fields in curved spacetimes, \emph{Class.\ Quantum Grav.} \textbf{5}, 627 (1988)
 \bibitem{Maudlin2002} T.~Maudlin, \emph{Quantum Non-Locality and Relativity}, 2nd ed., Blackwell (2002)
 \bibitem{ErgoGlobalConstraints} C.~J.~G.~Meacham, Constraint accounts of laws, \emph{Ergo} \textbf{12}(16) (2025)
 \bibitem{pearl-1988} J.~Pearl, \emph{Probabilistic Reasoning in Intelligent Systems}, Morgan Kaufmann (1988)
+\bibitem{Trachenko2020} K.~Trachenko, B.~Monserrat, C.~J.~Pickard, V.~V.~Brazhkin, Speed of sound from fundamental physical constants, \emph{Sci.\ Adv.} \textbf{6}, eabc8662 (2020)
+\bibitem{Unruh1981} W.~G.~Unruh, Experimental black-hole evaporation? \emph{Phys.\ Rev.\ Lett.} \textbf{46}, 1351 (1981)
 \bibitem{WheelerFeynman1945} J.~A.~Wheeler, R.~P.~Feynman, Interaction with the absorber as the mechanism of radiation, \emph{Rev.\ Mod.\ Phys.} \textbf{17}, 157 (1945)
+\bibitem{Zeldovich1962} Ya.~B.~Zel'dovich, The equation of state at ultrahigh densities and its relativistic limitations, \emph{Sov.\ Phys.\ JETP} \textbf{14}, 1143 (1962)
+\bibitem{Zurek2003} W.~H.~Zurek, Decoherence, einselection, and the quantum origins of the classical, \emph{Rev.\ Mod.\ Phys.} \textbf{75}, 715 (2003)
 \end{thebibliography}
 
 \end{document}
