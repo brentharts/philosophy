@@ -72,35 +72,79 @@
 \maketitle
 \frontmatter
 
-\chapter*{How to Read This Book}
-\addcontentsline{toc}{chapter}{How to Read This Book}
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
 \markboth{How to Read This Book}{How to Read This Book}
+
+\begin{footnotesize}
+
 Most science books draw a particle as a tiny dot sitting at a place in space, at a time on an invisible wall clock. This book tries a different idea. What if a particle is more like an \term{ordered list of past events}: a receipt of everything that ever bumped it, and in what order?
 
 Starting from that one change, the book visits some of the boldest ideas in physics today: Julian Barbour's \emph{shape space}, Emily Adlam's \emph{all-at-once laws}, Ruth Kastner's \emph{handshake}, and Roger Penrose and Stuart Hameroff's idea about where minds come from. Along the way we find out why everything that knows anything needs a \emph{boundary}, we solve the riddle of the tree that falls with nobody there, and we see why nature will not let you send a message into the past.
 
-\section{The book gets harder as it goes}
-It is built in three levels, and the line above each chapter title tells you which one you are in.
-\begin{itemize}
-  \item \textbf{Part I} \textcolor{accent}{\textbullet\,\textopenbullet\,\textopenbullet} is for everyone. If you are in elementary school you can read it, and it has no equations. It has all the main ideas.
-  \item \textbf{Part II} \textcolor{accent}{\textbullet\,\textbullet\,\textopenbullet} is for readers in high school. It uses arithmetic and a little algebra.
-  \item \textbf{Part III} \textcolor{accent}{\textbullet\,\textbullet\,\textbullet} is the deep end. It says the same things the way physicists and philosophers say them to each other.
-\end{itemize}
-Stop wherever it stops being fun, and come back in a year. The book will still be here, and you will be a level higher.
 
-\section{Three tags}
-Scientists do not treat every idea the same way. Some are tested and settled. Others are exciting guesses. This book marks its claims so that you always know which is which.
-\begin{itemize}
-  \item \Fact\ Established physics or mathematics: something we can test, calculate or prove.
-  \item \Idea\ A serious idea that scientists are debating right now and trying to test. It might be right.
-  \item \Guess\ A thought experiment, or something I believe and cannot prove, kept to see where it leads. Nobody is claiming it is true.
-\end{itemize}
-Learning to tell these three apart is the most useful thing in the book. You will see that I mark my own favourite ideas \Guess, and that I tell you what is wrong with them.
+\[
+\begin{aligned}
+&\underbrace{
+  \overbrace{
+    \underbrace{I(\mathrm{in};\mathrm{out}) \le H(B) \le \ln |B|}_{\text{Markov blanket / doorway rule (Ch.\,4, 10, 17)}}
+  }^{\text{Self as boundary (Ch.\,18): } I(x;y\mid b)=0}
+  \;\longrightarrow\;
+  \overbrace{
+    D\!\left(\rho_{\mathrm{self}} \,\|\, \rho_{\mathrm{world}}\right)
+    = \sum_{x} \rho_{\mathrm{self}}(x)\ln\!\frac{\rho_{\mathrm{self}}(x)}{\rho_{\mathrm{world}}(x)}
+  }^{\text{One-sided horizon of the self (Ch.\,18)}}
+}_{\text{1. Relational Boundary \& Horizon}} \\[14pt]
+&\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
+&\underbrace{
+  \overbrace{
+    \underbrace{S_{\mathrm{rel}} = \frac{\delta A}{4}}_{\substack{\text{Nariai horizon}\\ r_{*}=1/\sqrt{\Lambda},\; A/4=\pi/\Lambda}}
+  }^{\text{Gravity from a difference (Ch.\,21)}}
+  \;\ge\;
+  \overbrace{
+    \underbrace{\bigl(|\partial R|-1\bigr)\ln 2}_{\text{Monotile Gauss law (Ch.\,19)}}
+  }^{\text{No locally readable bit}}
+}_{\text{2. Geometry as Boundary Bookkeeping}} \\[14pt]
+&\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
+&\underbrace{
+  \overbrace{
+    \underbrace{I(S;X) = 0}_{\text{No-signalling lock (Ch.\,12)}}
+    \;\text{and}\;
+    \underbrace{\operatorname{Tr}_{R}\!\bigl[\mathcal{E}_{R}(\rho_{LR})\bigr] = \rho_{L}}_{\text{Alpha--Omega budget (Ch.\,20)}}
+  }^{\text{Correlations without backward signals}}
+  \;\Longrightarrow\;
+  \overbrace{
+    \underbrace{I(\alpha:\Omega) = 2S_{\alpha}}_{\text{All-at-once mosaic (Ch.\,8)}}
+  }^{\text{Constraints have no address}}
+}_{\textbf{3. Retrocausal Closure Without Paradox}} \\[14pt]
+&\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
+&\underbrace{
+  \overbrace{
+    \underbrace{\tau \approx \frac{\hbar}{E_{G}}}_{\text{Penrose OR (Ch.\,15, 16)}}
+    \;\xleftrightarrow{\;\text{vs.}\;}\;
+    \underbrace{\text{Handshake}}_{\text{Kastner TI (Ch.\,12)}}
+  }^{\text{Non-bijective decision events}}
+  \;\longrightarrow\;
+  \overbrace{
+    \underbrace{\Delta Q \ge k_{B} T \ln 2}_{\text{Landauer cost (Ch.\,13)}}
+  }^{\text{Arrow of time \& expansion (Ch.\,14)}}
+}_{\textbf{4. From Reversible Shuffles to Actual Events}}
+\end{aligned}
+\]
 
-\section{Boxes}
-A box headed \textcolor{accent}{\textbf{Try it yourself}} is something to do with your hands. A box headed \textcolor{accent}{\textbf{Try the math}} is a short sum. A passage that begins \textsc{People say} takes something people say where I grew up, in California, such as ``everything is connected,'' finds the exact version of it, and reports whether it survives.
+\textbf{3. Closure Without Paradox}
+  Global, all-at-once constraints (Adlam's mosaics; Barbour's shape space) can tie the end ($\Omega$) to the beginning ($\alpha$)
+  with mutual information $I(\alpha:\Omega)=2S_{\alpha}$, yet the backward channel has strictly zero capacity ($I(S;X)=0$),
+  preserving both the Free Will budget and the absence of causal paradoxes.
+\textbf{4. Decisions \& the Arrow -- the Actual Events}
+  Reversible mechanics (perfect shuffles / bijections) preserves count and carries no arrow of time. An arrow emerges only where
+  possibilities become actual---whether by a completed handshake (Kastner) or objective reduction at $\tau\approx\hbar/E_{G}$ (Penrose--Hameroff)---paying
+  at least $k_{B}T\ln 2$ per bit (Landauer) and, in the author's cosmological guess, driving recent expansion.
 
-\begin{quote}\small\noindent This is the shortest of four editions of one book. The longer ones have the proofs, the numbers and the sources: the micro edition (under 100 pages) and the complete edition (158 pages, \url{https://doi.org/10.5281/zenodo.25610194}).\end{quote}
+\end{footnotesize}
+
+\footnote{This is the short edition, the longer ones dive deeper: The concise (92 pages, \url{https://doi.org/10.5281/zenodo.25615565}) and complete edition (158 pages, \url{https://doi.org/10.5281/zenodo.25610194}).
+}
 
 \tableofcontents
 
