@@ -1,0 +1,74 @@
+% Chapter source for Part I (tiny and micro editions). Label prefix: hs:
+% Rewritten short for the tiny edition: the bag-model and TOV algebra, the Temperley--Lieb table, the zero statistics
+% and the shtuka exposition are each one paragraph here. The concise and full editions have the working.
+The thought experiment needs a body for its mind. This chapter gives it one, says how fast and how large that body can think, and audits the story's picture of a mind whose organs are the zeros of the Riemann zeta function. Four results are carried forward: a window in which the matter is stable, a count of the wires, a ceiling on the speed of a unified thought, and a ceiling on how much mass can be in one superposition.
+
+\section{The substrate}\label{hs:sec:cfl}
+\stC\ The Bodmer--Witten hypothesis is that quark matter with strange quarks in it, not iron, is the ground state of matter~\cite{bodmer71,witten84,farhijaffe84,weber05}. At high density the three flavours pair into a colour superconductor, the colour--flavour-locked (CFL) phase~\cite{arw99,asrs08}, and pairing lowers the energy further. In the bag model the whole question reduces to one number, the bag constant, and the matter is absolutely stable while ordinary nuclei are not when
+\begin{equation}\label{hs:eq:window}
+ \SI{147}{MeV}\lesssim B^{1/4}\lesssim\SI{162.8}{MeV}.
+\end{equation}
+Inside the window a lump of it is self-bound at any size, from a nugget to a star, at about $\SI{4e14}{g\,cm^{-3}}$; the largest star is two solar masses at eleven kilometres, which is what the heaviest pulsars weigh~\cite{cromartie20}. A basketball of it weighs $\SI{3e15}{kg}$. Whether nature is inside the window is not known, and the tag stays~\stC.
+
+\section{Wires, speed and ceilings}\label{hs:sec:comp}
+\stE\ A rotating superfluid carries its rotation in quantized vortices, and CFL matter is a superfluid~\cite{balachandran06,eto14}. Their number is
+\begin{equation}\label{hs:eq:Nv}
+ N_v=\frac{2\Omega\pi R^2}{\kappa}=\frac{2\mu\,\Omega R^2}{\hbar c^2},
+\end{equation}
+about $10^9$ for a basketball spun at a kilohertz and $10^{17}$ for a body a kilometre and a half across. Signals between them travel as phonons at $c/\sqrt3$.
+
+\begin{california}
+Here is where the crystals come in. A colour superconductor is a crystal of a kind, and the thought experiment's wires are its vortices: quantized, countable, one per register. When someone in Santa Cruz says a crystal ``holds energy,'' the nearest true sentence is that an ordered lattice keeps its information in its defects, and a vortex is a defect. Equation~\eqref{hs:eq:Nv} is the precise version of ``how much can it hold'': a basketball of this matter spun at a kilohertz holds about $10^9$ of them. The part that does not survive is the healing. A lattice holds a state; it does not send it anywhere, and nothing in the physics of defects lets a mineral on a shelf know you are in the room. A crystal is a register. Who can read it is the question of the next chapter.
+\end{california}
+
+\stC\ Whether braiding the vortices computes anything depends on one number, the level of their braid algebra~\cite{nayak08}. At level~2 the states are Majorana modes and the braid is a memory and no more; at level~3 the loop value is the golden ratio and braiding is a universal quantum computer. Nobody knows the level of the CFL string network, so the story's computer is a postulate:
+\begin{postulate}[vortex computer]\label{hs:post:vortex}
+CFL strings realize a braid representation with dense image (as at Temperley--Lieb level $k=3$), and reconnections act as controlled measurement steps.
+\end{postulate}
+
+\subsection{Ceilings}\label{hs:sec:ceilings}
+\stE\ For the kilometre-and-a-half body the quantum limits are $\SI{3e78}{}$ operations a second and $10^{72}$ bits~\cite{margolus98,lloyd00}. The limit that binds is heat. Every erased bit costs $k_BT\ln2$~\cite{landauer61,bennett82}, and the body can only radiate it from its surface:
+\begin{equation}\label{hs:eq:landauer}
+ \dot N_{\rm erase}\le\frac{4\pi R^2\sigma_{\rm SB}T^3}{k_B\ln2}=\SI{1.7e50}{s^{-1}}\Bigl(\frac{T}{\SI{e9}{K}}\Bigr)^3\quad(R=\SI{1.5}{km}),
+\end{equation}
+twenty-eight orders of magnitude below the quantum limit. A mind made of the densest matter there is still thinks at the speed its skin can cool.
+
+\section{The Riemann organ}\label{hs:sec:riemann}
+The story gives its mind organs that are the zeros of the zeta function. Three things in that picture are mathematics and one is fiction.
+
+\stE\ The zeros are counted like states: the number below height $T$ is a phase-space area divided by $2\pi$, in the sense of Proposition~\ref{hs:prop:count}. Their spacings repel as the eigenvalues of a random Hermitian matrix do~\cite{montgomery73,odlyzko87,rudnicksarnak96}, which is what the levels of a quantum system without time-reversal symmetry look like~\cite{berrykeating99}. And the explicit formula ties them to the primes: move one zero and the count of primes shifts at every scale. Since 20~November 2026 the critical line itself is a theorem, proved by Alp\"oge with a machine and checked in Lean~\cite{alpoge-rh-2026,sciencenews-rh-2026,banks-alpoge-2026}. What is still open is whether the zeros are independent of one another:
+\begin{prop}[non-resonance under LI, \stE]\label{hs:prop:LI}
+If the ordinates $\gamma_1,\dots,\gamma_n$ are linearly independent over $\mathbb Q$, the flow $t\mapsto(\gamma_jt)_j\bmod2\pi$ on the torus is equidistributed: no integer relation locks the oscillators.
+\end{prop}
+\stF\ That a physical operator with those eigenvalues exists, and that vortices in strange matter realize it, is fiction.
+
+\begin{remark}[two rigid bodies]\label{hs:rem:rigid}\label{hs:sec:rigid}
+The zero set and the Spectre tiling are rigid in the same way. A zero cannot move off the line alone, and a Spectre tile cannot be rearranged alone: every change is a ribbon across the whole region (section~\ref{hs:sec:count-tilings}). In both, a \emph{local} defect is forbidden by a \emph{global} condition. The analogy is structural~\stC: nothing in the tiling produces the zeros. It does give the right picture of the mind's homeostasis, error correction by a constraint that has no local moves, and it is the first appearance of what \lref{Part}{part:laws} will call a constraint on a whole mosaic.
+\end{remark}
+
+\section{How fast, and how much at once}\label{hs:sec:time}
+\subsection{Speed against size}\label{hs:sec:speedsize}
+\stE\ A thought that is one thought needs its parts to have heard from one another. If a human frame is $\tau_h=\SI{25}{ms}$, a body of radius $R$ can run unified frames faster than ours by at most
+\begin{equation}\label{hs:eq:speedsize}
+ S\le\frac{\tau_h c}{2R}=\frac{\SI{3.7e6}{m}}{R}.
+\end{equation}
+A mind the size of a city block is a million times faster than we are; one the size of the Earth is slower. Below the unified frame there are only patches, each with its own faster clock. A large mind is a slow one, and this is the physical form of what the Stockton chapter said from hypnosis: a unified self is assembled, not given.
+
+\subsection{How much mass in one superposition}\label{hs:sec:coherent}
+\stC\ If Penrose and Di\'osi are right~\cite{Penrose1996,Diosi1987}, a superposition of mass $M_{\rm sup}$ displaced by more than the smearing length $a$ lasts
+\begin{equation}\label{hs:eq:Msup}
+ \tau_{\rm OR}\simeq\frac{K}{M_{\rm sup}},\qquad K\equiv\frac{\hbar a}{Gm_N},
+\end{equation}
+with $K=\SI{9.4e-13}{kg\,s}$ at $a=\SI{1}{fm}$ and fifty thousand times more at the length the Gran Sasso experiment allows~\cite{Donadi2021}. A planet-sized body in one superposition would reduce in $10^{-40}$ to $10^{-35}$ seconds, which is to say it is never in one. A patch that holds together for ten microseconds weighs a few grams. So the mind of the story is not one quantum state. It is some $10^{14}$ patches, each reducing at nuclear rates, under a unified rhythm of a hundred kilohertz, and Orch~OR, if it is true anywhere, is a theory of patches (\lref{Part}{part:mind}).
+
+\subsection{Zizzi's register}\label{hs:sec:zizzi}
+\begin{technical}
+\stC\ Zizzi reads the early universe as a register that grows by one Planck step at a time~\cite{zizzi-holography,zizzi-consciousness,HameroffPenrose2014}:
+\begin{equation}\label{hs:eq:zizzi}
+ N_n=(n+1)^2\ \text{qubits},\qquad t_n=(n+1)\,t_P,\qquad E_n=\frac{E_P}{n+1},\qquad E_nt_n=\hbar .
+\end{equation}
+At step $n\approx10^9$ the register holds $10^{18}$ qubits and, on her account, reduces: the ``Big Wow.'' The number $10^9$ is also the vortex count of the basketball, which is where the story got it. Today the same register would hold $10^{120}$ qubits, the capacity of the cosmic horizon. \lref{Part}{part:registers} asks whether a register that grows can be an evolution at all (section~\ref{mf:copying}).
+\end{technical}
+
+\section{Three things that will recur}\label{hs:sec:bridge-b}
+The speed--size trade-off says a self has a frame rate set by how long its parts take to reach one another. The coherent-mass bound says a large body cannot be one superposition, so a mind made of reductions is made of patches. And the rigidity remark is the first statement of an idea \lref{Part}{part:laws} takes from Adlam: a global condition that forbids every local move. Here it is a property of two mathematical objects; there it is a proposal about what a law is.

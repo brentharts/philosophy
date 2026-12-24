@@ -1,0 +1,81 @@
+% Chapter source for Part III. Label prefix: mf:.
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+% MICRO: plain-language opening drafted for this edition; the wording is to be checked by the author.
+
+The words retrocausal, all-at-once, superdeterministic and deterministic have been used with different meanings, and Adlam, Hance, Hossenfelder and Palmer have proposed a common terminology. This chapter adopts it. In plain terms: \emph{retrocausal} says that something later has a part in fixing something earlier; \emph{all-at-once} says that a law applies to a whole history and not to one moment after another; \emph{superdeterministic} says that what an experimenter chooses to measure and what she finds were fixed together. The small type computes the elementary cases the definitions rest on. An aperiodic tiling is then offered as the cleanest all-at-once structure we know, with a record that reads one way and no arrow.
+
+\begin{california}
+Astrology is the Californian form of superdeterminism: the idea that what you will choose and what you will find are already correlated, because something fixed them both. The taxonomy makes the idea respectable by making it expensive. Superdeterminism is a failure of statistical independence between the settings and the system; the mathematics allows it, the model below exhibits it, and what it costs is the ability to run an experiment at all, since the choice of what to measure is no longer free. The horoscope reader has the structure of the loophole exactly right and has never been asked to pay for it. The chapter's other word, retrocausality, is the precise version of ``the future reaches back,'' and the taxonomy says in which of its two senses that can be true without a signal.
+\end{california}
+
+\section{A taxonomy: statistical independence and time-reversibility}\label{mf:independence}
+\begin{technical}
+The words used in this chapter, retrocausal, all-at-once, superdeterministic, deterministic, have been used with different
+meanings, and Adlam, Hance, Hossenfelder and Palmer propose a common terminology~\cite{ahhp-taxonomy}. Their paper classifies models by how they are calculated and by which models are mathematically or empirically equivalent, and
+defines among other things continuity of action, time-reversibility, a future input requirement and statistical
+independence. It proves nothing about any model and says so. Two of its definitions meet the counting principle directly.
+
+The first is time-reversibility: deterministic in both directions of time. On a finite set of states that is a bijection,
+the counting principle's deterministic and reversible evolution (section~\ref{pm:sec:count}). The paper remarks that in such a
+model a future input can be replaced by a past one, so that calculating from the end is a choice and not a requirement;
+for a bijection every intermediate state is the same from either end and every set keeps its number of labels, and for a
+map that merges two states neither holds. The end-condition problems above are of
+the first kind where they have solutions. The paper also warns that a reversible model need not equal its own time
+reverse, and the book has a case: the free particle seen from a moving frame, whose flow is a bijection preserving area
+and whose reverse under $p\to-p$ misses the inverse flow by $2wt$
+(section~\ref{pm:sec:count}).
+
+The second is statistical independence: the distribution of the additional variables does not depend on the settings of
+the detectors. With outcomes that are local functions of those variables it bounds the CHSH combination by
+2~\cite{chsh}, and the singlet state gives $2\sqrt2$
+. In the language of the counting principle the additional variables label states, and the
+bound says that one set of labels with one distribution cannot carry the four correlations. A model that gives up
+independence and nothing else is easy to write: a pair of preset outcomes whose distribution depends on both settings. It
+reproduces the singlet correlations with uniform marginals, the settings carrying $0.31$ bit about the pair; and the same
+construction reaches 4. So the clause of the paper's definition of
+superdeterminism that asks for the predictions of quantum mechanics is not implied by the others, and the table of
+probabilities does not say whether the dependence comes from a common past or a future input, which is where the paper
+puts the difference between superdeterministic and retrocausal. Whether any such model is the right one is not something
+a table can show.
+\end{technical}
+
+\section{Time: all at once, a record, and no arrow}\label{mf:time}
+Adlam distinguishes two ways of having retrocausality: a dynamical one, with influences running backward, and an
+``all-at-once'' one, in which probabilities are assigned to whole histories; she finds the second more coherent, and
+argues that accepting nonlocality without a preferred frame leads to it~\cite{adlam-retrocausality}. Kastner rejects
+the supposed conflict between physical time and experienced passage, on the view that spacetime supervenes on quantum
+processes and that physical theory can therefore support temporal becoming~\cite{kastner-time}.
+
+The counting principle is clear about its own limit: deterministic and reversible evolution cannot supply an arrow, and time
+has to come from another process (section~\ref{pm:sec:mereology}). Its classical anti-states make a related point without
+any metaphysics: a parameter can run against time while nothing physical goes backward
+.
+
+An aperiodic tiling is the cleanest example we know of an all-at-once structure. It is fixed by a global condition
+and not built by a local rule: for the Spectre tiling the monotile paper argues, with a computer search for the last
+step, that no finite patch can be changed alone and that a hole has one filling
+(section~\ref{mm:ribbons}). A constraint on the whole fixes each part, with no
+signal passing between them. That is the form of Adlam's all-at-once picture, in a setting where nothing is quantum
+and nothing is causal; it shows the form is consistent, not that nature has it. And the tilings separate two things
+that talk of time often runs together: the order in which a substitution emits its tiles is a record that can be
+read one way only, while no dynamics of the model prefers a direction, and the handedness of the tiling is
+independent of the sign that time reversal flips. A record with a direction
+and no arrow is at least a reminder that the two are different questions.
+
+\paragraph{All at once, made concrete.} In the text of Adlam's paper the all-at-once picture is a law on whole histories:
+\begin{technical}
+it assigns probability to a complete mosaic, and the actual history must satisfy the constraint, with influence running both
+ways and no directed process; she ties it to Wharton's Lagrangian models, in which end conditions play the part that the initial
+state plays in dynamics. Mechanics has a precise version of the contrast. Give the oscillator its position at two times and the
+history is the stationary path, unique unless the duration is a multiple of $\pi/\omega$, where the data have no
+solution or a whole family; the classical action of the path is the generating function of the canonical map, with
+$p_0=-\partial S/\partial a$ and $p_T=\partial S/\partial b$, and the obstruction is the vanishing of
+$\partial q_T/\partial p_0$. So where both
+descriptions exist they agree and are related by a symplectic map, which is the structure the counting principle
+starts from (section~\ref{pm:sec:count}); the end-condition form is defined on less. For the Lagrangian of the note on the
+Lagrangian, linear in the velocity, the constraint is satisfied by every history and chooses none
+. None of this tests Adlam's claim about quantum correlations, which is
+about probabilities over mosaics and not about one deterministic system.
+\end{technical}
+
