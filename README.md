@@ -64,6 +64,7 @@ The `_alt` files are hand-edited forks. `tools/fork_alt.py` made the first cut a
 - **Shortened.** Chapter 6 (the substrate) keeps the stability window, the vortex count, the speed-size ceiling and Postulate F1 and gives the rest a paragraph each; Chapter 17 (the census) goes straight to what reduces and the count; the school section of the AI chapter is a California box.
 - **Tilings.** Chapter 23 (`chapters/tilings_tiny.tex`) is rewritten around *Moving Curvature on the Monotile Register*: less of the Spectre, the Pachner flip that moves curvature on the hat register, and the Chair44 register of one director per block in three dimensions.
 - **Cut.** *Back to Stockton* is not in the tiny edition; it stays in the full and concise ones.
+- **From the paper.** Four results of *Laws Without a Clock* are back in the tiny edition: the tree that falls unheard (Chapter 2, with the perfect glass tied to Chapter 4), Barbour's theory as a constraint theory with its grade of determinism (Chapter 9), the blanket as the answer to the epistemic-access objection (Chapter 8), and the zero capacity of the backward channel (Chapter 13).
 - **Folded.** The tags and the reading order are a box in the Preface; the closure chapter's computations section is gone (the scripts are here); its twelve open problems are four; the tables of the last part are prose, a short ledger and a list.
 
 The `_tiny` files are hand-edited forks of the `_alt` files. `tools/fork_tiny.py` made the first cut (it strips figures and tables) and will not overwrite them unless given `--force`.
