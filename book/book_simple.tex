@@ -1,0 +1,188 @@
+% The Hidden State, SIMPLE EDITION. Build with: make book_simple (or python3 tools/build_book.py --simple)
+% Built from the chapters/*_simple.tex sources. This edition is not a fork of another one: it is written from
+% the author's sketch (Book_Simple.tex) and the micro edition, for readers of all ages, in three levels.
+%   Part I   (level 1): readers starting in elementary school can keep up. No equations.
+%   Part II  (level 2): high-school readers can keep up. Arithmetic, a little algebra, a few formulas in words.
+%   Part III (level 3): the advanced reader. The statements as the longer editions make them.
+% About sixty pages at most. The tags are the sketch's: [FACT], [IDEA], [GUESS] (the [E], [C], [F] of the other
+% editions). The bibliography (book/references_simple.tex) is written by tools/micro_refs.py simple.
+\input{preamble}
+
+% ---- simple edition only ---------------------------------------------------
+\geometry{margin=1in,headheight=15pt}
+\usetikzlibrary{positioning}
+\usepackage{array}
+\definecolor{factcolor}{RGB}{22, 101, 52}
+\definecolor{ideacolor}{RGB}{30, 64, 175}
+\definecolor{guesscolor}{RGB}{154, 52, 18}
+\definecolor{accent}{RGB}{15, 76, 129}
+\newcommand{\Fact}{\textcolor{factcolor}{\textbf{[FACT]}}}
+\newcommand{\Idea}{\textcolor{ideacolor}{\textbf{[IDEA]}}}
+\newcommand{\Guess}{\textcolor{guesscolor}{\textbf{[GUESS]}}}
+\newcommand{\term}[1]{\textbf{#1}}
+
+% Boxes. tryit: something to do with your hands. trymath: a short piece of arithmetic. saying: one thing people
+% say, its precise version, and whether it survives (the California passages of the other editions).
+\newsavebox{\simplebox}
+\newenvironment{simpleboxed}[2]{\par\medskip\noindent\setlength{\fboxsep}{8pt}%
+  \begin{lrbox}{\simplebox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\small
+  {\bfseries\color{accent}#1: #2}\par}{\end{minipage}\end{lrbox}\fcolorbox{accent!35}{accent!4}{\usebox{\simplebox}}\par\medskip}
+\newenvironment{tryit}[1]{\begin{simpleboxed}{Try it yourself}{#1}}{\end{simpleboxed}}
+\newenvironment{trymath}[1]{\begin{simpleboxed}{Try the math}{#1}}{\end{simpleboxed}}
+\newenvironment{saying}[1]{\par\medskip\begin{quote}\small\noindent\textsc{People say:} \emph{``#1''}\par\smallskip\noindent\ignorespaces}{\end{quote}\medskip}
+\newcommand{\figcap}[1]{\par\smallskip{\small\itshape #1\par}}
+
+\makeatletter
+% A Part does not take a page. \simplepart{title}{label}{level}{who it is for} is held, and every chapter of the
+% Part prints one line above its title: the Part on the left, the level on the right.
+\let\simple@part\@empty
+\let\simple@partlabel\@empty
+\def\simple@level{0}
+\def\simple@who{}
+\newcommand{\simplepart}[4]{\stepcounter{part}\gdef\simple@part{#1}\gdef\simple@partlabel{#2}\gdef\simple@level{#3}\gdef\simple@who{#4}%
+  \addcontentsline{toc}{part}{Part \thepart\hspace{1em}#1\hspace{1em}{\normalfont\itshape (#4)}}}
+\newcommand{\simple@dots}{\ifcase\simple@level\or\textbullet\,\textopenbullet\,\textopenbullet\or\textbullet\,\textbullet\,\textopenbullet\or\textbullet\,\textbullet\,\textbullet\fi}
+\newcommand{\simple@banner}{\ifx\simple@part\@empty\else
+  \ifx\simple@partlabel\@empty\else\phantomsection\def\@currentlabel{\thepart}\label{\simple@partlabel}\global\let\simple@partlabel\@empty\fi
+  {\normalsize{\scshape Part \thepart\quad\textperiodcentered\quad\simple@part}\hfill{\small\color{accent}\simple@dots\quad\simple@who}\par}\vskip 4pt\hrule\vskip 12pt\fi}
+\def\@makechapterhead#1{{\parindent\z@\raggedright\normalfont\simple@banner
+  {\LARGE\bfseries\ifnum\c@secnumdepth>\m@ne\if@mainmatter\thechapter\quad\fi\fi#1\par}\nobreak\vskip 14pt}}
+\def\@makeschapterhead#1{{\parindent\z@\raggedright\normalfont{\LARGE\bfseries#1\par}\nobreak\vskip 14pt}}
+\newcommand{\simpleendparts}{\global\let\simple@part\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\large\bfseries}}
+% A table of contents that fits a page.
+\renewcommand*\l@part[2]{\ifnum\c@tocdepth>-2\relax\addpenalty{-\@highpenalty}\addvspace{0.9em \@plus\p@}%
+  \begingroup\parindent\z@{\small\scshape#1}\par\nobreak\endgroup\fi}
+\renewcommand*\l@chapter[2]{\ifnum\c@tocdepth>\m@ne\addpenalty{-\@highpenalty}\vskip 0.15em \@plus\p@
+  \setlength\@tempdima{1.5em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+  \leavevmode\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\endgroup\fi}
+\makeatother
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{0}% chapters are numbered, sections are not
+\counterwithin{equation}{chapter}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{The Hidden State Has No Address, Only the Words We Left\\[0.5em]
+  \large How Particles Remember, Why Boundaries Matter, and How Space Gets Its Shape\\[0.6em]
+  \normalsize\textit{the simple edition, for readers of all ages}}
+\author{Brent Hartshorn\\[0.3em]\small Stockton, California}
+\date{\today}
+
+\begin{document}
+\maketitle
+\frontmatter
+
+\chapter*{How to Read This Book}
+\addcontentsline{toc}{chapter}{How to Read This Book}
+\markboth{How to Read This Book}{How to Read This Book}
+Most science books draw a particle as a tiny dot sitting at a place in space, at a time on an invisible wall clock. This book tries a different idea. What if a particle is more like an \term{ordered list of past events}: a receipt of everything that ever bumped it, and in what order?
+
+Starting from that one change, the book visits some of the boldest ideas in physics today: Julian Barbour's \emph{shape space}, Emily Adlam's \emph{all-at-once laws}, Ruth Kastner's \emph{handshake}, and Roger Penrose and Stuart Hameroff's idea about where minds come from. Along the way we find out why everything that knows anything needs a \emph{boundary}, we solve the riddle of the tree that falls with nobody there, and we see why nature will not let you send a message into the past.
+
+\section{The book gets harder as it goes}
+It is built in three levels, and the line above each chapter title tells you which one you are in.
+\begin{itemize}
+  \item \textbf{Part I} \textcolor{accent}{\textbullet\,\textopenbullet\,\textopenbullet} is for everyone. If you are in elementary school you can read it, and it has no equations. It has all the main ideas.
+  \item \textbf{Part II} \textcolor{accent}{\textbullet\,\textbullet\,\textopenbullet} is for readers in high school. It uses arithmetic and a little algebra.
+  \item \textbf{Part III} \textcolor{accent}{\textbullet\,\textbullet\,\textbullet} is the deep end. It says the same things the way physicists and philosophers say them to each other.
+\end{itemize}
+Stop wherever it stops being fun, and come back in a year. The book will still be here, and you will be a level higher.
+
+\section{Three tags}
+Scientists do not treat every idea the same way. Some are tested and settled. Others are exciting guesses. This book marks its claims so that you always know which is which.
+\begin{itemize}
+  \item \Fact\ Established physics or mathematics: something we can test, calculate or prove.
+  \item \Idea\ A serious idea that scientists are debating right now and trying to test. It might be right.
+  \item \Guess\ A thought experiment, or something I believe and cannot prove, kept to see where it leads. Nobody is claiming it is true.
+\end{itemize}
+Learning to tell these three apart is the most useful thing in the book. You will see that I mark my own favourite ideas \Guess, and that I tell you what is wrong with them.
+
+\section{Boxes}
+A box headed \textcolor{accent}{\textbf{Try it yourself}} is something to do with your hands. A box headed \textcolor{accent}{\textbf{Try the math}} is a short sum. A passage that begins \textsc{People say} takes something people say where I grew up, in California, such as ``everything is connected,'' finds the exact version of it, and reports whether it survives.
+
+\begin{quote}\small\noindent This is the shortest of four editions of one book. The longer ones have the proofs, the numbers and the sources: the micro edition (under 100 pages) and the complete edition (158 pages, \url{https://doi.org/10.5281/zenodo.25610194}).\end{quote}
+
+\tableofcontents
+
+\mainmatter
+
+\simplepart{Start Here}{part:start}{1}{for everyone}
+\chapter{A Particle Is Not Just a Dot}\label{ch:particle}
+\input{../chapters/particle_simple}
+\chapter{Why Order Matters}\label{ch:order}
+\input{../chapters/order_simple}
+\chapter{Keeping Count}\label{ch:counting}
+\input{../chapters/counting_simple}
+\chapter{You Need a Wall to Be a You}\label{ch:boundary}
+\input{../chapters/boundary_simple}
+\chapter{The Falling Tree}\label{ch:tree}
+\input{../chapters/tree_simple}
+\chapter{Checking What People Say}\label{ch:sayings}
+\input{../chapters/sayings_simple}
+
+\simplepart{Going Further}{part:further}{2}{for high school}
+\chapter{Physics Without a Stopwatch}\label{ch:stopwatch}
+\input{../chapters/stopwatch_simple}
+\chapter{Laws as Puzzles}\label{ch:puzzles}
+\input{../chapters/puzzles_simple}
+\chapter{Why Clocks Tick at Different Rates}\label{ch:clocks}
+\input{../chapters/clocks_simple}
+\chapter{How Much Can a Doorway Hold?}\label{ch:bits}
+\input{../chapters/bits_simple}
+\chapter{The Tree of Perfect Glass}\label{ch:glass}
+\input{../chapters/glass_simple}
+\chapter{The Handshake, and Why You Cannot Text the Past}\label{ch:handshake}
+\shorttitle{The Handshake}
+\input{../chapters/handshake_simple}
+\chapter{What Does It Cost to Look?}\label{ch:cost}
+\input{../chapters/cost_simple}
+\chapter{Was There a Big Bang?}\label{ch:bigbangless}
+\input{../chapters/bigbangless_simple}
+\chapter{Minds, Cells, and a Collapse Set Off by Gravity}\label{ch:minds}
+\shorttitle{Minds, Cells and Collapse}
+\input{../chapters/minds_simple}
+\chapter{Dead Stars That Might Be Thinking}\label{ch:stars}
+\input{../chapters/stars_simple}
+\chapter{A Mind in a Box}\label{ch:aibox}
+\input{../chapters/ai_box_simple}
+
+\simplepart{The Deep End}{part:deep}{3}{for the advanced reader}
+\chapter{The Event Horizon of the Self}\label{ch:self}
+\input{../chapters/self_horizon_simple}
+\chapter{Registers: Four Ways to Give Up the Continuum}\label{ch:registers}
+\shorttitle{Registers}
+\input{../chapters/registers_simple}
+\chapter{Closing the Loop: Alpha and Omega}\label{ch:closure}
+\input{../chapters/closure_simple}
+\chapter{Gravity from a Difference}\label{ch:gravity}
+\input{../chapters/gravity_simple}
+\chapter{One Ledger}\label{ch:ledger}
+\input{../chapters/ledger_simple}
+
+\backmatter
+\simpleendparts
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+\input{../chapters/glossary_simple}
+
+\chapter*{Where This Comes From}
+\addcontentsline{toc}{chapter}{Where This Comes From}
+\markboth{Where This Comes From}{Where This Comes From}
+\begingroup\small
+\input{../chapters/sources_simple}
+\endgroup
+
+% The bibliography follows on the same page, in two columns of small type (as in the micro edition).
+\begingroup\fontsize{7.5}{8.7}\selectfont
+\makeatletter\renewcommand{\chapter}{\@gobbletwo}\renewcommand{\@mkboth}[2]{}%
+\def\@listi{\leftmargin\leftmargini\parsep\z@\topsep 2pt\itemsep 1.5pt}\makeatother
+\setlength{\columnsep}{1.6em}\setlength{\premulticols}{10\baselineskip}
+\newcommand{\simplebibhead}{\bigskip{\Large\bfseries References\par}\medskip}
+\begin{multicols}{2}[\simplebibhead]
+\raggedright\def\UrlBreaks{\do\.\do\/\do\-\do\_}%
+\input{references_simple}
+\end{multicols}
+\endgroup
+
+\end{document}
