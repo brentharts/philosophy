@@ -13,6 +13,7 @@ files no longer build as standalone documents.
     tools/build_book.py --engine xelatex
     tools/build_book.py --alt           # build book/book_alt.pdf, the concise edition (chapters/*_alt.tex sources)
     tools/build_book.py --tiny          # build book/book_tiny.pdf, the tiny edition (chapters/*_tiny.tex sources; no figures or tables)
+    tools/build_book.py --micro         # build book/book_micro.pdf, the micro edition (chapters/*_micro.tex sources; at most 100 pages)
 """
 import argparse
 import shutil
@@ -24,6 +25,7 @@ from pathlib import Path
 BOOK_DIR = Path(__file__).resolve().parent.parent / "book"
 BOOK_TEX = "book.tex"
 TINY_TEX = "book_tiny.tex"
+MICRO_TEX = "book_micro.tex"
 ALT_TEX = "book_alt.tex"
 ENGINE_FLAGS = {"pdflatex": "-pdf", "xelatex": "-xelatex", "lualatex": "-lualatex"}
 
@@ -33,6 +35,8 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tiny", action="store_true",
                     help="build the tiny edition, book/book_tiny.tex (chapters/*_tiny.tex sources)")
+    ap.add_argument("--micro", action="store_true",
+                    help="build the micro edition, book/book_micro.tex (chapters/*_micro.tex sources)")
     ap.add_argument("--alt", action="store_true",
                     help="build the concise edition, book/book_alt.tex (chapters/*_alt.tex sources)")
     ap.add_argument("--engine", choices=ENGINE_FLAGS, default="pdflatex")
@@ -54,7 +58,7 @@ def main() -> int:
         cmd += ["-interaction=nonstopmode", "-file-line-error", "-halt-on-error"]
         if args.force:
             cmd.append("-g")
-    book_tex = ALT_TEX if args.alt else TINY_TEX if args.tiny else BOOK_TEX
+    book_tex = ALT_TEX if args.alt else TINY_TEX if args.tiny else MICRO_TEX if args.micro else BOOK_TEX
     cmd.append(book_tex)
 
     start = time.monotonic()
