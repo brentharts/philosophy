@@ -1,5 +1,5 @@
 # The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
-.PHONY: book book_alt book_tiny appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean
+.PHONY: book book_alt book_tiny appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean paper-noclock
 
 book: appendix
 	python3 tools/build_book.py
@@ -49,6 +49,10 @@ export VO_VELA_REPO VO_RUNS
 
 paper:
 	cd $(PAPER) && latexmk -pdf -interaction=nonstopmode -halt-on-error dead_stars.tex
+
+# The philosophy-of-physics paper, papers/no_clock/ (no figures, no models; needs only TeX Live)
+paper-noclock:
+	cd papers/no_clock && latexmk -pdf -interaction=nonstopmode -halt-on-error no_clock.tex
 
 # Models first (they write calculations/*.csv and kb/equations.json), then every figure the paper includes
 paper-figures:

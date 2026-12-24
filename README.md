@@ -68,6 +68,10 @@ The `_alt` files are hand-edited forks. `tools/fork_alt.py` made the first cut a
 
 The `_tiny` files are hand-edited forks of the `_alt` files. `tools/fork_tiny.py` made the first cut (it strips figures and tables) and will not overwrite them unless given `--force`.
 
+## Laws Without a Clock
+
+`make paper-noclock` builds `papers/no_clock/no_clock.pdf`, a philosophy-of-physics paper drawn from the tiny edition: Barbour's shapes against Adlam's constraints, where each leaves the observer, and how a theory with a future input closes its loops. See `papers/no_clock/README.md`.
+
 ## It thinks, in a box
 
 A chapter on artificial intelligence closes Part IV (*It Thinks, in a Box*, `chapters/ai_box.tex`; `models/ai_box.py`, 12 checks, 3 equations in Appendix D). It condenses the containment and school arguments of the companion [Linux-Notes](https://github.com/brentharts/Linux-Notes) book and reads them in this book's terms.
