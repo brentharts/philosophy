@@ -1,0 +1,221 @@
+% ---- the micro edition ----------------------------------------------------
+% The working, set small. The reader who is not after the mathematics skips anything in small type.
+
+\input{preamble}
+
+\newenvironment{technical}{\par\smallskip\begingroup\footnotesize\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}{\par\endgroup\smallskip}
+\makeatletter
+% A Part does not take a page: \micropart{title}{label} is held and printed above the next chapter title.
+\let\micro@part\@empty
+\let\micro@partlabel\@empty
+\newcommand{\micropart}[2]{\stepcounter{part}\gdef\micro@part{#1}\gdef\micro@partlabel{#2}%
+  \addcontentsline{toc}{part}{Part \thepart\hspace{1em}#1}}
+\newcommand{\micro@printpart}{\ifx\micro@part\@empty\else
+  \phantomsection\def\@currentlabel{\thepart}\label{\micro@partlabel}%
+  {\normalsize\scshape Part \thepart\quad\textperiodcentered\quad\micro@part\par}\vskip 4pt\hrule\vskip 12pt
+  \global\let\micro@part\@empty\fi}
+% Compact chapter headings.
+\def\@makechapterhead#1{{\parindent\z@\raggedright\normalfont\micro@printpart
+  {\LARGE\bfseries\ifnum\c@secnumdepth>\m@ne\if@mainmatter\thechapter\quad\fi\fi#1\par}\nobreak\vskip 16pt}}
+\def\@makeschapterhead#1{{\parindent\z@\raggedright\normalfont{\LARGE\bfseries#1\par}\nobreak\vskip 16pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex \@plus -1ex \@minus -.2ex}{1.4ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.2ex \@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setcounter{tocdepth}{0}
+% One-inch margins (the other editions have 1.1in), and a table of contents that fits a page.
+\geometry{margin=1in,headheight=15pt}
+\makeatletter
+\renewcommand*\l@part[2]{\ifnum\c@tocdepth>-2\relax\addpenalty{-\@highpenalty}\addvspace{0.9em \@plus\p@}%
+  \begingroup\parindent\z@{\small\scshape#1}\par\nobreak\endgroup\fi}
+\renewcommand*\l@chapter[2]{\ifnum\c@tocdepth>\m@ne\addpenalty{-\@highpenalty}\vskip 0.15em \@plus\p@
+  \setlength\@tempdima{1.5em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+  \leavevmode\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\endgroup\fi}
+\makeatother
+
+
+\title{The Hidden State Has No Address, Only the Words We Left: \\ \large From Before the Big Bang to the Quantum Minds of Dead Stars 
+    \vspace{0.5em}
+    \rule{\textwidth}{1pt} \\
+    \vspace{0.5em}
+        A falling tree makes a sound without anyone there to hear it? \\ What Falls Without a Boundary?
+}
+\author{Brent Hartshorn\\[0.3em]\small Stockton, California}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+\emph{We are the hidden state---the part left out of the map when reversible mechanics finishes counting everything else.}
+
+This book begins with an unlikely collision: the things people say in California about energy, karma, manifesting and cosmic consciousness, and foundational physics. It does not dismiss the sayings and it does not take them on faith. It finds the precise version of each one, runs it through the mathematics and the measurements, and reports what survives.
+
+Here is what I think, before the audit. I do not think there was a Big Bang. I think the universe is far older than it looks and was in a steady state for nearly all of that time, because nothing in it was being decided; that the expansion is recent, and follows choosing the way heat follows work; and that when we look out and see simpler and simpler galaxies we are looking down a slope in space as well as back in time, from the centre of a wavefront of complexity toward its edge. That is \lref{Chapter}{ch:bigbangless}. It is tagged a postulate, and the same chapter lists what cuts against it, which is most of observational cosmology. I would sooner be precisely wrong than vaguely right, and the rest of the book is that preference applied to everyone else.
+
+The foundation is four statements (Appendix~\ref{app:count}). Following Carcassi and Aidala, physics starts with what somebody else can check. What is left alone keeps its count of distinguishable states, and that one requirement is nearly all of mechanics. A boundary limits how much of one side the other can hold (\lref{Chapter}{ch:self}).
+
+Between them the book audits the programmes that work where the count stops: Adlam's laws as constraints on whole histories, with Barbour's relational universe; Kastner's transactions; Penrose and Hameroff's objective reduction, followed down into the cell, out to a census of cooling neutron stars, and into the machines we are building; and registers that grow, shrink, go rational or become tilings. The census is the strangest result, and it is conditional. If the slow creep of vortices in a dead star stays coherent for about a microsecond, gravity ends it so often that the dead stars of the observable universe outrun every human brain on Earth twenty trillion times over. Whether any of it is anyone's experience is a postulate, and the book says so.
+
+\begin{quote}\small\noindent\textsc{How to read.}\ Three marks appear throughout. \stE\ is established physics or mathematics. \stC\ is a live hypothesis, testable and not yet accepted. \stF\ is a postulate kept because an argument needs it, with no claim that it is true; it is the mark on my own cosmology and on every fiction in the thought experiment.
+
+This is the short edition, for the reader who is not a mathematician or a physicist. \emph{Anything in small type is the working}: the equations, the numbers and the fine print behind the sentence before it. Skip it freely; the argument is carried by the full-size text. The longer editions have the rest.
+\end{quote}
+
+
+\tableofcontents
+
+\mainmatter
+
+\micropart{Orientation}{part:orientation}
+
+\chapter{Starting from Stockton}
+\label{ch:stockton}
+\input{../chapters/stockton_micro}
+
+\chapter{The Event Horizon of the Self}
+\label{ch:self}
+\input{../chapters/self_horizon_micro}
+
+\chapter{One Idea, and Where It Stops}
+\label{ch:reading}
+\input{../chapters/orientation_micro}
+
+\chapter{Big Bangless}
+\label{ch:bigbangless}
+\input{../chapters/bigbangless_micro}
+
+\chapter{Counting the Mind at Both Ends of Time}
+\label{ch:premise}
+\shorttitle{Counting the Mind}
+\input{../chapters/hidden_premise_micro}
+
+\chapter{A Substrate, Its Ceilings, and the Anatomy of a Mind}
+\label{ch:substrate}
+\shorttitle{A Substrate and Its Ceilings}
+\input{../chapters/hidden_substrate_micro}
+
+\chapter{Closing the Loop Without Time Travel}
+\label{ch:closure}
+\input{../chapters/hidden_closure_micro}
+
+\micropart{Laws beyond Time Evolution}{part:laws}
+
+\chapter{Laws of Nature as Constraints}
+\label{ch:constraints}
+\shorttitle{Laws as Constraints}
+\buildson{the work of Emily Adlam}
+\input{../chapters/constraints_micro}
+
+\chapter{Gravity Without Absolutes}
+\label{ch:barbour}
+\buildson{the work of Julian Barbour and collaborators}
+\input{../chapters/barbour_micro}
+
+\chapter{Gravity from a Divergence}
+\label{ch:nariai}
+\input{../chapters/nariai_micro}
+
+\chapter{Described Relative to What}
+\label{ch:relational}
+\input{../chapters/relational_micro}
+
+\chapter{A Taxonomy, and All at Once Made Concrete}
+\label{ch:taxonomy}
+\shorttitle{A Taxonomy, and All at Once}
+\input{../chapters/taxonomy_micro}
+
+\micropart{Measurement as a Process}{part:measurement}
+
+\chapter{The Transactional Interpretation}
+\label{ch:transactions}
+\buildson{the work of Ruth E. Kastner}
+\input{../chapters/transactions_micro}
+
+\chapter{What a Measurement Costs}
+\label{ch:cost}
+\input{../chapters/cost_micro}
+
+\micropart{Objective Reduction and Mind}{part:mind}
+
+\chapter{Objective Reduction and Orchestrated Objective Reduction}
+\label{ch:or}
+\shorttitle{Objective Reduction and Orch OR}
+\buildson{the work of Roger Penrose and Stuart Hameroff}
+\input{../chapters/objective_reduction_micro}
+
+\chapter{From Mind to Cell}
+\label{ch:cell}
+\input{../chapters/cell_micro}
+
+\chapter{Where It Is Happening Now}
+\label{ch:census}
+\shorttitle{Where It Is Happening Now}
+\input{../chapters/census_micro}
+
+\chapter{It Thinks, in a Box}
+\label{ch:ai}
+\input{../chapters/ai_box_micro}
+
+\micropart{Registers Against the Continuum}{part:registers}
+
+\chapter{A Register That Grows, and What Can Be Copied}
+\label{ch:register}
+\shorttitle{A Register That Grows}
+\input{../chapters/register_micro}
+
+\chapter{A Register That Shrinks}
+\label{ch:shrinking}
+\input{../chapters/shrinking_register_micro}
+
+\chapter{Rational States, and an Orbit That Closes}
+\label{ch:rational}
+\shorttitle{Rational States}
+\input{../chapters/rational_micro}
+
+\chapter{Where Integrality Fails}
+\label{ch:somos}
+\shorttitle{Where Integrality Fails}
+\input{../chapters/somos_micro}
+
+\chapter{Counting on Tilings}
+\label{ch:tilings}
+\input{../chapters/tilings_micro}
+
+\micropart{Where the Views Meet}{part:synthesis}
+
+\chapter{Four Programmes, One Boundary}
+\label{ch:synthesis}
+\input{../chapters/synthesis_micro}
+
+\appendix
+\chapter{The Counting Principle}
+\label{app:count}
+\input{../chapters/foundation_micro}
+
+\chapter*{Sources, by Chapter}
+\addcontentsline{toc}{chapter}{Sources, by Chapter}
+\markboth{Sources}{Sources}
+\begingroup\footnotesize
+\begin{multicols}{2}
+\input{../chapters/sources_micro}
+\end{multicols}
+\endgroup
+
+% The bibliography follows on the same page, in two columns of small type. Its heading is set here, and
+% thebibliography's own \chapter*{...} is swallowed.
+\begingroup\fontsize{7.5}{8.7}\selectfont
+\makeatletter\renewcommand{\chapter}{\@gobbletwo}\renewcommand{\@mkboth}[2]{}%
+\def\@listi{\leftmargin\leftmargini\parsep\z@\topsep 2pt\itemsep 1.5pt}\makeatother
+\setlength{\columnsep}{1.6em}\setlength{\premulticols}{12\baselineskip}
+\newcommand{\microbibhead}{\bigskip{\LARGE\bfseries Bibliography\par}\addcontentsline{toc}{chapter}{Bibliography}\markboth{Bibliography}{Bibliography}\medskip}
+\begin{multicols}{2}[\microbibhead]
+\raggedright\def\UrlBreaks{\do\.\do\/\do\-\do\_}% long addresses break in a narrow column
+\input{references_micro}
+\end{multicols}
+\endgroup
+
+\end{document}
