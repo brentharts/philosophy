@@ -9,7 +9,12 @@
 \input{preamble}
 
 % ---- simple edition only ---------------------------------------------------
-\geometry{margin=1in,headheight=15pt}
+\geometry{left=1in,right=1in,top=0.95in,bottom=0.9in,headheight=15pt,headsep=16pt}
+\setlength{\headwidth}{\textwidth}% the header rule is as wide as the text
+\usepackage{microtype,etoolbox}
+\AtBeginEnvironment{quote}{\small}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
+\AtBeginDocument{\abovedisplayskip=6pt plus 2pt minus 3pt\belowdisplayskip=6pt plus 2pt minus 3pt}
 \usetikzlibrary{positioning,decorations.pathmorphing}
 \usepackage{array}
 \definecolor{factcolor}{RGB}{22, 101, 52}
@@ -38,13 +43,13 @@
 % Boxes. tryit: something to do with your hands. trymath: a short piece of arithmetic. saying: one thing people
 % say, its precise version, and whether it survives (the California passages of the other editions).
 \newsavebox{\simplebox}
-\newenvironment{simpleboxed}[2]{\par\medskip\noindent\setlength{\fboxsep}{8pt}%
-  \begin{lrbox}{\simplebox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\small
+\newenvironment{simpleboxed}[2]{\par\medskip\noindent\setlength{\fboxsep}{6pt}%
+  \begin{lrbox}{\simplebox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\footnotesize
   {\bfseries\color{accent}#1: #2}\par}{\end{minipage}\end{lrbox}\fcolorbox{accent!35}{accent!4}{\usebox{\simplebox}}\par\medskip}
 \newenvironment{tryit}[1]{\begin{simpleboxed}{Try it yourself}{#1}}{\end{simpleboxed}}
 \newenvironment{trymath}[1]{\begin{simpleboxed}{Try the math}{#1}}{\end{simpleboxed}}
-\newenvironment{saying}[1]{\par\medskip\begin{quote}\small\noindent\textsc{People say:} \emph{``#1''}\par\smallskip\noindent\ignorespaces}{\end{quote}\medskip}
-\newcommand{\figcap}[1]{\par\nobreak\smallskip{\small\itshape #1\par}}
+\newenvironment{saying}[1]{\par\begin{quote}\footnotesize\noindent\textsc{People say:} \emph{``#1''}\par\vskip 2pt\noindent\ignorespaces}{\end{quote}}
+\newcommand{\figcap}[1]{\par\nobreak\smallskip{\footnotesize\itshape #1\par}}
 
 \makeatletter
 % A Part does not take a page. \simplepart{title}{label}{level}{who it is for} is held, and every chapter of the
@@ -63,7 +68,7 @@
   {\LARGE\bfseries\ifnum\c@secnumdepth>\m@ne\if@mainmatter\thechapter\quad\fi\fi#1\par}\nobreak\vskip 14pt}}
 \def\@makeschapterhead#1{{\parindent\z@\raggedright\normalfont{\LARGE\bfseries#1\par}\nobreak\vskip 14pt}}
 \newcommand{\simpleendparts}{\global\let\simple@part\@empty}
-\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.9ex \@plus -.8ex \@minus -.3ex}{.7ex \@plus .2ex}{\normalfont\large\bfseries}}
 % A table of contents that fits a page.
 \renewcommand*\l@part[2]{\ifnum\c@tocdepth>-2\relax\addpenalty{-\@highpenalty}\addvspace{0.9em \@plus\p@}%
   \begingroup\parindent\z@{\small\scshape#1}\par\nobreak\endgroup\fi}
@@ -233,16 +238,16 @@ Starting from that one change, the book visits some of the boldest ideas in phys
 \chapter*{Where This Comes From}
 \addcontentsline{toc}{chapter}{Where This Comes From}
 \markboth{Where This Comes From}{Where This Comes From}
-\begingroup\small
-\input{../chapters/sources_simple}
+\begingroup\footnotesize
+\input{../chapters/sources_simple}\par
 \endgroup
 
 % The bibliography follows on the same page, in two columns of small type (as in the micro edition).
-\begingroup\fontsize{7.5}{8.7}\selectfont
+\begingroup\fontsize{7}{8}\selectfont
 \makeatletter\renewcommand{\chapter}{\@gobbletwo}\renewcommand{\@mkboth}[2]{}%
-\def\@listi{\leftmargin\leftmargini\parsep\z@\topsep 2pt\itemsep 1.5pt}\makeatother
+\def\@listi{\leftmargin\leftmargini\parsep\z@\topsep 2pt\itemsep 0pt}\makeatother
 \setlength{\columnsep}{1.6em}\setlength{\premulticols}{10\baselineskip}
-\newcommand{\simplebibhead}{\bigskip{\Large\bfseries References\par}\medskip}
+\newcommand{\simplebibhead}{\bigskip{\noindent\Large\bfseries References\par}\medskip}
 \begin{multicols}{2}[\simplebibhead]
 \raggedright\def\UrlBreaks{\do\.\do\/\do\-\do\_}%
 \input{references_simple}
