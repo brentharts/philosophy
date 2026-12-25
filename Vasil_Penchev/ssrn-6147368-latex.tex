@@ -1,0 +1,2159 @@
+% !TeX program = xelatex
+% LaTeX port of: Vasil Penchev, "In the beginning was the Word, and the Word was with God,
+% and the Word was God: The fundamental theorem of the universe" (SSRN 6147368, January 29, 2026).
+% Source PDF: ssrn-6147368.pdf.  Build: latexmk -xelatex ssrn-6147368-latex   (XeLaTeX or LuaLaTeX, with BibTeX)
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+% Times-like text. \cyr{...} sets the Cyrillic of the one Russian reference in a font that has it.
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{FreeSerif}{\newfontfamily\cyrfont{FreeSerif}}{%
+  \IfFontExistsTF{Liberation Serif}{\newfontfamily\cyrfont{Liberation Serif}}{\newfontfamily\cyrfont{DejaVu Serif}}}
+\newcommand{\cyr}[1]{{\cyrfont #1}}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{\setmathfont{Latin Modern Math}}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{same}
+
+% Section heads as in the original: Roman numeral, capitals, regular weight, paragraph indent.
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}[block]{\normalfont\normalsize}{\hspace*{\parindent}\thesection}{0.35em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus .3ex}{0pt}
+
+% \yc{key}{text}: the original's hand-typed author--year mention, linked to its bibliography entry.
+\newcommand{\yc}[2]{\nocite{#1}\hyperlink{cite.#1}{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/\detokenize{#1}}{doi:\detokenize{#1}}}
+
+% The recurring ratio of the reversible to the irreversible GKS transition.
+\newcommand{\Hfrac}{\frac{H_{(d=2)\leftrightarrow(d=3)}}{H_{(d=2)\to(d=3)}}}
+\newcommand{\Hbr}{\left[\Hfrac\right]}
+
+\setlength{\parindent}{0.5in}
+\setlength{\emergencystretch}{3em}
+\linespread{1.15}
+\frenchspacing
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries \textit{In the beginning was the Word, and the Word was with God,\\
+and the Word was God}: The fundamental theorem of the universe}\\[1.5\baselineskip]
+Vasil Penchev, \href{mailto:vasildinev@gmail.com}{vasildinev@gmail.com}\\
+Bulgarian Academy of Sciences:\\
+Institute of Philosophy and Sociology
+\end{center}
+\vspace{0.5\baselineskip}
+
+{\small\noindent
+\textit{Abstract}: If one replaces the standard (Gödel) mathematics with Hilbert arithmetic/
+mathematics thus able to merge ontomathematically reality and mathematics (in the former case, being
+prevented by the Gödel objection), ``creatio ex nihilo'' can be rigorously inferred only from the
+unlimited function successor, furthermore under the axiom of induction providing universal
+finiteness. It is caused in the final analysis by the closeness of the universe following from its
+definition to ``be all'' and thus single one, in particular excluding: the Big Bang; other universes
+(``worlds'', e.g. after Everett--Wheeler's interpretation); multiverse; etc. That deduction is
+called the ``fundamental theorem of the universe''. It is rather a new paradigm implying a class of
+theories belonging to ``ontomathematical Postmodernity'', rather than a new theory, belonging
+together with the Big Bang one (as causing the universe externally) to Modernity, thus needing
+energy conservation to be kept at any cost, and adding ad hoc external causes such as the Big Bang
+itself. On the contrary, the alternative paradigm, only in the framework of which the fundamental
+theorem of the universe can be proved, excludes any causes external to the universe by allowing
+violations of energy conservation, in turn equivalent to external causes in the former paradigm.
+Anyway, those violations obey a more general conservation of quantum information. Under the newly
+introduced ``quantum invariance'', a further conservative generalization of Einstein's principle of
+the physical law invariance to smooth transformations between noninertial reference frames in order
+to include discrete ones, all external causes are equivalent to internal ones. The metaphor of two
+``ship models'', the one of which is built ``within in a bottle'' (as a figurative illustration of
+Modernity's restrictions) since both models are quite similar, but that within a bottle needs
+virtuous skills to be constructed: so both paradigms are formally equivalent, but the
+ontomathematical one generates much simpler explanations and implies the huge extension of human
+cognition in the future.\par
+\noindent\textit{Keywords}: cosmogony, cosmology, energy conservation, entanglement, Hilbert
+arithmetic/ mathematics, Modernity, ontomathematical Postmodernity, ontomathematics, quantum
+gravitation, quantum information conservation, the Big Bang\par}
+
+\section{INSTEAD OF INTRODUCTION: THE AXIOM OF CHOICE BY QUANTUM MECHANICS}
+
+The starting point is about the transition from $H_{d=2}$ to $H_{d=3}$ after the Gleason
+(\yc{gleason1957}{1957})%
+\footnote{The Gleason theorem's context is further developed and extended in: Barnum, Müller, Ududec
+(\yc{barnum2023}{2023}); Beneduci, Busch, Carmeli, Heinosaari, Pellonpää (\yc{beneduci2021}{2021});
+Bodmann, Haas (\yc{bodmann2023}{2023}); Busch (\yc{busch2003}{2003}); Caves, Fuchs, Manne, Renes
+(\yc{caves2004}{2004}); Cooke, R., M. Keane, W. Moran (\yc{cooke1985}{1985}); Drisch, T.
+(\yc{drisch1979}{1979}); Flatt, Barnett, Cresser (\yc{flatt2017}{2017}); Grudka, Kurzyński
+(\yc{grudka2008}{2008}); Horwitz, Biedenharn (\yc{horwitz1984}{1984}); Kleinmann, Guehne, Portillo,
+Larsson, Cabello (\yc{kleinmann2014}{2014}); Kukushkin (\yc{kukushkin2023}{2023}); Moretti, Oppio
+(\yc{moretti2019}{2019}; \yc{moretti2018}{2018}); Pitowsky (\yc{pitowsky1998}{1998}); Razon, Horwitz
+(\yc{razon1991}{1991}); Richman, Bridges (\yc{richman1999}{1999}); Wright, Weigert
+(\yc{wright2019}{2019}; \yc{wright2019a}{2019a}); etc.} and Kochen--Specker (\yc{kochen1967}{1967})%
+\footnote{About the Kochen--Specker theorem: e.g., Appleby (\yc{appleby2005}{2005}); Barrett, Kent
+(\yc{barrett2004}{2004}); Bell (\yc{bell1966}{1966}); Cabello (\yc{cabello2013}{2013};
+\yc{cabello2008}{2008}; \yc{cabello2002}{2002}); Cabello, Estebaranz, García-Alcaine
+(\yc{cabello1996}{1996}); Cabello, Kleinmann, Larsson (\yc{cabello2022}{2022}); Hamilton, Isham,
+Butterfield (\yc{hamilton2000}{2000}); Hrushovski, Pitowsky (\yc{hrushovski2004}{2004}); Isham,
+Butterfield (\yc{isham2000}{2000}; \yc{isham1998}{1998}); Kernaghan (\yc{kernaghan1994}{1994});
+Navara, Voráček (\yc{navara2021}{2021}); Peres (\yc{peres1996}{1996}; \yc{peres1991}{1991});
+Ramanathan, Horodecki, Horodecki (\yc{ramanathan2020}{2020}); Ronde, Freytes, Domenech
+(\yc{ronde2014}{2014}); Yu, Oh (\yc{yu2012}{2012}).} theorems%
+\footnote{A few papers consider the link between Gleason's theorem and the Kochen--Specker theorem:
+Auffèves, Grangier (\yc{auffeves2018}{2018}); Bengtsson (\yc{bengtsson2012}{2012}); Granström
+(\yc{granstrom2006}{2006}); Hrushovski, Pitowsky (\yc{hrushovski2004}{2004}) Marzlin, Landry
+(\yc{marzlin2015}{2015}); Ronde (\yc{ronde2018}{2018}); Svozil (\yc{svozil2020}{2020}); etc.}. Both
+reduce the infinite set of possible parameters (Gleason -- probability measures, KS -- hidden
+variables) to a single and actual one after measurement by the collapse on $H_{d=3}$ by the
+apparatus. So, one is able to interpret the wave function of the measured state to correspond to the
+probability (density or not) distribution of those parameters as bijectively mappable to all
+possible real values of any quantum quantity. Thus, one can associate the probability distribution
+of those $H_{d=2}$ parameters with the measured quantity (e.g. position for certainty) as if the
+quality of ``position'' as the ``named'' probability distribution (to be just that of the position
+rather than that of any other quantum quantity). If one takes any other quantity of the same quantum
+entity it will be featured in another (in general) probability distribution of the same collection
+of parameters.
+
+The following question means the reverse transition from $H_{d=3}$ to $H_{d=2}$. Can that reverse
+transition be interpreted as the equivalent of the action reverse to ``choice'' after the axiom of
+choice in the context of ontomathematics? In other words, one introduces choice function ``C(M) = a
+certain element of M'' after the axiom of choice: does the transition from $H_{d=3}$ to $H_{d=2}$ is
+the mapping (generalized function: ``one to many'') reversed to C(M)?
+
+The key point is to understand the two transitions; forward: $H_{d=2} \to H_{d=3}$ (measurement,
+collapse, Gleason/ KS reduction); reverse: $H_{d=3} \to H_{d=2}$ (is this analogous to reversing a
+choice function). The forward transition ($H_{d=2} \to H_{d=3}$) means: (1) before measurement, the
+quantum system is represented in $H_{d=2}$: the ``plane of non-commuting alternatives'', i.e. the 2D
+Bloch sphere cross-section; (2) Gleason's theorem and the Kochen--Specker theorem assert: no
+assignment of probabilities/ hidden variables exists that is global and non-contextual; therefore,
+the infinite set of possible parameters (probabilities, hidden variables) must be reduced by
+measurement; (3) measurement apparatus embeds the system into the full 3-dimensional Hilbert space:
+a self-adjoint operator; a spectral decomposition; a unique eigenvector/ eigendirection; that gives
+a single actual value out of infinitely many possible ones. Thus, the map $H_{d=2} \to H_{d=3}$ is
+effectively a ``many-to-one'' collapse selecting one actual direction (basis choice + eigenvector).
+So, the analogy is: ``forward transition = choice after AC''; from a set of possible probability
+distributions $\to$ choose one actual one.
+
+The next question is to be: can the reverse transition $H_{d=3} \to H_{d=2}$ be interpreted as the
+reverse of a choice function? One means that a choice function selects one element of a set. The
+reverse of $C$ would be a map $C^{-1} : a \longmapsto  \{M \ni  a\}$, but this is one-to-many, a
+``generalized inverse''. Is the transition from back to precisely such a one-to-many mapping?
+
+The answer might be ``yes'', but with a precise qualification. The reverse transition corresponds to
+the generalized inverse of a choice function. The reasons are: (a) the collapse chooses an
+eigenvector from a continuum of possible measurement bases; forward: many potential probability
+distributions $\longrightarrow$ one actual distribution; this is structurally identical to: $C(M) =
+x \in  M$; (b) reversing the collapse reinstates the entire family of contextual distributions
+compatible with the chosen result (reverse: take the actual post-measurement state $\psi  \in
+H_{d=3}$; lift it back to the pre-measurement domain). That is, $\psi \longmapsto$ \{all probability
+distributions on all non-commuting observables compatible with $\psi$\}, being exactly analogous to:
+$x \longmapsto  \{ M \mid  x \in  M \},$ a generalized inverse of AC.
+
+Then, and in the framework of a deep ontomathematical interpretation, $H_{d=2}$ is the space of
+named probability distributions (the ``qualities'' like position, momentum, spinangle). It encodes
+the qualitative horizon of what the quantum object can be; respectively $H_{d=3}$ is the space of
+actual states (collapsed eigenstates), carrying one actualized quality. Thus: forward (measurement):
+selects one quality $\to$ analogous to AC; reverse (reconstruction of pre-measurement
+contextuality): distributes the single actual state over all possible qualities $\to$ inverse of AC.
+This becomes: ``choice = collapse''; ``undoing choice = lifting the collapsed state into all
+possible pre-measurement contexts''. In other words, the reverse transition $H_{d=3} \to H_{d=2}$ is
+the ontomathematical analogue of the set-theoretic construction that is reverse to the axiom of
+choice: it maps one actualized element to the entire family of possible contexts from which it could
+have been chosen. This is a one-to-many, generalized, non-functional mapping: exactly what reversing
+AC would require.
+
+The conclusions and consequences are: (1) the Gleason/KS framework becomes an ontological
+implementation of choice; measurement = the physical instantiation of AC; (2) the reconstruction of
+contextuality is the ontological implementation of ``undoing choice''; (3) this creates a duality:
+$H_{d=3} \to H_{d=2}$: undoing choice is idempotently complementary to $H_{d=2} \to H_{d=3}$ doing
+choice; (4) ontomathematics gains a structural bridge between set-theoretic choice and quantum
+contextuality. The transition from $H_{d=3}$ back to $H_{d=2}$ can be rigorously interpreted as the
+ontomathematical analogue of the \textit{reverse} of a choice function. It maps one actualized
+quantum state (selected by measurement, analogous to AC) into the entire family of potential
+contextual probability distributions that were ``collapsed'' in the forward direction. This map is
+inherently \textbf{one-to-many}, non-functional, and matches the structure of the generalized
+inverse of a choice function.
+
+Now, one makes a huge jump (keeping the previous result in mind) to the theological context of
+John's Gospel (1:1) about ``In the beginning was the Word $\dots$'' One considers a primordial
+semantic ``broth'' where any item $A$ in the universe can obtain its true name $N$ by the
+fundamentally random choice function $C(A) = N$. So, one can consider that primordial semantic
+``broth'' as John's ``Word'', on the one hand, and on the other hand, as all natural
+``proto-numbers'' (where ``natural proto-numbers'' are distinguished from ``natural numbers'' only
+by the ``well-ordering'', which in turn is equivalent to the ``axiom of choice'': in the latter
+case, but not in the former case). In other words, the natural proto-numbers are all numbers only as
+``names'' without any ordering.
+
+Nonetheless, those ``proto-numbers'' can be interpreted to follow from the complement of the third
+semantic ``sign'' dimension to the former two ones of ``words'' and ``things'' after the Gleason and
+KS theorems (briefly notated as ``GKS'' further) implying both fundamental randomness and
+unambiguity for those true (``divine'') names (too paradoxical for common sense). Now, one involves
+the following conjecture: the Peano axioms of natural numbers can be inferred from the ``random
+unambiguity'' of ``God's words'' (i.e. the proto-numbers) only adding to them the axiom of choice to
+be well-ordered, however now reasoned to be the transition from $H_{d=3}$ to $H_{d=2}$ after GKS.
+
+At first glance, that theological and ontomathematical intuition is maybe beautiful and formally
+suggestive, but as stated it is (ostensibly) not sufficient to derive the full Peano axioms. One can
+get a unique naming + a well-order from your assumptions (GKS $\to$ random unambiguity; AC $\to$
+well-ordering), but well-ordering alone does not force the order type%
+\footnote{As standardly, ``order type $\omega$'' means any well-ordered set which is isomorphic to
+the set of all numbers. So, it can be related to their set alone, but not to themselves; it is
+definible in set theory, but not in arithmetic.} $\omega$, nor does it automatically provide a
+successor operation with the Peano properties (notably the ``every number has a unique successor and
+0 is not a successor,'' plus induction). Below one explains why, give the exact gap, and propose
+minimal, natural supplements to close it: phrased in terms that fit the ontomathematical / GKS
+picture.
+
+The proposed ingredients are: (1) a primordial semantic ``broth'' = an unstructured set of
+``proto-numbers'' (names without ordering), or semantically said: the names of all ``things'' (or
+rather ``phenomena: $\equiv$ (things $\equiv$ names)'') as natural numbers, but deprived of their
+ordering (and thus, of their well-ordering). This means: any name entitles only not being another
+name rather than corresponding to any hypothetical ``thing'' ostensibly being named by the name at
+issue. So, that primordial semantic ``broth'' (proto-numbers) consists only of ``pure names''
+deprived of any things to which they refer: i.e., corresponding to the metaphor of ``God's Word''
+after John (1:1).
+
+Let one exemplify what is above involved by any two proto-numbers ``$a$ '' and ``$b$ '' differing
+from the same natural numbers ``$a$ '' and ``$b$ '' that the relation of ordering is not yet
+introduced: the trichotomy ``either $a= b$, or $a< b$, or $a> b$'' does not make sense since it does
+not make sense if ``$a$ '' and ``$b$ '' are two certain names, e.g., ``$a$ = window'', ``$b$ =
+door''. However, that visualization is not only misleading, but fundamentally wrong since ``a'' and
+``b'' cannot be referred to any ``things'' (thus including to ``window'' or ``door''): they
+designate only not being any other possible name ``$x$ '' or ``$y$ '' where ``$x$ '' and ``$y$ ''
+are arithmetic variables defined on all natural numbers (but not on the set of all natural numbers:
+the distinction is crucial) where ``$a$ '' is excluded for ``$x$ '', and ``$b$ '' is excluded for
+``$y$ ''. Only understood so, the primordial broth of proto-numbers is able to be John's ``Word'' or
+maybe unexpectedly: all phenomena of Husserl (especially, in comparison with his previous
+``naturalistic'' interpretation in 1891's ``Philosophy of arithmetic''%
+\footnote{Husserl, E. (\yc{husserl1891}{1891}) \textit{Philosophie der Arithmetik. Psychologische
+und logische Untersuchungen}. Erster Band. Halle-Saale: C. E. M. Pfeffer (Robert Stricker).
+Husserl's book was paid significant attention regardless of his later ``phenomenology'': e.g., Elsas
+(\yc{elsas1894}{1894}); Frege (\yc{frege1894}{1894}); Heinrich (\yc{heinrich1895}{1895}); Hillebrand
+(\yc{hillebrand1892}{1892}); Höfler, (\yc{hofler1892}{1892}); Land (\yc{land1896}{1896}); Lindenthal
+(\yc{lindenthal1892}{1892}); Michaelis (\yc{michaelis1892}{1892}); Michaëlis
+(\yc{michaelis1891}{1891}); Pietzker (\yc{pietzker1895}{1895}); Schotten (\yc{schotten1893}{1893});
+Tannery (\yc{tannery1892}{1892}); as for its reception in the context of Husserl's
+``phenomenology'': Føllesdal (\yc{fllesdal1958}{1958}); Biemel (\yc{biemel1959}{1959}); Becker
+(\yc{becker1930}{1930}); Osborn (\yc{osborn1934}{1934}) Farber (\yc{farber1940}{1940}); Ierna
+(\yc{ierna2012}{2012}); Centrone (\yc{centrone2010}{2010}); Byrne (\yc{byrne2017}{2017}).}) now
+supplied by unambiguous, but conventional ``names'' of all natural numbers. Indeed, Husserl's
+phenomenon obeys ``epoché to reality'' just as the primordial semantic broth of proto-numbers,
+though the equivalence is rather formal since one used to distinguish ``epoché to reality'' as for
+the phenomena versus that as for the proto-numbers:
+
+That is, ``phenomenon'' means that ``things'' and ``words'' are in advance given and ``phenomenon `
+$a$':= (definitively) word ` $a$' = thing ` $a$''', absolutely justified only after the Gleason and
+Kochen--Specker theorems (briefly ``GKS''), but postulated by Husserl himself (since the theorems at
+issue are anachronical to him, and he was impossible to refer to them). On the contrary,
+``protonumber'' (after corresponding to John's ``Word'') is defined only as a single ``name''
+without referring to any ``thing'': even more so that in John (1:1) ``things'' are not yet created
+by God, furthermore Himself in turn being His ``Word''.
+
+So, Husserl's ``phenomena'' and the present ``protonumbers'' mean the same (due to which they are
+formally equivalent), but from different viewpoints: the former considers them within the actualized
+``Creation'' as the ``world'' (where Modernity opposes ``mind'' and ``body'' after Cartesianism, and
+granted by Husserl); the latter mean them within the very Creation where God Himself is
+indistinguishable from His Creation.
+
+In other words, the formal equivalence at issue (``phenomenon'' = ``protonomber'') is grounded on
+the identification of ``Creation'': ``Creation within Creation'' (physically, ``$t= 0$'' i.e. the
+very moment of the mythical ``Big Bang'', $t= 0$ (ostensibly, about 15 billion years later) versus
+``Creation actualized to be the world'' (physically, ``$t> 0$'' including the present moment. So,
+the physical and mathematical sense of the ``identification of Creation'' (as above) is the
+infinitesimal smoothness of Creation: continuing just ``smoothly'' from ``$t= 0$'' to ``$t> 0$''.
+
+Another ingredient is (2) random unambiguity (``GKS style''): each object receives a single,
+definite ``God-name'' when actualized. The axiom of choice is interpreted physically as the
+measurement/ choice: a choice function produces a selection from each relevant class, and via the
+well-ordering theorem one can well-order; formal consequences: AC admits some well-order (this is
+the standard equivalence: the axiom of choice $\leftrightarrow$ the well-ordering theorem). Random
+unambiguity gives a one-to-one mapping from physical instances to proto-numbers (no name ambiguity).
+So, one gets a well-ordered, uniquely-named set of proto-numbers: an ontomathematical instantiation
+of John's ``Word'' supplying unique names; the axiom of choice converts naming into an ordering (the
+apparatus/ choice actualizes a total order).
+
+One is to stare at that choice selection and the fundamental randomness by GKS%
+\footnote{In much more detail, in: \textit{Penchev \yc{penchev2025jun3}{2025 June 3}}.}. The
+fundamental randomness is holistic being quite natural after the inherently holistic quantum
+mechanics, but rather intriguing after arithmetic and all natural numbers. It reconciles that holism
+(relevant rather to set theory and its ``actual infinity'', e.g., formalized by the axiom of
+infinity in ZFC) to the proper finiteness of all natural numbers in arithmetic only by generating
+the function successor in Peano arithmetic: $\forall n\in N: \exists _{1}(n+ 1) \in N$ where
+$\exists _{1}$ (as usual) means ``there exists just one (such that$\dots$)''.
+
+The extraordinary contradiction forcing the unlimited but always finite growth of all natural
+numbers consists in the following: they cannot but increase (only formalized by the function
+successor) for reconciling both holistic fundamental randomness and finiteness to each other since
+any constant finite series of $n$ members cannot be any more fundamentally random: it generates an
+unambiguity, e.g., for always existing a finite algorithm for all elements of any finite set to be
+enumerated one by one, thus excluding them to be just ``fundamentally random'' as quantum holism
+needs.
+
+In order to somehow overcome that contradiction, the function successor appears: though always
+finite because of the axiom of induction, it is not any more absolutely determined at the cost of
+its permanent growth. In other words, and speaking loosely, fundamental randomness due to the holism
+of the universe (i.e., to be definitively all) causes its permanent growth and expansion via
+arithmetic and its (e.g., Peano) axioms where those reasons are only formalized.
+
+Now, the same reasons properly arithmetic and thus referring to all natural numbers and their
+inherent well-ordering should be related to proto-numbers, absolutely deprived of being analogically
+ordered (thus in particular, well-ordered). The proto-numbers becoming proper numbers cannot but be
+well-ordered and thus in fact all natural numbers since no way of how otherwise to be reconciled its
+finiteness with its (GKS) fundamental randomness. Once they are related to set theory as the set of
+all natural numbers, the necessity of being well-ordered (for the above reason) implies the axiom of
+choice as for their wholeness, namely meant by the set of all natural numbers.
+
+One can trace back the aforementioned consideration about the transformation of proto natural
+numbers (unordered) into proper natural numbers (well-ordered) as if from ``John's Word''
+(physically, $t= 0$) into Husserl's ``phenomena'' (physically, $t> 0$), or otherwise said, from
+``names by itself'' and thus not yet designating any ``things'' (in turn yet unexistent) into names
+(unambiguously, one-to-one) doubled by ``things''; and ``phenomenon'' (Husserl) means the
+unambiguity due to his ``epoché''; formally: $[\{N_{\mathit{proto}}\}_{t=0}\to
+(B_{\mathit{proto}-\mathit{phen}}: \{N_{\mathit{proto}}\} \leftrightarrow
+\{T_{\mathit{proto}}\})_{t>0}] \to [\{N\}_{t=0} \to (B_{\mathit{phen}}: \{N\} \leftrightarrow
+\{T\})_{t>0}]$
+
+The metamorphosis from the ``left side'' (``LS'') into the ``right side'' (``RS''); that is: ``$M:
+"\mathit{LS}" \to "\mathit{RS}"$'' is due to the axiom of choice (respectively, the well-ordering
+``theorem''), on the one, ``mathematical'' hand, and to GKS, on the other, ``physical'' hand. The
+contribution of ontomathematics consists in equating both, ``mathematical'' and ``physical'' hands;
+formally: $M_{\mathit{AC}}\leftrightarrow M_{\mathit{GKS}}$. One notices that the metamorphosis at
+issue conserves the infinitesimal time smoothness from $t= 0$ to $t> 0$ and therefore the Lie group
+of time translation implying energy conservation after the first Noether (\yc{noether1918}{1918})
+theorem.
+
+However, what is essential to be emphasized is that the metamorphosis at issue does not obey energy
+conservation though it implies under the additional condition for time smoothness due to physical
+consideration. That circumstance is quite natural since $M_{\mathit{AC}}\leftrightarrow
+M_{\mathit{GKS}}$ is properly ontomathematical while energy conservation is only physical. In other
+words, and in particular, the mythical ``Big Bang'' is only the projection of the real
+ontomathematical ``Creation'' on the physical screen of energy conservation: however, not needing
+any more ``God'' (as theology and religion need) as well as the ``Big Bang'' (scientific cosmogony).
+
+Now, the fundamental randomness, being implicit for the set of all natural numbers and implying the
+function successor $\forall n\in N: \exists _{1}(n+ 1) \in N$ where furthermore both $n, n+ 1$ are
+always finite for the axiom of induction, will be reformulated in terms of ``limit ordinals''%
+\footnote{The context of ``limit ordinals'' is created and developed further by the following
+papers: Arai (\yc{arai2000}{2000}); Buchholz (\yc{buchholz1986}{1986}); Cantor
+(\yc{cantor1897}{1897}; \yc{cantor1883}{1883}); Gentzen (\yc{gentzen1936}{1936}); Gödel
+(\yc{godel1938}{1938}); Feferman (\yc{feferman1962}{1962}); Howard (\yc{howard1972}{1972}); Jäger
+(\yc{jager1986}{1986}); Neumann (\yc{neumann1923}{1923}); Pohlers (\yc{pohlers1992}{1992}); Rathjen
+(\yc{rathjen2014}{2014}; \yc{rathjen2006}{2006}; 2008); Schmidt (\yc{schmidt1976}{1976}); Schütte
+(\yc{schutte1960}{1960}); Skolem (\yc{skolem1922}{1923}); Takeuti (\yc{takeuti1954}{1954});
+Weiermann (\yc{weiermann1996}{1996}); Zermelo (\yc{zermelo1908}{1908}); etc.}, on the one ``hand of
+standard mathematics'': i.e., Peano arithmetic, set theory, propositional logic implying both Gödel
+papers (\yc{godel1930}{1930}; \yc{godel1931}{1931}); and parallely, in those of dual Peano
+arithmetic as for Hilbert arithmetic (where its ``narrow sense'' is rather essential), on the other
+``hand of Hilbert mathematics'' (Penchev \yc{penchev2024apr14}{2024 April 14};
+\yc{penchev2023jul16}{2023 July 16}; \yc{penchev2023may3}{2023 May 3}; \yc{penchev2023jan3}{2023
+January 3}; \yc{penchev2022oct21}{2022 October 21}).
+
+The ``limit ordinals'' (neither the least natural number nor implied by the function successor) are
+a corollary from the axiom of infinity%
+\footnote{(1) Axiom of Infinity: Exists inductive set \textit{S} with $\emptyset \in$ \textit{S} and
+$\forall$ \textit{x} $\in$ \textit{S, x} $\cup$ \{\textit{x}\} $\in$ \textit{S}. (2) Define $\omega$
+as smallest inductive set (intersection of all inductive sets). (3) $\omega$ contains all finite von
+Neumann ordinals: 0=$\emptyset$, 1=\{0\}, 2=\{0,1\}, etc. (4) \textit{$\omega$} is well-ordered by
+$\in$, hence an ordinal; \textit{$\omega \neq$ 0} (non-empty); (5) $\omega$ not successor: Assume
+\textit{$\omega$} = \textit{$\alpha$} + 1; then $\alpha$ max in $\omega$, but \textit{$\alpha$ +} 1
+\textit{= $\alpha$} $\cup$ \{\textit{$\alpha$}\} $\in \omega$ (by inductiveness), contradicting
+$\alpha$ max; (6) Thus, \textit{$\omega$} is a limit ordinal.}. The set of all limit ordinals is a
+proper class, not a set, so it has no cardinal number. What is the reason for the class of all limit
+ordinals not to be a set? If the class of all limit ordinals were a set, it would be the largest
+ordinal (as every ordinal is less than some limit ordinal), contradicting that there is no largest
+ordinal (by Burali-Forti paradox%
+\footnote{The Burali-Forti paradox shows no set of all ordinals exists: if it did, it would be an
+ordinal greater than itself. For limit ordinals: if their class were a set L, then sup L is the
+least ordinal greater than all limit ordinals, hence a limit ordinal not in L: contradiction; the
+context of the Burali--Forti paradox, its explicit formulation, and papers considering that paradox,
+its equivalence or links to other set-theoretical paradoxes, to the Gödel (\yc{godel1931}{1931})
+``incompleteness'' paper, its generalizations and its significance for the foundations of
+mathematics: Aczel (\yc{aczel1988}{1988}); Barwise, Moss (\yc{barwise1996}{1996}); Burali-Forti
+(\yc{buraliforti1897}{1897}); Forti, Hinnion (\yc{forti1989}{1989}); Forti, Honsell
+(\yc{forti1983}{1983}); Girard (\yc{girard1998}{1998}); Gödel (\yc{godel1931}{1931}); Grelling,
+Nelson (\yc{grelling1908}{1908}); Heijenoort (\yc{heijenoort1967}{1967}); Hinnion, Libert
+(\yc{hinnion2003}{2003}); Libert, Esser (\yc{libert2005}{2005}); Mancosu, Siskind
+(\yc{mancosu2019}{2019}); Mirimanoff (\yc{mirimanoff1920}{1920}; \yc{mirimanoff1917}{1917};
+\yc{mirimanoff1917a}{1917a}); Moore, Garciadiego (\yc{moore1981}{1981}); Neumann
+(\yc{neumann1925}{1925}); Russell (\yc{russell1908}{1908}; \yc{russell1903}{1903}); Shen
+(\yc{shen1953}{1953}); Zermelo (\yc{zermelo1908}{1908}); etc.}). If one means furthermore that the
+axiom of induction (arithmetic) and the axiom of infinity (set theory) can be interpreted to be
+mutual idempotent negation to each other at least in a structural sense (sufficient for the present
+consideration, which can be further eventually inferred absolutely rigorously to be proper logical,
+but in a future paper); namely: the axiom of induction implies for all natural number to be finite%
+\footnote{``1'' is finite; if ``n'' is finite, ``n+1'' is finite as well: all natural numbers are
+finite for the axiom of induction.}; on the contrary, the axiom of infinity implies for the
+\textit{set} of all natural numbers to be infinite. So, one can oppose arithmetic ordinals (the
+least natural number \& the produced by the function successor) versus set-theoretical (in a narrow
+sense%
+\footnote{In a wide sense, both arithmetical and limit ordinals are set-theoretical ordinals.})
+ordinals (i.e., the limit ordinals). If one more or less loosely interprets the fundamental concept
+of ``set'' to mean philosophically and holistically ``wholeness'' of its elements, furthermore as if
+represented by special elements of any set, those special elements are just the limit ordinals as
+for the set of all natural numbers%
+\footnote{Obviously, one can introduce ``limit ordinals'' in a generalized sense as for any set
+definitively positing for them merely to double standard elements well ordered by the axiom of
+choice or by the bijection to natural numbers for sets of order type $\omega$. Then, one can
+generalize them as for all sets (whether ordered or not) analogically introducing limit cardinals
+(cardinal numbers) by doubling the cardinal number of the set of the standard elements. Those
+additional holistic elements (also called ``limit elements'' for the generalization of ``limit
+ordinals'') are due to wholeness simultaneously representing it on the lower hierarchical level
+(clearly hinting at Russell's theory of types and consistently overcoming its restrictions) and can
+be interpreted as ``things'' for its natural bijection (because of doubling) to the arithmetical
+names of all natural numbers.}.
+
+Ontomathematics implies the following viewpoint for explaining the basic philosophical categories
+mathematically where holism is fundamental: the doubling of all entities (starting still since
+Plato's ``ideas'' versus ``things'' and penetrating history of Christian theology and Western
+philosophy, especially after Cartesianism's opposition of ``mind'' and ``body'', German classical
+philosophy's ``object'' versus ``subject'', etc.) originates from wholeness. As a particular
+physical example (but only after ontomathematics), the ``root cause'' (\textit{radix causæ}) of all
+claiming to be physical (including by contemporary physics's usual criterion of any non-zero finite,
+i.e. not infinitesimal energy, and thus including non-zero mass of rest) is the definitive wholeness
+of the universe (stressing to be the single one%
+\footnote{Due to which, the concept of ``many universes'', ``multiverse'' or even Everett
+III--Wheeler's ``many-world'' interpretation of quantum mechanics is not only inconsistent with
+ontomathematics, but it represents a deep misunderstanding (thus culminating in a misinterpretation)
+of holism, including quantum holism since just it implies physics and mathematics to be inherently
+unified.}). So, just the ontomathematical wholeness (or emphasizing, the unity of Modernity's
+philosophy, physics, and mathematics) depicted on the screen of contemporary physics (since the
+Cartesian abyss separates it from mathematics where even questioning about that gap is prohibited
+and tabooed, stigmatized to be ``anti-scientific'' by Modernity) is the ostensible ``Big Bang''
+traceable back still since the ``shadows of the wall'' of Plato's ``cave observed by the chained
+people'' (yet chained nowadays as before, in Plato's age), This means, the wholeness of the universe
+(being that \textit{radix causæ}) is yet ``behind the back'' of contemporary physics and science,
+just due to which the ``Big Bang'' observed by the still ``chained people on the cave wall'' is
+granted and adopted to be ``the truth, the whole truth and nothing but the truth'' (unfortunately
+thus legitimating ``people's chains'').
+
+The same pictorial and traditionally philosophical parable is represented (e.g., but not only) as
+the opposition of arithmetic ordinals versus limit ordinals mapped on the former alone, or
+respectively, the opposition of models versus reality (only mappable by models). Therefore, Husserl
+meant to overcome, or at least to articulate that by the basic concept of ``phenomenon'' (in
+particular interpreting Kant's ``phenomenon'' through the lens of his mathematical education). So,
+``phenomena'' and John's ``Word'' can be unified (though rather scandalously for many traditional
+philosophers and theologicians) by that primordial semantic ``broth'' above, however now
+reinterpreted as bits of information (even still much more scandalously). Indeed, any ``proto name''
+divides into tho identical twins: the two same halves of ``things''and ``words'': a primordial
+choice only reflected by the axiom of choice, which, though by means of its counterpart of the
+well-ordering ``theorem'' generates the metamorphosis of proto-names (i.e. the yet non-ordered proto
+natural numbers) into the standard (i.e. already well-ordered) natural numbers perfectly described
+by Peano axioms.
+
+However, the present, proper philosophical insight implies for them to be doubled (since any
+``name'' including any ``natural number'' needs its unambiguous single repetition of its
+corresponding ``thing''). That doubling is necessary unlike its representation in Hilbert arithmetic
+in a narrow sense where it is additionally forced by the parallel with Hilbert arithmetic in a wide
+sense and the inherent anti-isometry of any dual Hilbert space (thus including the anti-isometry of
+the dual qubit Hilbert space of quantum information: the qubit Hilbert space = Hilbert arithmetic in
+a wide sense):
+
+So, Peano arithmetic standardly starting from ``1'' (or respectively, from ``0'') with the function
+successor $n+ 1$, symbolically $\mathit{PA}^{n+1}_{1(0)}$, is dually doubled by one more Peano
+arithmetic starting from $\omega$ (the least countable ordinal, or respectively, from $\omega  -1$)
+and the anti-isometric function successor $n-1$; i.e., $\mathit{PA}^{n-1}_{\omega -1(\omega )}$.
+Obviously, any ``$i$ '' pair: $(n_{i}\in \mathit{PA}^{n+1}_{1(0)}; n^{i}\in
+\mathit{PA}^{n-1}_{\omega -1(\omega )})$ is a bit of information and resultatively (as an option)
+generating a binary sequence following the increasing/decreasing ``$i$ ''. So, the two alternatives
+of any bit are represented by the complementary (mutual and idempotent) anti-isometry of the two
+dual (twin) Peano arithmetics in turn originating from the complementary isometry of the two dual
+qubit Hilbert space of quantum information.
+
+One can compare Hilbert arithmetic with the foundations of standard mathematics (arithmetic, set
+theory, classical propositional logic) as for the opposition of arithmetic ordinals (``names'')
+versus limit ordinals (``things''). Hilbert arithmetic enumerates both, but in a complementary
+(formally, anti-isometric) way; on the contrary, the standard mathematics enumerate only arithmetic
+ordinals (corresponding to the class of topos categories in the category theory foundations), and
+limit ordinals are fundamentally incapable to constitute a set (after the Burali-Forti argument,
+thus corresponding to non-topos categories%
+\footnote{That is also a hint at the category rotation from ``Time'' (Heidegger I) to
+``Language/Logos'' (Heidegger II); in detail in: \textit{Penchev \yc{penchev2025dec19}{2025 December
+19}}.}). Consequently, there exist no insoluble statements in Hilbert mathematics (grounded on
+Hilbert mathematics unlike the standard mathematics where the Gödel argument is valid, or loosely
+said, a limit ordinal is to be assigned as a Gödel number for any insoluble Gödel statement (however
+in turn very well enumerable, though complementary or anti-isometrically in Hilbert arithmetic/
+mathematics).
+
+One further considers limit ordinals (opposed and unified anyway with arithmetic ordinals) to be GKS
+reinterpreted, first of all after the GKS threshold ($H_{d=2}/H_{d=3}$) in both directions: (1)
+$H_{d=2} \to H_{d=3}$; and (2) $H_{d=3} \to H_{d=2}$:
+
+(1) Among all elements of an infinite set of options $H_{d=2}$ is chosen only a single one as for
+$H_{d=3}$ in a fundamentally random way formally equivalent to the choice function in AC: so what is
+chosen is a limit ordinal since the choice of any arithmetic ordinal is not fundamentally random
+just the choice of any finite element of any finite set is not fundamentally random in a GKS sense%
+\footnote{In much more detail in: \textit{Penchev \yc{penchev2025jun3}{2025 June 3}}.}. However,
+once it has already been chosen, the equivalence of AC to the well-ordering ``theorem'' (WOT) orders
+it well and thus unambiguously, therefore transforming it into an arithmetic ordinal. It cannot be
+among all previous (i.e. until the choice at issue) arithmetic ordinal, consequently implying the
+function successor to transcend their arbitrary, but always finite (for the axiom of induction)
+``$n$ '' into ``$n+ 1$'':
+
+So, a certain limit ordinal has been chosen in a fundamentally random way just as AC needs before
+the choice at issue; the equivalence ``AC=WOT'' transforms it an arithmetical ordinal; the axiom of
+induction implies for it not to be among all previous arithmetic ordinals, thus implying the
+function successor $F_{s}: = \forall n: \exists _{1}F_{s}(n) = (n+ 1)$%
+\footnote{One can pay attention on how the implicit function successor within the axiom of induction
+(thus implying a set equivalent to the meant property ``P'' as the characteristic property of that
+set, e.g., after Russell's principle of abstraction) implies the function successor by itself, i.e.
+out of the axiom of induction by the mediation of the equivalence AC=WOT since its ``left'' side is
+in set theory, but its ``right''side is in arithmetic. Thus, it manages to transform consistently an
+(actually, after the axiom of infinity) infinite set into a finite (after the axiom of induction)
+sequence of natural numbers. The generalization of ``Skolem's paradox'' (by the way, explicitly
+suggested by himself: \textit{Skolem 1922}) from countable models even to finite ones means just the
+same transformation.}. So, speaking loosely for jumping into an arithmetic interpretation, the
+wholeness of the universe%
+\footnote{The wholeness of the universe implies for it to be a single one alone therefore rejecting
+``many universes'', ``multiverse'' and even Everett III--Wheeler's ``many world'' interpretation of
+quantum mechanics: as inconsistent with the ``fundamental theorem of the universe''.} is the only
+``\textit{radix} \textit{causæ''}, that is, the only cause for the universe to expand rather than
+the mythical ``Big Bang'' being not more than its projection on the ``cave wall'' of Modernity's
+physics. Just that circumstance is the reason for the investigated statement to be heralded in the
+title as the ``fundamental theorem of the universe''. That observation is analogical to the way the
+function successor to ``cause'' the permanent growth of natural numbers, nonetheless the axiom of
+induction implies for them to be always finite.
+
+Until now, the GKS ``threshold'' in the direction $H_{d=2} \to H_{d=3}$ is considered only from the
+viewpoint of the standard mathematics obeying the Gödel (\yc{godel1931}{1931}) objection%
+\footnote{The following influential papers comment (including philosophically) the Gödel
+(\yc{godel1931}{1931}) ``incompleteness'' paper, developing further and generalizing it: Auerbach
+(\yc{auerbach1985}{1985}); Benacerraf (\yc{benacerraf1967}{1967}); Bezboruah, Shepherdson
+(\yc{bezboruah1976}{1976}); Boolos (\yc{boolos1989}{1989}); Buldt (\yc{buldt2014}{2014}); Cheng
+(\yc{cheng2022}{2022}); Chihara (\yc{chihara1972}{1972}); Detlefsen (\yc{detlefsen1990}{1990};
+\yc{detlefsen1980}{1980}); Gödel (\yc{godel1951}{1951}); Jeroslow (\yc{jeroslow1973}{1973});
+Kikuchi, Tanaka (\yc{kikuchi1994}{1994}); Kikuchi, Kurahashi (\yc{kikuchi2017}{2017}); Kleene
+(\yc{kleene1943}{1943}); Lucas (\yc{lucas1961}{1961}); Milne (\yc{milne2007}{2007}); Raatikainen
+(\yc{raatikainen2005}{2005}); Rosser (\yc{rosser1936}{1936}); Shapiro, S. (\yc{shapiro1998}{1998});
+Willard (\yc{willard2001}{2001}); etc.}: therefore it is to be realized in GKS terms as well. Since
+each soluble statement means an unambiguously certain Gödel number, one conventionally assigns a
+limit ordinal to any insoluble statement (including to the statement ``liar'' explicitly
+investigated in his paper). From the newly introduced GKS viewpoint, if one can somehow transcend
+the threshold $H_{d=2} \to H_{d=3}$ to project the statement ``liar'' onto reality (to be as if
+``measured'' by a 3D ``apparatus''), it will be impossible any more to ``lie''; but it will be
+forced to ``admit honestly'' to be either false or true though in a fundamental random way. However,
+Modernity's mathematics taboos that (GKS) threshold to be ``crossed'', and the Gödel argument is
+valid only under the condition that the prohibition at issue holds (however unarticulated since one
+is ought even not to articulate that proper taboo).
+
+However, Hilbert arithmetic/ mathematics dare cross it as follows. Since all limit ordinals
+constitute a dual anti-isometric Peano arithmetic, one assigns painlessly a certain natural number
+belonging to it, for example to Gödel's statement ``liar'': so that is either true or false (as all
+``normal'', i.e. soluble statement), but its unambiguous certainness is ``complementary'' (or
+mathematically, ``dual'') to those of the ``normal'' statements. Otherwise said, one can introduce
+an analogy to Heisenberg's uncertainty: if the ``normal'' statements are soluble, those with Gödel
+numbers belonging to the dual anti-isometric Peano arithmetic are insoluble: and vice versa. So, the
+insoluble statements are relatively insoluble rather than absolutely insoluble.
+
+Then, one notices that there exists a parallel of the EPR argument (Einstein, Podolsky, Rosen 1935)
+and the transformation of any limit ordinal (set theory \& arithmetic:= infinity $\supset$
+finiteness) into a certain arithmetic ordinal (arithmetic: = finiteness alone) as it is described
+above. Indeed, their (nowadays notated ``EPR'') thought experiment demonstrates that any uncertain
+conjugated quantum quantity (counterpart to some limit ordinal) can be unambiguously transformed
+into an exactly measurable quantity (counterpart of an equivalent arithmetic ordinal) so that both
+conjugates at issue to be simultaneously measurable in a sharp contradiction with Heisenberg's
+uncertainty, Bohr's complementarity, quantum dualism and incommensurability, etc.
+
+However, it is above demonstrated that the EPR alleged incompleteness of quantum mechanics can be
+thoroughly consistently described as the Gödel incompleteness/ contradiction of arithmetic to set
+theory where the mediation of ``AC=WOT'' is crucial: at the cost of the permanent ``expansion'' of
+natural numbers due to the function successor (obviously hinting at the universe's expansion). So,
+the EPR argument is absolutely relevant and reasonable, but what (``classical'') quantum mechanics
+omits (due to which it is ``incomplete'') is not less omitted by the EPR argument itself: the
+simultaneous measurability of the two initial simultaneously incommensurable conjugates causes the
+expansion of the universe (being translated from mathematical language into physical one by the
+necessary mediation of ontomathematics). Speaking rather figuratively (but not only), the universe
+is forced to expand in order to provide a doubled place for both conjugates since initially they
+have occupied a single place where they should take turns: either the one or the other.
+
+One can easily paraphrase the EPR argument to that of Gödel in both standard and Hilbert mathematics
+(via Hilbert arithmetic). One needs a necessary preliminary notice by emphasizing about the
+distinction and then opposition of arithmetic \& set theory versus arithmetic alone as for the Gödel
+argument: briefly said, it is valid in the former, but not in the latter and that corresponds
+unambiguously (even homomorphically via ontomathematics) to the relation of (``classical'') quantum
+mechanics to the EPR ``Gedankenexperiment'' (and thus to quantum information as its conservative
+generalization). Both Gödel and EPR arguments mean the relation of infinity to finiteness, but in a
+partly opposite way, immediately obvious via ``AC = WOT'':
+
+Since quantum information as a physical discipline is inherently empirical and experimental
+(explicitly, as the apparatus's readings), the transformation into humans' finitude (Kant's ``for
+us'') from the theoretical duality infinity/ finiteness (Kant's ``by itself'') is expressly
+articulated by the EPR argument to demonstrate that quantum mechanics ignores it: thus implying to
+be ``incomplete'' as the EPR paper's title questions: in fact, only rhetorically.
+
+On the contrary, Gödel (\yc{godel1931}{1931}) means (following Modernity's ``fashion'' and
+``etiquette'' for mathematics) the viewpoint of duality infinity/ finiteness. Indeed, the Gödel
+objection is not valid in arithmetic alone after mapping, e.g. the statement liar's limit ordinal
+(set theory \& arithmetic) via ``AC=WOT'' into an arithmetic ordinal (arithmetic alone). Though
+after Lobachevsky's revolution, the dependence of any theorem on the contexts of axiomatics (e.g.,
+the verbatim same statement is true in Euclidean geometry, but false in Lobachevsky's one), many
+mathematicians and philosophers (even almost all) meet an obstacle to penetrate in the ostensibly
+paradoxical fact that the Gödel objection is analogically contextually dependent: true in set theory
+\& arithmetic, but invalid in arithmetic alone (after its translation via ``AC=WOT''): due to which
+Hilbert himself tends to the latter in order to suspend the Gödel argument.
+
+So, the EPR argument due to the empirical and experimental engagement of quantum mechanics tends to
+humans' finitude versus the Gödel one restricting itself within the theoretical duality infinity/
+finiteness (set theory/ arithmetic) though both mean the same statement (however which can be
+expressly articulated only after ontomathematics). In other words, the ontomathematical unity of
+infinity and finiteness is seen differently: from Gödel's infinity/ finiteness duality viewpoint
+versus EPR's engagement with finitude.
+
+More or less well, the direction $H_{d=2} \to H_{d=3}$ for crossing the GKS threshold is above
+described, which allows to start considering (2) $H_{d=3} \to H_{d=2}$, i.e. the opposite direction
+for crossing the same threshold; in particular and reflecting philosophically: from reality (or from
+``Hilbert mathematics'' after ontomathematics) to mathematical models (only after the standard
+mathematics's obedience of Modernity; i.e., ``Gödel mathematics''). It corresponds to the AC
+inversion discussed in detail above, especially in its relation to crossing the GKS just in the
+latter direction: as if any element of a set chosen by AC is then ``returned back'' into the set at
+issue. As for its admissibility, the standard mathematics is silent since it adopts the Gödel
+objection thoroughly, and it implies that return to be rather prohibited as follows:
+
+Only all chosen elements (i.e. without constituting a set: being furthermore well-ordered after
+``AC=WOT'') are an arithmetical sequence: always finite after the axiom of induction. However, the
+AC inversion needs its continuation to their set (the set of all natural numbers), and immediately
+meets the Gödel objection; that return is either incomplete (returning all elements will not
+constitute the set, even not any set at all) or contradictory (since the supposed set after
+returning should be simultaneously finite and infinite). So, the standard mathematics's silence
+about the AC inversion in fact means its rejection.
+
+On the contrary, Hilbert arithmetic (and thus Hilbert mathematics) heralds it to be a fundamental
+axiom: at that sharply distinguishing it from ``Gödel mathematics'' since the latter adopts its
+negation (though rather implicitly: by virtue of the Gödel objection as above). Hilbert's arithmetic
+/ mathematics postulates that all natural numbers in arithmetic alone once they are granted to be
+all natural numbers in arithmetic \& set theory imply for any proposition valid for them by the
+axiom of induction to be necessarily valid for the set of all natural numbers (and thus including as
+for all \textit{limit} ordinal ordinals%
+\footnote{This statement is different from the standard interpretation of transfinite induction
+meaning ordinals greater than $\omega$ while the ``principle of physical and mathematical
+induction'' refers to those less than $\omega$: which are a ``countable version'' (Richter, Aczel
+1972) of ``inaccessible ordinals'' (Sierpiński, Tarski 1930) thus appealing (though not always
+explicitly and articulated) to a Grothedieck universe (Bourbaki 1972).} while the axiom of induction
+states that only for all \textit{arithmetic} ordinals). In a previous paper (Penchev
+\yc{penchev2025may7}{2025 May 7})%
+\footnote{In detail reasoned by (quantum) information in the first part of the same paper (Penchev
+\yc{penchev2025may6}{2025 May 6}).}, the same statement is called the ``principle of physical and
+mathematical induction'': thus expressly emphasizing for it to be a conservative generalization of
+the axiom of induction: now for set theory \& arithmetic. There, it is both justified as for Hilbert
+arithmetic/ mathematics and utilized for proving the Riemann hypothesis (only in Hilbert arithmetic/
+mathematics because of the huge simplification, which it implies).
+
+Another preliminary notice refers to the logical derivability of the axiom of induction in
+arithmetic from the ``principle of physical and mathematical induction'' via the identification of
+the former as the same axiom of induction also in set theory \& arithmetic. In fact, it is an almost
+immediate corollary%
+\footnote{Indeed, if the ``cut rule'' is generally applicable, this implies for it to hold in the
+particular case as for the property of the \textit{set} of all natural number to the property of all
+natural numbers by ``cutting the former to the latter, i.e. the principle of physical and
+mathematical induction to the axiom of induction'',} from the ``cut rule'' (Gentzen 1936; 1938)%
+\footnote{A few most influential papers which reason, discuss (including philosophically), develop
+and generalize Gentzen's ``cut rule'': Avron (\yc{avron1993}{1993}); Baaz, Leitsch
+(\yc{baaz2011}{2011}); Borisavljević (\yc{borisavljevic2018}{2018}); Buss (\yc{buss2015}{2015});
+Franks (\yc{franks2010}{2010}); Gentzen (\yc{gentzen1935}{1935}); Girard (\yc{girard1971}{1971});
+Maffezioli, Negri (\yc{maffezioli2010}{2010}); Negri, Plato (\yc{negri2016}{2016};
+\yc{negri1998}{1998}); Pfenning, F. (\yc{pfenning2000}{2000}); Plato (\yc{plato2013}{2013};
+\yc{plato2001}{2001}); Prawitz (\yc{prawitz1965}{1965}); Raggio (\yc{raggio1965}{1965}); Takeuti
+(\yc{takeuti1953}{1953}) Ungar (\yc{ungar1986}{1986}); Urban, Bierman
+(\yc{urban2001-bierman2}{2001}); Urban (\yc{urban2001}{2001}); etc.} allowing any ``infinite''
+syllogism to be ``cut'' to a usual, i.e. finite syllogism; at that, unambiguously. Following the
+present thread including ``limit ordinals'', all of them are what is ``cut''. Furthermore, Hilbert
+arithmetic's version of them (namely, to constitute a dual, anti-isometric counterpart of Penno
+arithmetic) explains visually his theorems by demonstrating both twins to be reducible to a single
+Peano arithmetic in its ``bit'' version (i.e. as the class of equivalence of both dual Peano
+arithmetics consisting as if of ``coherent'' bits ``before choice'': i.e. before the choice of
+either of both alternatives).
+
+In other papers (e.g., Penchev \yc{penchev2025oct16}{2025 October 16}) is coined the metaphor about
+the ``two-lane highway'' from finiteness (humans' finitude) to infinity (God): where Modernity only
+secularizes the Christian conception for the only one-lane ``reverse'' direction from the latter to
+the former while the ``straight'' direction is a monopoly of belief, religion, and the Church thus
+allowing for science only the secularized direction: from reality to mathematical models; while the
+reverse lane (after secularizing it) is taken from the Church in order to be awarded to human
+empirical decisions grounded on experience and experiments. Nonetheless, those human decisions are
+heralded (including by Modernity's humanism) to be inevitable and unconditionally necessary. In
+particular, Gentzen's ``cut rule'' theorems legitimate the ``automatic'' (i.e. not needing human
+decisions and management) motion only in the reverse lane (i.e. from infinity to finiteness).
+
+On the contrary, only ontomathematical Postmodernity put in operation the ``straight lane'' of the
+highway: from finiteness (human finitude) to infinity (``God's omnipotency''). So, one is to
+interpret the Kochen--Specker theorem to be that de facto commissioning of the postmodern lane
+before the ``official ribbon cutting'' by the 2022 Nobel Prize in physics for entanglement and
+quantum information so that ``vehicles'' meanwhile have traveled on the second, reverse,
+``postmodern'' lane of the highway but ``unofficially'' even ``semi-legally'' at their own risk, as
+its ``safety checks'' have not yet been completed (in more detail in: Penchev
+\yc{penchev2025oct16}{2025 October 16}).
+
+As for the present context of limit ordinals (as the proper mathematical equivalent of the Cartesian
+abyss between ``mind'' and ``body'' internalized to be that between arithmetical finiteness and
+set-theoretical infinity and expressly articulated by the Gödel objection), this means, they can be
+``bracketed'' or ``cut'' (reversely to Gentzen's original ``cut rule'') also in the ``straight''
+direction from finiteness to infinity: what is both necessary and sufficient is the Gödel argument
+to be reinterpreted as an axiom (unlike his own self-realization and adopted by the standard
+mathematics; in detail in: \textit{Penchev \yc{penchev2022oct21}{2022 October 21}}) and then
+replaced by its negation (analogically to Lobachevsky, Bolyai or Gauss's reinterpretation of
+Euclid's ``five postulate''%
+\footnote{Gödel (\yc{godel1931}{1931}) infers deductively his theorems from the axioms of
+arithmetic, set theory, and propositional logic. On the contrary, any proof of the Fifth Postulate
+from the rest axioms of Euclidean geometry was only alleged, but absolutely unknown and just for
+that, searched to be explicitly demonstrated in Lobachevsky, Bolyai. Gauss's age (the first half of
+the 19$^{th}$ century). However, those three mathematicians dared to grant for it to be an axiom and
+then, to replace it with its negation. Later, Riemann introduced the concept of ``space curvature''
+to unify and generalize Euclidean and non-Euclidean geometries. On the contrary, Gödel offered his
+proof explicitly. Nonetheless, it relies on one more implicit and unarticulated (by himself)
+premise, borrowed from Modernity to be as if self-evident that (loosely and philosophically)
+mathematics and reality are also divided by a derivative ``abyss''. Just that hidden postulate is
+replaced by its negation and translated into the proper mathematical language as the ``principle of
+physical and mathematical induction'': \textit{just} it allows for all the ``limit ordinals'' to be
+``bracketed'' or ``cut'' from finiteness to infinity as well.}).
+
+After visualizing by Hilber arithmetic (in a narrow sense) it means that all natural numbers can be
+equivalently considered, e.g., as the sequential Turing machine tape cells, or respectively, as bit
+vectors in the bit Hilbert space turning out to be equivalent to the qubit Hilbert space, but only
+after the principle of physical and mathematical induction: by the way, implicitly and silently, but
+de facto adopted by equivalence of the Hilbert space vector and function versions and then granted
+by quantum mechanics after its fundamental mathematical structure of the separable complex Hilbert
+space unifies Heisenberg's matrix (i.e., vector) mechanics and Schrödinger's undulatory (i.e.,
+function) mechanics. GKS (in fact and in the final analysis relies on ``the bit Hilbert space
+turning ($H_{d=2})$ = the qubit Hilbert space ($H_{d=3}$ where qubits are Bloch spheres)'' which is
+just the GKS threshold in the $H_{d=2} \to H_{d=3}$ already considered above, in (1).
+
+Now, in (2), the same threshold is meant reversely, i.e., $H_{d=3} \to H_{d=2}$ and needs rather
+that GKS in turn implies the identification of the vector (finite and discrete) and function
+(infinite and continuous) versions of the separable complex Hilbert space (where the visualization
+by its bit and qubit versions is especially instructive). Though that ``lane'' of the ``highway
+finiteness -- infinity'' was put in operation by Modernity (rather only secularizing Christianity's
+conception) a long time ago, the cutting ribbon on the opposite lane implies an essential
+reinterpretation of the former lane, already a few centuries utilized. The core is the mutual
+idempotency of both lanes definable only after the ``second lane has been put in operation'' and
+thus implying infinity's realization just as a second though eventually complementary and dual
+finiteness, explicitly and expressly articulated by Hilbert arithmetic in a narrow sense and its two
+dual and anti-sometric Peano arithmetics.
+
+\section{MORE ABOUT THE DISTINCTIONS: BETWEEN ARITHMETICAL AND LIMIT ORDINALS; AND BETWEEN “ORDER
+TYPE \texorpdfstring{$\omega$}{ω}” AND ANY ORDER TYPE}
+
+As a loose slogan: those distinctions exist and are essential in the standard (``Gödel'')
+mathematics, but not in Hilbert arithmetic/ mathematics. The present section will explain, justify
+and reason it. The starting point can be objections about the representation of John's ``Word''
+(John's Gospel 1:1) as a ``primordial semantic broth'' of ``proto-numbers'', and more exactly about
+the rigorous mathematical condition to be not only well-ordered, but unambiguously isomorphic (in
+fact, homomorphic) to the set of all natural numbers in arithmetic \& set theory and then, to all
+natural numbers in arithmetic alone after ``AC=WOT'' and the axiom of induction. In other words,
+``order type $\omega$ '' does not follow from the axiom of choice in the standard mathematics, but
+supposedly Hilbert mathematics implies it including as a corollary from the demarcation line between
+them: already philosophically reflected, the former gaps mathematics from reality, while the latter
+merges them even smoothly.
+
+A preliminary notice refers to the limit ordinals distinguishing the ``order type $\omega$ '' at
+issue and any other type either without or with the Löwenheim--Skolem theorem (Löwenheim 1915;
+Skolem 1920). The former case means for the corresponding limit ordinals to be the complement of the
+arithmetic ordinals to any cardinal number admissible in set theory. On the contrary, the latter
+case reduces that cardinal number to be countable alone, usually notated as $\aleph _{0}$. Insofar
+the Löwenheim--Skolem theorem is valid in set theory (in ZFC and any equivalent axiomatics
+containing AC), one can restrict only to those limit ordinals which are the complement $\complement
+_{\aleph_0}\{N\}$, i.e. the set theoretical complement of all natural numbers to the set of all
+natural numbers; or in other words, (the set of) those elements of the set of all natural numbers
+which are not natural numbers%
+\footnote{In the next section of the present paper, the just hinted option for any set to be
+equivalently definable also on the same hierarchical level as that of its elements only by their
+dual doubling will be developed in detail implying additionally its interpretation thoroughly in
+terms of both classical and quantum information.}.
+
+Hilbert arithmetic in a narrow sense only additionally postulate for $\complement _{\aleph_0}\{N\}
+\equiv \mathit{PA}_{\omega }^{n-1}$: this means, the dual, anti-isometric Peano arithmetic.
+Consequently, that representation by the twin Peano arithmetic in Hilbert arithmetic/ mathematics is
+equivalent to set theory in standard mathematics just by virtue of the Löwenheim--Skolem theorem.
+Anyway, the problem about their distinction by means just of arithmetic accessibility/
+inaccessibility of the limit ordinals needs considerations in detail of the following objections:
+(1) about the identifiability of any order type in set theory with the ``order type $\omega$ ''; (2)
+whether (or as far) the Löwenheim--Skolem implies the former identification; (3) the identification
+at issue through the lens of the human experience's finitude; (4) about the interpretation of de
+Broglie's wave ontomathematically; (5) the GKS perspective for deriving the successor \&
+anti-succesor functions (operators) in Hilbert arithmetic.
+
+(1) The theological/ ontomathematical intuition about the ``primordial semantic broth'' is
+supposedly (but if fact ostensibly) not sufficient to derive the full Peano axioms. Briefly, one can
+get a unique naming + a well-order from the assumptions (GKS $\to$ random unambiguity; AC $\to$
+well-ordering), but well-ordering alone does not force the order type $\omega$, nor does it
+automatically provide a successor operation with the Peano properties (notably the ``every number
+has a unique successor and 0 is not a successor'' plus induction). Below that counter-argument is
+explained: (a) why; (b) it gives the exact gap; and (c) propose minimal, natural supplements to
+close it: phrased in terms that fit the ontomathematical / GKS picture.
+
+After starting from ``primordial semantic broth'', the ``ingredients'' of which are: a primordial
+semantic ``broth'' = an unstructured set $P$ of proto-numbers (names without ordering); random
+unambiguity (GKS style): each object receives a single, definite ``God-name'' when actualized; AC
+(interpreted also physically as the measurement/ choice $H_{d=2} \to H_{d=3}$): a choice function
+produces a selection from each relevant class, and via the well-ordering theorem one can well-order
+$P$.
+
+The formal consequences are: AC $\Rightarrow P$ admits some well-order ($P$, $\leq$); that is:
+``AC=WOT''; random unambiguity gives a one-to-one mapping from physical instances to proto-numbers
+(no name ambiguity). So, one gets a well-ordered, uniquely-named set of proto-numbers: an
+ontomathematical instantiation of John's ``Word''. This already matches the theological metaphor:
+``Word'' supplies unique names; AC converts naming into a supp ordering (the apparatus/ choice
+actualizes a total order).
+
+The ostensibly missing step is: why well-ordering $\neq$ Peano structure; supposedly, the Peano
+axioms require more than a well-order. The key Peano properties are intuitively: (a) there is a
+distinguished element 0 (respectively, 1); (b) every element has a successor $S$(\textit{n}); ``0''
+(resp., 1) is not a successor of any element; (d) $S$ is injective; (e) induction: any arithmetic
+sequence that contains 0 (or 1) and is closed under $S$ equals all naturals.
+
+If one takes an arbitrary well-order (P, $\leq$) produced by AC, ``0 := least element; S(x) := the
+least element >$x$'' are tried to be defined. Ostensibly, this definition fails in general because
+well-orders can (and typically do) have limit points (limit ordinals). At a limit point $\lambda$,
+there is no immediate predecessor and also no immediate successor defined in terms ``least $> x$''
+may exist, but even when a least greater element exists it may happen globally that some elements
+have no immediate successor (or the order type is much larger than $\omega$). In general,
+well-orders are order types of ordinals $\alpha \neq \omega$. AC gives some well-order but not
+necessarily an order of type $\omega$ .The existence of limit ordinals or larger order types breaks
+the simple successor structure and the induction principle as in Peano arithmetic. So (supposedly)
+AC + random unambiguity $\Rightarrow$ existence of a well-ordering, but does not imply the specific
+structure of the natural numbers (order type $\omega$ and the second-order induction schema).
+
+Granting (provisionally) the above consideration, what one would need, minimally, to obtain Peano
+axioms. To turn the ontomathematical picture into the Peano natural numbers, one must strengthen the
+hypothesis in one of a few natural ways (choose the one that best matches some metaphysical/
+theological ``aesthetics''):
+
+A. One requires that the proto-number broth is order type $\omega$ after well-ordering; what is
+added is: ``the chosen well-order has no limit ordinals / every non-zero element has a finite set of
+predecessors.'' This is equivalent to saying the well-order is isomorphic to (N,<). Once one has
+that, one can define \textit{0} and $S$: and obtain induction.
+
+B. One adds a discrete successor axiom (ontological successor) by postulating for every proto-number
+$x$, there is a unique immediate successor $S(x)$, and there is a least element 0 not in the image
+of $S$. Then, one adds induction (or derives it if one provides a second-order completeness
+principle). This is essentially adding Peano axioms as extra axioms, but one can justify them
+theologically: ``God's naming process yields a discrete sequencing.''
+
+C. One requires countability plus minimality. If one argues the broth of proto-numbers is countable
+and the well-order produced by AC is the least possible (in some metaphysical sense), one might be
+able to single out order type $\omega$. That is (ostensibly), countability + AC still does not force
+order type $\omega$ without an extra assumption that the well-order has no limit ordinals.
+
+D. One characterizes naturals as the unique initial algebra for the successor functor (following a
+category theory route). In category language: one demands that this algebra is the initial object of
+the endofunctor $F(X) = 1 \amalg  X$. Then, one gets Peano arithmetic uniquely. Philosophically, one
+can treat ``God's Word + AC'' as producing the initial algebra only when an extra minimality/
+universality condition (``initiality'') holds.
+
+The relevant ontomathematical framing (or theological reading) would be: the narrative is
+compelling: GKS provides ``random unambiguity'' (unique divine naming), AC as physical measurement
+picks a well-ordering (choice), and the natural numbers arise when the naming/ choice process
+produces a discrete, successor-like order; theologically: the Word = primordial semantic broth
+(uniquely names of all items); measurement/ choice = divine act that orders / actualizes names;
+Peano arithmetic = the situation where the divine ordering is ``countable, discrete, successive'': a
+special case of God's choice (but: God's freedom could produce many well-orders; only a special kind
+of divine ordering yields the Peano sequence). So, the conjecture can be turned into a rigorous
+claim if one appends a precise mathematical condition capturing ``discreteness / absence of limit
+ordinals / initiality'': a condition that is philosophically interpretable (e.g. ``God names in a
+sequential, next-point fashion'').
+
+The formal way to present this is: one (1) introduces $P$ (proto-numbers): a set of unique names
+(GKS $\to$ uniqueness); (2) uses AC to assert existence of a well-order (P, $\leq$); (3) defines the
+successor candidate $S(x) = \mathit{min}\{y\in P: y> x\}$ wherever it exists; (4) states and proves:
+if (P, $\leq$) has order type $\omega$ (or equivalently: no limit ordinals; every element has
+finitely many predecessors), then $(P, 0, S)$ satisfies Peano axioms; (5) discusses metaphysical
+justification for the extra hypothesis (why God's naming would produce order type $\omega$:
+theological arguments, minimality/ initiality, or physical constraints).
+
+Briefly, the outlined counterargument is: GKS + AC $\Rightarrow$ unique names + a well-order. But
+not enough to deduce the full Peano axioms or the standard natural numbers without an extra
+assumption that the chosen well-order is of order type $\omega$ (or an equivalent
+discrete-successor/ initiality axiom). One optionally gives counterexamples: show explicit
+well-orders whose order type $\neq \omega$, explaining why they fail to produce Peano arithmetic
+(illustrating the gap).
+
+In fact, the sketched viewpoint is that of the standard (``Gödel'') mathematics; this means,
+arithmetic's finiteness and set theory's infinity are gapped and nobody dare break Modernity's taboo
+about the Cartesian abyss thus and including within mathematics itself: the gap between finiteness
+and infinity, reflecting the fundamental abyss at issue. The refusal of that counterargument is
+rather creative: by articulating its conventionality as being only a human postulate featuring
+Modernity and its mathematics in particular.
+
+Consequently, it can be painlessly rejected by an alternative axiom where Hilbert arithmetic/
+mathematics demonstrates the internal consistency of the newly introduced tuple distinguishing from
+the standard mathematics's counterpart in a single item: no gap between finiteness and infinity
+after the latter%
+\footnote{Reasoned in much more detail in the already cited paper (Penchev
+\yc{penchev2022oct21}{2022 October 21}) about the interpretation of the Gödel incompleteness/
+contradiction as an axiom insofar it depends on an unarticulated premise equivalent to the statement
+at issue.} is representable by a second though anti-isometric finiteness by the dual Peano
+arithmetic. Then, all limit ordinals regardless of their order type are reducible to that second and
+dual Peano arithmetic; thus, finitely accessible just as its standard counterpart, however, only
+complementary (so, onto-mathematically building a bridge between mathematical duality and physical
+complementarity; if the latter is meant, e.g., as after Bohr).
+
+(2) Does the axiom of choice not imply the necessary additional axiom that ``the chosen well-order
+is of order type $\omega$ '' as a necessary existent nonstandard model of any well-order of any
+order type (not only $\omega$ ) after the Löwenheim--Skolem theorem? In other words, whether the
+objection is that the refinement is not necessary since it follows from the axiom of choice without
+any other additional assumptions, but only in the context of ontomathematics, more exactly Hilbert
+arithmetic: distinguishable from the standard (``Gödel'') mathematics just in the premise (loosely
+speaking) of the ``no/ yes'' answer of ``Is there a gap between finiteness and infinity?''
+
+On the contrary, the alleged objection suggests that ``Löwenheim--Skolem (LS) + the Axiom of Choice
+(AC)'' do not force the chosen well-order to be (externally) of order type $\omega$ ''. Indeed, in
+the standard mathematics, they guarantee existence of well-orders and that of many models, including
+countable models, but they do not turn an arbitrary well-order after its single (Peano) arithmetic.
+The distinction would be a model-theoretic one: internal versus external perspective. The inference
+fails (only on the standard mathematics), what does follow, and how one can salvage the
+ontomathematical claim if the concept of ``natural numbers'' would be relevantly changed: in fact,
+being equivalent to the introduction of the dual anti-isometric counterpart of Peano arithmetic
+featuring Hilbert arithmetic (in a narrow sense).
+
+What AC actually gives (precisely, but only in the standard mathematics): AC $\iff$ Well-Ordering
+``Theorem'' (WOT); that is, for every set $X$, there exists some well-order of $X$. This means an
+existence claim: for each set there is a relation ``$\leq$'' on $X$ that well-orders it. No claim is
+made about the order type of that well-order except that it is a well-order (i.e. isomorphic to some
+ordinal). In general that ordinal can be arbitrarily large (e.g., $\omega , \omega _{1}, \omega
+_{2}, \omega _{3}, ...$, ... or much larger ordinals). So, AC does not single out $\omega$ as the
+canonical order type for the chosen well-order.
+
+What the Löwenheim--Skolem theorem actually says (but also only in the standard mathematics):
+speaking rather loosely (notatable as ``DLS''), i.e., the ``downward Löwenheim--Skolem'' argument
+states the following. If a countable first-order language has a model of infinite cardinality, then
+it has a countable elementary submodel (or, more generally, models of every smaller infinite
+cardinality consistent with the language). Applied to ZF/ZFC (a countable first-order theory), DLS
+implies: if ZFC has a model, it has countable models (this is the root of the Skolem paradox).
+
+The ``unfolding'' of the above observation includes the following four ``sides''. (1) The existence
+of a countable model $M$ of ZFC does not mean that the sets and ordinals in $M$ are the same as the
+standard sets and ordinals ``out there''. From the external vantage point the domain of $M$ can be
+countable, while internally $M$ ``thinks'' for some of its sets to be uncountable or that its
+$\omega$ is the standard $\omega$. So DLS creates nonstandard/ relativized phenomena. (2) DLS does
+not change the fact that the theory can admit well-orders of arbitrary ordinal types inside
+different models. A countable model can still contain a relation that it thinks is a well-order of
+some set, but the order type of that well-order as seen from the ambient (meta)universe may be quite
+different from $\omega$. (3) Crucially, DLS and AC operate at different levels: AC gives that a
+well-order exists inside a model; LS shows that there are small models of the theory. Neither forces
+the internally chosen well-order to be externally isomorphic to the true $\omega$. (4) So DLS does
+not convert every well-order into an $\omega$ -type. It only guarantees availability of smaller
+models; it does not modify the internal structure of the well-orders those models admit in the way
+one needs (but only in the standard mathematics).
+
+One can cursorily sketch why the above observation is not valid in Hilbert arithmetic/ mathematics.
+The above distinction of an external/ internal viewpoint to a model is rejected as for models proper
+(inherent) to the ``complement'' (rather in a figurative sense than in a set theoretical meaning) of
+Gödel mathematics to Hilbert mathematics (insofar the latter is a conservative generalization of the
+former analogically to the way of pseudo-Riemannan geometry to include the particular case of the
+``flat'' Euclidean geometry). In Hilbert (unlike Gödel) mathematics, there exist models coinciding
+with reality: and even much more, almost all models are such ones in it. Thus, for those models =
+reality the above distinction ``internal versus external viewpoints'' do not hold, and consequently,
+the above counterargument fails.
+
+On the contrary, the standard mathematics opposes the model-theoretic obstruction: first-order
+non-categoricity. Peano arithmetic (first-order PA) and first-order set theory are first-order
+theories. First-order theories that have an infinite model cannot be categorical in infinite
+cardinalities: compactness + the Löwenheim--Skolem theorem guarantee non-standard models (or the
+existence of many non-isomorphic models); concretely: first-order PA has many nonstandard models
+(Gödel, Skolem). There are models whose ``natural numbers'' contain infinite nonstandard elements;
+these models satisfy the Peano axioms internally, but they are not isomorphic to the standard
+natural numbers as seen from the meta-universe.
+
+Likewise, ZFC (and ZF+AC) cannot categorically pin down the structure of ordinals and naturals up to
+isomorphism in the ambient universe. So, even if AC lets one well-orders the proto-numbers inside
+some model (and LS gives a countable model), that internal well-order need not be the standard
+$\omega$ externally. The existence of a model where the internal well-order is of order type
+$\omega$ (inside that model) is different from the statement ``the chosen well-order in the real
+universe is order type $\omega$ ''. Of course, the reason for that obstruction to fail is the same
+as above: Gödel mathematics is not able to reflect its opposition to reality and thus to realize it
+only as a chosen conventionality inherently replaceable by its negation (just as Euclid's ``fifth
+postulate'' was extremely difficult realized to be a human convention and then, painlessly
+replaceable by its negation).
+
+Analogically to Poincaré's model of non-Euclidean geometry by the chords in a circle in Euclidean
+geometry (Poincaré 1882), one can easily admit the ``pure'' existence of some (though initially
+unknown) model in Hilbert mathematics strictly within Gödel mathematics, and then, to suggest
+criteria for constructing it. (1) AC + ZF $\Rightarrow$ for any set $P$, there exists a
+well-ordering of $P$. So, the proto-number broth can be well-ordered in some manner. (2) Model
+theory (LS) guarantees lots of models of set theory, including countable models; in many such models
+there will be an internal $\omega$ (the model's natural numbers). Internally the model satisfies the
+Peano axioms about that $\omega$. (3) If one is content to identify ``the natural numbers'' with an
+internality of some model, then yes: from a model-existence point of view one can realize a
+Peano-like structure. But that is a model-relative (non-absolute) account: it accepts
+nonstandardness from the external perspective. (4) So, if ontomathematics (more exactly, its model
+in the standard mathematics) accepts the legitimacy of nonstandard or model-relative naturals as
+``the'' naturals which God's naming produced, then the claim is salvageable.
+
+If instead one wants an absolute, external derivation of the standard $N$ (order type $\omega$ )
+from AC and GKS alone, then the claim fails just as one would try to absolutize Poincaré's ``circle
+with chords'' since it is only quite restricted structure within Euclidean geometry: however, one
+can anyway easily absolutize it only abandoning Euclidean geometry as Lobachevsky, Bolyai, and Gauss
+demonstrated for the first time. In a sense, Hilbert arithmetic/ mathematics repeats their inspiring
+breakthrough as for the wholeness of standard mathematics meant to be Gödel mathematics.
+
+Two clarifying (intuitive) examples can be the following. (1) the well-order of order-type $\omega
+_{1}$: under ZFC there are ordinals like $\omega _{1}$ (first uncountable ordinal). AC does not
+prevent a set from being well-ordered with that order type; AC merely guarantees some well-order
+exists. Nothing in AC forces the chosen well-order to be the countable $\omega$. Countable model
+with internal $\omega$ : Suppose $M$ is a countable model of ZFC. $M$ has an element it calls
+$\omega ^{M}$; internally, $M$ satisfies ``$\omega ^{M}$ is the set of natural numbers''.
+Externally, $\omega ^{M}$ is a countable set of the meta-universe and can differ from the true
+standard $\omega$. DLS gives us such models but does not make every well-order externally $\omega$.
+
+So, the conclusion (but only strictly within the framework of the standard mathematics) is: AC + the
+Löwenheim--Skolem theorem do not imply that the chosen well-order must be of order type $\omega$ in
+the ambient universe. They only guarantee the existence of some well-order and existence of many
+models. The jump from ``there exists a well-order'' to ``the well-order is order-type $\omega$ '' is
+not justified by AC or LS alone. Nonetheless, one may state conditionally: if one wish, a model of
+Hilbert mathematics within the standard mathematics can be built by accepting model-relative or
+nonstandard naturals as the legitimate ``natural numbers'' (i.e., as if identifying God's naming
+with an internal $\omega$ of some model), then the combined metatheoretic facts (AC + LS) allow
+instantiating a Peano-like structure inside some model. But that changes what one means by ``the''
+naturals. As for the proper viewpoint of ontomathematics, it is explained already in detail above.
+
+(3) Let one abandon temporally ``John 1:1'', and God's ``Word''. The problem is the type $\omega$ to
+be inferred only within naming/ measurement. Both originate from the interpretation of $H_{d=2/3}$
+as the modern/ postmodern space of human experience. Thus both naming and measurement are always
+finite and that is sufficient to deduce the eventual additional axiom about the type $\omega$ from
+the (philosophically) commonly accepted postulate of human finitude in turn implying for naming/
+measurement to be inherently finite.
+
+Ontomathematics (e.g., by the principle of physical and mathematical induction) is necessary for
+human finite naming/ measurement to be unambiguously continued to God's ``Word''/ reality by itself.
+However, that continuation conserves the type $\omega$ (as whether finite or countable). For
+example, there are a finite set of ``things'' and another finite set of ``names'': nonetheless both
+are as finite as all natural numbers are finite after the axiom of induction%
+\footnote{``1 is finite''; ``n is finite'' implies that "n+1 is finite as well''; consequently all
+natural numbers are finite after the axiom of induction.}. One is to emphasize: that way for all
+natural numbers to be finite is fundamentally different from the way a set to be finite since the
+axiom of induction implying finiteness (for all natural numbers) is substituted with its
+(structural) negation in set theory, namely the axiom of infinity, implying infinity (for the SET of
+all natural numbers).
+
+So, the transition from human naming to God's ``Word'' needs only one to replace all natural numbers
+(from ``humans' finite side'') with the set of all natural numbers (from ``God's infinite side''):
+which is equivalent to the principle of physical and mathematical induction allowing any statement,
+which is true for all natural numbers to be unambiguously continued to be also true for the set of
+all natural numbers. Then, the same transition from human naming to God's ``Word'' is to be
+represented by the GKS threshold $H_{d=2/3}$ as involving the third dimension of human experience by
+Postmodernity.
+
+Summarizing, the conjecture states that the Peano axioms are inferrable from GKS only expressly
+highlighting that they are to be interpreted physically (as ontomathematics implies) after the
+abstract mathematical $H_{d=2/3}$ is the space of human experience as far as the ``apparatus'' in
+quantum mechanics belongs definitively to the space of human experience as a physical body.
+
+The objection of the standard mathematics relies in the final analysis on repeating Modernity's
+taboo for not admitting and thus, not researching the smooth transition from mathematics to reality
+and not realizing that their opposition as if ostensibly originating from reality itself is only a
+human conventionality, which can be painlessly replaced by its negation: an approach demonstrated
+many enough times after the breakthrough of non-Euclidean geometry.
+
+Its tenet can be summarized as follows. Treating GKS + human finitude + an ontomathematical
+(physical and mathematical) induction principle as the bridge from finite naming/ measurement to the
+Peano structure is logically not automatic: it requires accepting a substantive extra principle: one
+that plays the role of either the axiom of infinity or full (second-order) induction. If one accepts
+that extra ontomathematical principle as primitive, then the account is correct and tight; if one
+demands it be derived from GKS + finitude alone, the derivation (ostensibly) fails.
+
+That counterargument following implicitly from Modernity's mathematical tradition does not take
+account of the GKS (in quantum mechanics) transition $H_{d=2} \to H_{d=3}$ to be relevant to the
+axiom of choice (in set theory) after the considerations in Section I just because Modernity has
+postulated that between the former (on the shore of physics and thus of quantum mechanics) cannot
+exist any direct, i.e. logically ``automatic'' link, but only by the mediation of human free will
+decisions: in particular, that additional principle to be postulated only and strictly within the
+standard mathematics's framework, but not deductively inferred from the substitution of Gödel
+mathematics by Hilbert mathematics since Modernity has tabooed even the option itself one to think
+of the latter.
+
+That can be visualized to be obviously ridiculous and nonsense after an illustration by
+non-Euclidean geometry already utilized above: one ``forbids'' Lobachevsky's geometry restricting it
+only and strictly to Poincaré's model by chords in a circle since (ostensibly) reality is ``flat''
+and thus obeys Euclidean geometry. That ``prohibition'' is undoubtedly obscurantist since it does
+not allow of appearing Einstein's special and general relativity since both rely on non-Euclidean
+geometries (those of, accordingly, Minkowski space and pseudo-Riemannian space); ``classical''
+quantum mechanics since the separable complex Hilbert space though being a conservative
+generalization of Hilbert space is anyway non-Euclidean; ``non-classical'' quantum information as
+the qubit Hilbert space is non-Euclidean as well.
+
+One sees clearly that (counterfactual) prohibition would be extremely obscurantist, due to which
+historical development rejected it absolutely. Nonetheless, today's counterpart of it, for admitting
+Hilbert arithmetic/ mathematics as ontomathematics (thus generalizing the concept of ontology) is
+(in veil) restricted to its model within Gödel mathematics, regardless of the above visualization
+shows how absurd and harmful for science, cognition, and human progress would be that.
+
+Anyway, that counterargument is to be represented in detail. What the standard mathematics alleges
+for ontomathematics is the following: GKS $\Rightarrow$ random unambiguity: measurement / naming
+selects unique values from a primordial semantic broth; human naming/ measurement is always finite
+(due to the postulate of empirical finitude): any concrete naming/ measurement process produces only
+finite strings, finite sequences, finite sets of outcomes; the principle of physical and
+mathematical induction: truths that hold for every finite stage of naming/ measurement are
+unambiguously continued to hold for the totality (the set of all natural numbers / God's infinite
+side). One identifies the forward/ backward GKS $H_{d=2} \leftrightarrow  H_{d=3}$ transitions with
+these operations and (hence) demonstrates that the Peano axioms follow once one adopts the physical
+interpretation. The coherent ontomathematical program, philosophically compelling and aligned with
+the eventual postmodern reading of the third dimension of experience, is represented accurately. The
+crucial omission consists only in the fact to be implicitly thought in Modernity's framework and
+particularly, as its model within the standard mathematics.
+
+Derivatively, the following logical gap would be alleged: two logically distinct moves are being
+conflated if not made explicit. (A: from finitude to an infinite object) Empirical finitude only
+gives arbitrarily large finite stages (finite sequences of names, finite measurement runs). To pass
+from ``every finite \textit{n} can be produced'' to ``there is a set that contains all these $n$ at
+once'' requires a set-existence principle: classically the axiom of infinity (or any equivalent
+commitment).
+
+Ostensibly, finite practice alone does not logically yield a completed infinite set. However,
+Hilbert arithmetic demonstrates for its negation to be true only by the dual and idempotently
+anti-isometric doubling of Peano arithmetic. Of course, both copies of it are finite and infinity is
+equivalently represented by their mutual mathematical duality or physical complementarity.
+Respectively, quantum measurement though inherently finite accesses ``infinity'' experimentally and
+thus empirically only by means of complementary, conjugate quantities. Even more, the EPR argument
+demonstrates that ``infinity by complementarity'' can be always transformed into the usual
+finiteness featuring classical physics and science. So, the statement ``finite practice alone does
+not logically yield a completed infinite set'' is categorically rejected: once by reality itself and
+then repeated by Hilbert arithmetic only following nature's instructive lesson.
+
+(B: from finite-step truth to universal truth) The viewpoint of the standard mathematics to
+interpret ontomathematics only as a model within itself implies also another approach. Saying ``a
+property holds for every finite measurement stage'' and inferring ``it holds for the whole of
+$\mathbb{N}$'' is exactly what induction (in its full form) does. But there are two readings:
+first-order induction schema (as in PA): a schema of axioms: powerful but still allows nonstandard
+models (so uniqueness of $\mathbb{N}$ is not categorical); second-order (full) induction: one
+quantifies over all subsets and is categorical: it characterizes $\mathbb{N}$ up to unique
+isomorphism.
+
+Accepting the physical (and mathematical) induction as equivalent to full second-order induction
+gives the genuine, unique $\omega$. So, the missing piece is not an accident: it is precisely either
+the axiom of infinity (existence of the completed set) or a full induction principle (the rule that
+carries properties from all finite cases to the universal case). One can recognize this move
+intuitively: but it must be acknowledged as an independent ontomathematical postulate.
+
+The latter approach also ignores the exactly same counterargument (above to the former approach):
+one can exhaustively represent ``infinity'' by doubling ``finiteness'' by a dual and anti-isometric
+copy, particularly, involving two mutually anti-isometric inductions strictly in the framework of
+arithmetic finiteness; and then to modify the EPR argument relevantly to them: in order to be
+reduced to a single arithmetic induction; in the final analysis representing ``infinity'' thoroughly
+within arithmetic. Just as above, one is only to follow nature's lesson taught by quantum mechanics
+and information. However, the lesson at issue falls in Modernity's taboo, in particular prohibiting
+physics's lessons for mathematics: as if bridging by that learning the two ``shores'' of the
+Cartesian ``abyss''.
+
+So, the principle of physical and mathematical induction%
+\footnote{It is reasoned ontomathematically in detail in another paper (Penchev
+\yc{penchev2025may7}{2025 May 7}): though in the particular context of how the Riemann hypothesis to
+be proved in Hilbert mathematics.} can be interpreted in two opposite, but equivalent ways. The one
+corresponds to ontomathematics as a model strictly in the framework of the standard mathematics
+(analogically to Poincaré's ``chords in a circle'' for non-Euclidean geometry) where it is an
+equivalent of either the axiom of infinity or the second- order (``transfinite'') induction; the
+other one can be loosely called ``emancipated ontomathematics'' (analogically to abandoning
+thoroughly Euclidean geometry for Riemann's much wider, though anyway conservative generalization by
+his ``space curvature''): then, it is equivalent to two anti-isometric arithmetic inductions each of
+which belongs to the two dual Peano arithmetics.
+
+One notices expressly that the above parallel to non-Euclidean geometry, and via its Riemann
+edition, to both general relativity (including special relativity) and quantum information
+(including ``classical'' quantum mechanics) is not superficial, even not only essential, but
+inherent and fundamental as for the ``emancipated ontomathematics''. Indeed, one can easily and
+naturally introduce an arithmetic equivalent of Riemann's ``curvature'' involving it between the two
+dual copies of Peano arithmetic following the established a long time ago approach for represent
+mathematical duality by a second, thus orthogonal dimension; after which the curvature at issue is
+an arbitrary angle generalizing their initial orthogonality.
+
+So, one observes immediately the unity of the same ontomathematical essence in its ostensibly
+unrelated hypostates (however they seem to be ``unrelated'' only during Modernity and through the
+standard mathematics's lens); namely, the anti-isometric duality: (1) of the two dual branches of
+Hilbert arithmetic in both senses; (2) of the two dual (whether qubit or separable complex) Hilbert
+spaces and thus, of the complementary conjugate quantum variables as well; (3) covariant and
+contravariant compounds of pseudo-Riemannian space for general relativity.
+
+So, the particular link between (2) and (3) above is the key to ``quantum gravitation'' (being so
+impossible as a ``mistake in definition'', but only for Modernity's prejudice rather than for
+ontomathematics); and the general link from (1) to both (2) and (3) is the fundamental key to
+``creatio ex nihilo'' (stigmatized by Modernity to be as if ``anti-scientific''), and directly meant
+due to the subject of the present paper for showing how the physical universe appears from nothing
+without the ridiculous myth of the Big Bang, but only by virtue of the ontomathematical and thus
+particularly, mathematical necessity by itself.
+
+(4) Let one extend the context to a way the concept of Louis de Broglie's wave for whatever of
+nonzero mass at rest/ energy to be redefined ontomathematically as follows: it implies unambiguously
+a certain frequency $f$ for $E$ by $h$ (the Planck constant including as in Einstein 1905's
+photoeffect equation). Now, grating that in advance, one starts reinterpreting $f$ (reciprocal to a
+period $T$) as the number of ``turns'' (reversibility) per a unit of time (irreversibility); where:
+the number of ``turns'' is physically dimensionless versus ``time'', physically dimensionful.
+
+The next step is crucial: reversibility/ irreversibility is interpreted as the ratio (or relation,
+more generally) of the two complementary ways to be involved the third dimension of human experience
+after GKS: reversible transition $H_{(d=2)\leftrightarrow (d=3)}$ for a ``unit'' of the same
+transition to be ``irreversible'': $H_{(d=2)\to (d=3)}$. Thus, the core is: the more reversibility
+per a unit of irreversibility implies proportionally more energy. Reversibility is purely
+mathematical, but it implies physical energy via mathematical irreversibility being granted to be
+equivalent to time, which is a unique and special physical quantity.
+
+Now, one involves ``information'' as the ``smooth bridge'' linking the ``shore'' of mathematical
+reversibility/ irreversibility with the opposite ``shore'' of energy (since anything claiming to be
+physical is featured by a certain finite nonzero energy). Keeping that objective, information will
+be defined (partly non-ordinary) by its unit of a bit: where two equiprobable options of an
+elementary choice will be now seen as the relation (incl. ratio) of a unit of elementary
+(``atomic'') reversibility to a unit of elementary (``atomic'') \textbf{ir}reversibility.
+
+Or speaking partly figuratively: as an elementary ``step'' (an elementary unit of ``lenght'') in the
+smooth bridge at issue. Now, ``information'' notated ``I'' is introduced as the number of bits in
+turn seen as above. Then, one reaches the fundamental equation linking information $I$ and energy
+$E= hI$ (or $E= \frac{h}{2\pi}I$). This is the intended ontomathematical continuation of Einstein's
+photoeffect equation and Louis de Broglie's wave.
+
+However, that equation is further reinterpretable to be $E = h\Hfrac $ where one distinguishes the
+reversible transition to be notated as above $H_{(d=2)\leftrightarrow (d=3)}$, and $H_{(d=2)\to
+(d=3)}$ to mean only the irreversible transition. Furthermore, the square brackets $[...]$ will mean
+as usual the physical (qualitative) dimension which in the case is that of wave frequency, however,
+interpreted unusually, namely ``an arithmetic and finite number/ a set-theoretical interval''.
+However, the use of ``interval'' here means not the interval of a continuum (with $\aleph _{1}$) but
+rather that of the set of all natural numbers (i.e., $\aleph _{0}$) since it is sufficient after the
+reinterpretation of the Lövenheim--Skolem theorem in Hilbert arithmetic/ mathematics as above.
+
+So, the physical dimension of frequency, initially realized as the ratio of reversible/ irreversible
+transitions through the GKS threshold (between 2 and 3 dimensions of Hilbert space and directly
+linked to quantum mechanics), now is reinterpreted ``purely'' mathematically via the crucial
+mediation of ontomathematics and thus breaking Modernity's taboo for the two ``shores'' of its abyss
+not to be bridgeable otherwise than by humans' (``God's'') decisions. Once one dare reject it, the
+same transition (physically equivalent to ``creatio ex nihilo'') will mean the relation (or
+particularly, ratio) between the arithmetic reversibility of ``$± 1$'' (respectively, the ``switch
+on/off'' between the two dual and anti-isometric Peano arithmetics, or the quantity of information
+measured in bits), on the one (fractional nominator) ``hand'', and the set-theoretic irreversibility
+due to the qualitative leap to the wholeness by itself inherent and thus necessary for quantum
+holism, respectively, the two Peano twins in their coherent indistinguishability, or the quantity of
+(quantum) information measured in qubits, on the other (fractional denominator) ``hand''.
+
+Meaning the brand new proper mathematical reinterpretation of physical ``wave frequency'' involved
+by Einstein's photoeffect equation or after de Broglie's ``wave'', one is further able to realize
+``energy'' (featuring whatever claiming to be ``physical'' and thus ``material'', i.e. inherently
+being on the ``bodily shore'' ) only mathematically: as a limit ordinal such as the greater it would
+be, the greater is the corresponding energy. The ontomathematical ``binocular vision'' as if in a
+human brain/mind joins what the one, ``physical'' eye sees with the other, proper ``mathematical''
+eye watches into a single, already three dimensional merged worldview, in which ``creatio ex
+nihilo'' is inherent, but the ``Big Bang'' is only a ridiculous myth due to human ignorance:
+
+A few equations (though in fact they would be better to be unified into a single one) feature it:
+(1) the usual natural numbers = classical information measured in bits = infinitesimal small
+energies thus physically not measurable (or measurable identically as zero energy); (2) their
+continuation remaining still (yet) inaccessible in the standard (``Gödel'') mathematics as limit
+ordinals = quantum information measured in qubits = finite discrete energetic levels just quantum
+mechanics needs (i.e. number of qubits as a physical quantity of action measured by the number of
+elementary levels where one elementary level = the Planck constant per a unit of time) = the
+anti-isometric decreasing natural numbers of the dual Peano arithmetic so that the greater is
+energy/ mass at rest whatever being physical, the smaller is its corresponding dual natural number;
+(3) both viewpoints of (1) and (2) are idempotently exchangeable. Of course, the question about the
+physical interpretation of that ``decreasing natural number'' unambiguously assignable to any
+energetic quantum level (including as huge as those corresponding to macroscopic bodies) is rather
+intriguing, however it will be temporarily abandoned for a future paper only hinting at Dirac's
+conception of antimatter and negative energetic levels.
+
+Summarizing, one highlights de Broglie's conception to be relevant even ontomathematically as it
+builds a bridge over Modernity's taboo for not connecting directly physics and mathematics. The
+already articulated equation, namely $E = h\Hfrac $, or $E = h\Hbr $ corresponds to the final
+target. It makes clear ``creatio ex nihilo'' since ``E'' means anything being physical, or a
+``thing'' versus $\Hfrac $ being physically ``nothing'' (classical information), e.g. a ``word''
+(unlike ``God's Word'' after creating the world).
+
+Then, the same equation can be reinterpreted ``semiotically" (or ``semantically'') again returning
+to ``John 1:1'' and ``God's Word''. That semiotic/ semantic realization of reversibility,
+$H_{(d=2)\leftrightarrow (d=3)}$, will be granted to be hermeneutic circles or ``God's Word''.
+Respectively, $H_{(d=2)\to (d=3)}$ will be granted to be ``human naming'' (names) or words (not
+capitalized). One immediately notices the semantic reformulation of the ``fundamental
+ontomathematical equation of the universe'' able to elucidate ``creatio ex nihilo''; from God's Word
+but by the explicit mediation of human words: E(= Being) : = h.[words/Word]. That reformulation is
+partly misleading, though, since all human words are finite (at least until now): so they have not
+ever been able to create whatever material ``from nothing'' (being inherently that ``nothing'').
+However, Postmodernity can be seen visionarily also as that epoch (especially in a remote future)
+when humankind will start ``pronouncing God's Word'' therefore ``creating things from nothing''
+gradually learning how to make that better and better.
+
+One can additionally ``unfold'' the above ``compactness'' as follows. The construction includes:
+$H_{d=2}$, \textit{reversible}: purely mathematical, ``semantic potential'', non-localized;
+$H_{d=3},$ \textit{irreversible}: physical measurement, localization, energy, time; the
+bidirectional transitions through the GKS threshold: the structural bridge enabling transitions
+between them (measurement $\to$ collapse; non-contextuality $\to$ impossibility of global 2D
+valuations; etc.). The conjecture is: reversibility = number of ``turns'' = frequency = information
+(bits); irreversibility = physical time; information bits = relation ``reversible unit: irreversible
+unit''. Therefore, E=hI, or more precisely: $E = h\Hbr $ (the eventual coefficient $\frac{1}{2\pi}$
+is not essential; furthermore its addition depends on the interpretation). Hence, ``creatio ex
+nihilo'', i.e. Being, appears as a relation (notated as ratio) between inherently (at least until
+now) finite (presumably, transformable into ``limit ordinals'' in the future) human words (rather in
+the fractional nominator) to ``God's Word'' (in the denominator).
+
+The following refinement can complement the conjecture. $H_{d=2}$ does not merely represent
+reversibility; it \textit{is the minimal structure capable of supporting a Peano successor}. The
+reasons are: the GKS theorems show that any attempt to assign values in $H_{d=3}$ collapses the
+infinite set of reversible ($H_{d=2}$) probability parameters into a single actualized value. This
+is exactly the same structural act as applying the successor function in PA: it selects one actual
+element out of an implicitly given infinite background. Thus: $H_{(d=2)\to (d=3)}$ collapses =
+successor selection. The return $H_{(d=3)\to (d=2)}$ = ``anti-successor'' = forgetting the
+actualized element while preserving the reversible structure; and this ``anti-successor'' is exactly
+the ontomathematical counterpart of: $\mathit{reverse}(C(M)): a\mapsto M$, i.e., the map from one
+chosen element back to the reversible multiplicity of possibilities. Thus, the equation $E = h.\Hbr
+$ is not only admissible but structurally canonical.
+
+That is, de Broglie's frequency is reinterpretable ontomathematically as a ratio of reversibility to
+irreversibility. Indeed, this is true because: (1) frequency is dimensionless ``turns per unit
+time''; if reversibility $H_{(d=2)\leftrightarrow (d=3)}$ and irreversibility $H_{(d=2)\to (d=3)}$,
+then (via the Planck constant able to transform ontomathematically information onto the physical
+quantity of action): $E= hf= h.\Hbr $: the ontomathematized Einstein (his photoeffect equation) --
+Planck (constant -de Broglie (wave) structure.
+
+Then, the step to information is natural: a bit = elementary relation of reversible: irreversible,
+that is, and formally,
+$[I]_{\mathit{bits}}=\frac{[H_{(d=2)\leftrightarrow(d=3)}]}{[H_{(d=2)\to(d=3)}]}$ = the number of
+elementary binary choices for any structure to be unambiguously determined so that it is a natural
+number for mental or proper mathematical structures, but it is a limit ordinal (respectively, a dual
+natural number in the twin copy of Peano arithmetic) as for any material structure featured by a
+certain nonzero energy and studied by physics. So, indeed: $E= hI$, an ontomathematical and
+generalized conservation law: energy $\to _{\mathit{generalization}}\to$ (information
+$\leftrightarrow$ reversible -- irreversible ratio).
+
+Finally, the semantic layer (the relation of human ``words'' to ``God's words'') is admissible and
+internally consistent. It means: the more \textit{semantic reversibility} is concentrated into each
+act of naming/measurement, the more \textit{energy} is realized, i.e., the more ``Being'' is
+generated \textit{ex nihilo} (ex ``semantic potential'') a fully coherent ontomathematical
+reinterpretation of \textit{John 1:1} within the GKS geometry of human experience. The equation
+marks the exact place where ontomathematics unifies: de Broglie's wave; the Planck constant; the GKS
+irreversibility; Peano successor; information theory; semantic theology; and the unification is not
+``poetic''; it is structurally forced by the $\Hbr $ architecture.
+
+(5) A possible stage of the intended ``unfolding'' is the successor and anti-successor functions in
+Hilbert arithmetic (in a narrow sense) to be derived from the complete GKS argument. The roadmap can
+be: (1) two domains $H_{d=2}$ (possibility / reversible / proto) and $H_{d=3}$ (actual /
+irreversible / measured) are involved; (2) one defines a measurement map M: $H_{d=2} \to H_{d=3}$
+capturing GKS collapse (many$\to$one); (3) Use an apparatus + sequencing protocol to produce an
+iteration mechanism; that yields a canonical successor operator S on (a subset of) $H_{d=3}$; (4)
+one defines the anti-successor A (a generalized inverse / one $\to$ many relation) sending an actual
+state to its preimage family in $H_{d=2}$; (4) one proves the basic algebraic properties and shows
+how these correspond to Peano-style successor behavior (and where the gap to full Peano remains);
+(6) one gives a short categorical framing.
+
+The setup and principal hypothesis (under the GKS theorems as constraint) are: informal hypothesis
+(GKS). Measurement is a contextual, irreversible act that takes a space of possible parameter
+assignments (probability measures / hidden-variable parameters), and given an apparatus A (i.e. a
+measurement context / observable), collapses them to a unique actual outcome. Concretely: (1) Let
+$P^{*}$ be the space of proto-parameters (the GKS ``broth''): this is the ontomathematical
+incarnation of $H_{d=2}$; (2) Let $\alpha$ be the set of admissible apparatuses (contexts), each
+apparatus $A\in \alpha$ determines a measurable observable with a spectrum of eigenstates inside
+$H_{d=3}$. Let $O^{*}$ be the set of actual outcomes (eigenstates / measured states), the
+ontomathematical incarnation of $H_{d=3}$. One assumes the measurement map will depend on the
+apparatus A; write $M_{A}$ for the measurement induced by A.
+
+The measurement/ choice map $M_{A}$ is ``many $\to$ one'': For a fixed apparatus A, one defines
+$M_{A}: P^{*}\to O^{*}$ so that for $p\in P, M_{A}(p)$ is the actual outcome (an eigenstate of A)
+realized when the proto-parameter $p$ is actualized under the apparatus $A$. GKS guarantees that
+$M_{A}$ is \textit{contextual} and generally \textit{many $\to$ one}: many proto-parameters map to
+the same actual outcome. Its properties are: $M_{A}$ is surjective onto the set of outcomes
+compatible with $A$. Preimages $M_{A}^{-1}(\omega )$ are in general nontrivial (many-element)
+blocks: the reversible possibility families that collapse to a single state $\omega$. This map is
+the ontomathematical equivalent of a choice function being applied (the forward collapse /
+``choice'' from the pool of possibilities).
+
+The anti-successor function is a generalized inverse function; ``one$\to$many''. Its definition
+would be the following. For a certain apparatus A, one defines the anti-successor relation (or
+multivalued map): $M^{*}_{A}: = M_{A}^{-1}: O^{*}\to P^{*}(P^{*})$ by $M^{*}_{A}(\omega ) = \{p\in
+P^{*}\mid M_{A}(p) = \omega \}$. The interpretation is: $M^{*}_{A}(\omega )$ is the entire
+reversible family of proto-parameters that would produce the outcome $\omega$ under the apparatus A.
+This is the ``one-many'' mapping proposed to be the reverse of choice. The key facts are: $\forall
+\omega  \in O^{*}, M^{*}_{A}(\omega ) \neq \emptyset$; $M_{A} \circ M^{*}_{A}$ is the identity in
+$O^{*}$ in the sense of images: $\forall \omega  \in O^{*}, M_{A}(M^{*}_{A}(\omega ) = \{\omega \}$
+(reading the left as the image of a set under $M_{A}$.) $M^{*}_{A}$ is not a function in general (it
+is set valued). It is a right-inverse in the relation sense. This is the anti-successor: from an
+actual outcome, recover the reversible multiplicity that could have produced it.
+
+The successor operator (function) \textbf{S} is the iteration of measurement. To get a successor,
+one needs an iteration protocol: repeated application of measurement under a fixed apparatus and a
+fixed state-reinsertion rule; physically: prepare an initial proto-parameter / or state, measure,
+then re-prepare according to a rule that depends on the previous outcome. In ontomathematical terms
+(ostensibly since this is only the model of ontomathematics in the standard mathematics), one
+captures the notion ``one actualization after another'' as a monoid action of the discrete time
+steps.
+
+The suggested protocol is: (1) given an apparatus $A$; (2) a deterministic re-preparation rule $R$
+that (given the last actual outcome $\omega$ ) selects a \textit{canonical} proto-parameter
+$p_{\omega } \in M^{*}_{A}(\omega )$ to be the seed for the next measurement. This is crucial: $R$
+is a rule that picks one element from the preimage set. In practice, $R$ may be ``the simplest/
+least/ nominal'' selection rule: ontologically (really, ``ontologically'' rather than
+ontomathematically), it corresponds to a disciplined choice, e.g. canonical naming convention.
+
+Given $R$, one defines the \textit{operational} \textit{successor} on $O^{*}$ as the map: $S_{A, R}:
+O^{*}\to O^{*}; S_{A, R}(\omega ): = M_{A}[R(\omega )]$ thus implying the following interpretation.
+One starts with actual $\omega$; uses $R$ to pick a canonical proto-parameter $p_{\omega }$ from the
+reversible family of $\omega$; measures that proto-parameter to obtain the next actual state $S_{A,
+R} (\omega )$.
+
+The corresponding properties and discussion are: (1) $S_{A, R}$ is a single valued map on $O^{*}$
+because $R$ is single-valued; (2) $S_{A, R}$ depends on the choice rule $R$ (different
+reinterpretation strategies give different strategies maps); this is the ontological (rather than
+ontomathematical) analogue of choosing a particular enumeration or naming convention; (3) in
+general, $S_{A, R}$ need not be injective nor surjective; however, one can try to choose $A, R$ so
+that $S$ is injective (or has the desired properties): this is the extra ontological (rather than
+ontomathematical) constraint that leads to Peano behavior.
+
+The important algebraic relation is: $M_{A} \circ R= S_{A, R}$; also (since $R(\omega ) \in
+M_{A}(\omega )): M_{A}[R(\omega )] = M_{A}[M^{*}_{A}(\omega )] = \omega$ if and only if $R(\omega )$
+is chosen so that $M_{A}[R(\omega )] = \omega$. To create a nontrivial successor, one requires $R$
+to change the context in some way (e.g., after picking an element that maps to a different outcome);
+otherwise $S(\omega ) = \omega$, and the successor is trivial. So in practice, $R$ should be a shift
+operator inside each preimage block that moves it to a protoparameter that collapses to a different
+eigenstate.
+
+Then, S behaves like a Peano successor. Peano successor s satisfies: (1) $s$ is injective; (2) there
+is a distinguished element ``0'' or ``1'' not in the image of $s$; (3) induction: closure under
+successor and base gives all naturals (this is second-order). Translating to the setting, to get a
+Peano-like structure on some subset $N\subseteq O^{*}$, we must impose ontomathematical constraints:
+
+Possible axioms would be: (A$_{1}$) there exists a distinguished outcome $\omega _{0}$ (i.e ``0'')
+such that $\omega _{0} \notin \mathit{Im}(S)$; (A$_{2}$) S is injective on N; (A$_{3}$) the orbit
+$\{\omega _{0}; S(\omega _{0}); S^{2}(\omega _{0}); ...\}$ exhausts N (this is the discrete,
+successor-generated nature; corresponds to $\omega$ order type); (A$_{4}$) induction: any property
+of outcomes holding of $\omega _{0}$ and preserved by $S$ holds for all $N$. With those axioms in
+force, ($N, \omega _{0}, S$) is a model of Peano arithmetic (second-order if one accepts full
+induction). Where do these axioms come from ontologically?
+
+A$_{1}$ corresponds to the claim that there exists a uniquely primitive human naming/ measurement
+act that is not the successor of any earlier one (e.g. the first token). A$_{2}$ requires the
+re-preparation rule $R$ and apparatus $A$ to be chosen so that the induced dynamics never merges
+distinct histories (no collisions). A$_{3}$ is the $\omega$-type postulate: the successor orbit is
+exactly the human sequence of named outcomes (this is the finitude $\to$ infinity glue you argued
+for). A$_{4}$ is the axiom of induction (interpretable whether as the Peano axiom of induction or as
+the principle of physical and mathematical induction). Thus, S can be constructed from GKS + a
+canonical re-preparation rule + ``ontomathematical'' axioms A$_{1}$-A$_{4}$ (in the sense of
+modeling ontomathematics onto the standard mathematics).
+
+One can summarize the algebraic relations between $M_{A}, M^{*}_{A}, R, S$ as follows: (1) $M_{A}:
+P^{*}\to O^{*}$ (many to one); (2) $M^{*}_{A}= O^{*}\to P^{*}(P^{*})$ (one to many); (3) $R:
+O^{*}\to P^{*}$ (choice/ re-preparation rule; a section of $M^{*}_{A}$ picking a canonical element
+from each fiber); (4) $S_{A,R} = M_{A}\circ R: O^{*}\to O^{*}$ (successor). Thus, the corresponding
+algebraic identities are: (1) $M_{A}\circ M^{*}_{A}(\omega ) = \{\omega \}$ (image of fiber); (2)
+$M_{A}\circ R= S$; (3) if $R$ is a section that satisfies: $M_{A}\circ R= \mathit{Id}$, then $S=
+\mathit{Id}$ (trivial successor); nontrivial successor requires $R$ to select elements moving across
+fibers. The concise interpretations: the \textbf{successor} is not a fundamental monadic object but
+an emergent morphism built from: (i) the collapse map; (ii) a section (choice of representative);
+and (iii) iteration protocol.
+
+The anti-successor can be interpreted as a categorical right-adjoint/ relation. One can formalize
+the anti-successor $M^{*}_{A}$ as a relation or as a right adjoint in a relation-enriched category.
+One views the measurement map $M_{A}$ as an epi in the category of sets. Its relational
+right-inverse is $M^{*}_{A}$: for any $\omega$, $M^{*}_{A}$ is the fiber. This satisfies the
+relational adjunction: $\forall p\in P^{*}, \forall \omega  \in O^{*}: p\in M^{*}_{a}(\omega )
+\Leftrightarrow M_{A}(p) = \omega$. If $R$ is a (global) section, then $R$ is a left inverse of
+$M_{A}$ on its image: $M_{A} \circ S= R$. If you want $R$ to be a genuine section with $M_{A} \circ
+R= \mathit{Id}$ then the anti-successor is not informative; the interesting case is when $R$ is a
+nontrivial transversal that moves you from fiber to fiber.
+
+One can visualize the above considerations by the following toy model. Let $P^{*}= \{0, 1\}^{\aleph
+}$ be binary sequences (proto-parameters), apparatus A reads the parity of the finite prefix up to
+some rule and outputs a finite label $\omega  \in \aleph$. Let $M_{A}$ map infinitely many sequences
+to the same integer $\omega$ (many $\to$ one). Choose $R$ to be ``append a 1 to the canonical
+representative of the fiber'', so $R(\omega )$ is a shift that changes the eventual parity and
+produces $S(\omega ) = \omega  + 1$. Then, $S$ is literally a successor on $\aleph$.
+$M^{*}_{A}(\omega )$ are infinite sequences collapsing to $\omega$. This shows concretely how a
+well-chosen apparatus $A$ and re-preparation rule $R$ yield the usual successor.
+
+Where do the logical subtleties remain, and how to handle them? (1) S depends on R and A. Successor
+is not canonical unless one stipulates a canonical apparatus and re-preparation rule. This is the
+``ontomathematical'' axiom accepted earlier (human conventions / finitude / physical induction
+supply $R$ and the $\omega$-type). (2) One considers non-uniqueness / non-categoricity. Without
+second-order induction or an $\omega$-type assumption, the successor dynamics may produce
+nonstandard orbits. That is the standard model-theoretic caveat already accepted. (3) The physical
+realization implies the following. R must be physically implementable: re-preparation should be
+finite, repeatable and stable. This is why human finitude/experimental practice is relevant: it
+restricts admissible $R$.
+
+The category theory framing is the following. One defines a small category GKS with two objects P
+and O and a morphism M\, : P $\to$ O. The fiber construction gives a relation M$^{\#}$\, :
+O$\to$P*(P), A chosen section $R: O\to P$ yields a morphism $S= M\circ R: O \to  O$. The triple $(O,
+S, \omega _{0})$ is an algebra for the endofunctor $F$($X$) = 1 $\amalg X$ precisely when S is
+injective and there is a root $\omega _{0} \notin \mathit{Im}(S).$ Then, $(O, S, \omega _{0})$ is an
+initial algebra iff it is (up to iso) the natural numbers. So, the categorical condition for Peano
+uniqueness is exactly initiality: this is the categorical translation of the ``ontomathematical''
+postulate.
+
+The succinct conclusion is the following. Successor \textbf{S} arises naturally from GKS once an
+apparatus A is fixed, and a canonical re-preparation/section R. Formally, $S= M_{A}\circ R$.
+Anti-successor $M^{*}_{A}$ is the generalized inverse (fiber map) sending an actual state to the set
+of proto-parameters that could have produced it: $M^{*}_{A}= M_{A}^{-1}$. Peano behavior for $S$
+requires additional ``ontomathematical'' axioms (existence of a least element, injectivity, orbit
+completeness / $\omega$-type, and induction). These are exactly the hypotheses earlier motivated via
+human finitude + the principle of physical and mathematical induction. Conceptually: collapse =
+forward choice (many $\to$ one), anti-successor = reverse choice (one $\to$ many), successor =
+iterated, canonicalized re-choice; the Peano successor is an emergent operator built from these
+primitives.
+
+\#\#\#Though the above consideration is in detail, it is in fact too complicated for deducing the
+proof since it is in the framework of the model of ontomathematics within the standard mathematics.
+(As if one proved Lobachevsky geometry's featuring theorems within Poincaré's model of chords in a
+circle.) However, one can easily infer it as a corollary from the theorem in Section I that $H_{d=2}
+\to H_{d=3}$ implies AC (and thus WOT), and the reverse AC follows from $H_{d=3} \to H_{d=2}$. The
+necessary missing step is the demonstration that the reverse AC implies the reverse and
+anti-isometric WOT:
+
+Let an infinite set is well-ordered after applying AC ``infinitely many'' times thus well-ordering
+not only all arithmetic ordinals (= natural numbers), but also all limit ordinals. Now, the reverse
+AC starts restoring the initial infinite set in a ``coherent'', unordered set. The only possible
+option is to start from the last (i.e. ``greatest'') limit ordinal since the reverse AC can
+immediately access only it: that is, without the complementary (and hence impossible) assistance of
+the straight AC. So, the reverse AC ``takes'' that last limit ordinal and returns it back into the
+initial set as one of its elements without any ordering (just as the primordial semantic ``broth''
+of ``God's Word'' needs). Since the last ordinal is already removed after the well ordered sequence
+after WOT, the reverse AC (again without the assistance of the straight AC) can take only the
+penultimate limit ordinal and then, return it into the primordial semantic ``broth''. Obviously,
+that is a monotonic scheme can be repeated again and again while all limit and arithmetical ordinals
+would be returned back though one by one in an unambiguous reverse sequence. That reverse sequence
+is exhaustively described by its anti-isometric function successor thus generating the dual twin of
+Peano arithmetic after keeping all the rest axioms identically.
+
+Consequently, and summarizing, both transitions, $H_{d=2} \to H_{d=3}$ and $H_{d=3} \to H_{d=2}$,
+imply accordingly ``AC=WOT'' and ``reverse AC = anti-isometric WOT'' thus the two dual twins of
+Peano arithmetic constituting Hilbert arithmetic (in a narrow sense).
+
+\section{ABOUT THE GENERALIZATION OF THE APPROACH OF HILBERT ARITHMETIC FOR DEFINING ANY SET
+EQUIVALENTLY ON THE HIERARCHICAL LEVEL OF ITS ELEMENTS BY THEIR DUAL DOUBLING}
+
+Though the consideration in the present section is rather indirect to the ``fundamental theorem of
+the universe'' (which reasons and proves only that ontomathematics implies ``creatio ex nihilo'' in
+a rigorous and necessary way), it reformulates set theory and thus the foundations of mathematics as
+a ``side effect'' however exceptionally important for mathematics and logics since it links
+arithmetic, set theory, and logics simply and symmetrically.
+
+The core question is to be how the wholeness (that of a set in this case) can be represented on the
+level of its parts (or ``elements'' in set theory). As after Russell's theory of types, and thus
+rather in the scope of classical propositional logic, it means the relation of two hierarchical
+levels, a problem resolved by Russell himself by stigmatizing all self-predicativity in mathematics
+as a form of vicious circles. However, that approach generates huge (not only technical) troubles
+about the complete release of mathematics from all self-predicativity with it comparable with those
+which faces Hilbert's original program for mathematics to be grounded only on arithmetic%
+\footnote{Though Hilbert arithmetic resurrects his idea, it simultaneously rejects Hilbert's own
+approach since mathematics is impossible to be founded on a single copy of Peano arithmetic.}.
+
+So, one is to stare at Russell's stigmatization of self-predicativity in order to elucidate it in
+detail and partly to weaken, partly to wave it. The idea consists in the introduction of the
+immediately next hierarchical level in type theory to be complementary to the predicative level. So,
+self-predicativity is explained to be not prohibited only as a granted postulate, but in that way
+forbidding simultaneously measuring of two conjugate quantities in ``classical'' quantum mechanics.
+Consequently, it is fundamentally surmountable after quantum information as if involving for two
+type hierarchical levels to be eventually ``entangled'', demonstrating that by a ``logically''
+modified version of the EPR argument where the physical conservation, e.g., of energy is interpreted
+as the fundamental postulate in set theory (even so fundamental not to be expressly articulated)
+that set as all elements of it and the set as a wholeness is the same. As for classical
+propositional logic, it is reflected, e.g., by Russell's principle of abstraction that any set can
+be equivalently represented by its characteristic property (i.e. a proposition), which all elements
+and only they obey. Another logical reformulation is the identification of ``extensionality'' and
+``intentionality''.
+
+So, and after the ``logical EPR argument'', one accomplishes two ``remote measurements'', now
+tautological transformations about only the elements of the investigated set, ``remotely'',
+separately and simultaneously, to its wholeness, i.e. to its characteristic proposition. In other
+words, the former ``experiment'' is only set-theoretical, and the latter one is logical alone.
+Nonetheless the rule ``set = proposition'' links them unambiguously as if in ``logical
+entanglement'' thus unavoidably involving ``self-predicativity'' in an absolutely rigorous and
+admissible method.
+
+As for the formal and logical calculation, one refers to the well-established principle that both
+set theory and propositional logic share Boolean algebra. So, if both ``remote'' experiments are
+represented in it and the corresponding ``remote'' Boolean variables unambiguously linked, the newly
+introduced self-predicativity is correct insofar it obeys Boolean algebra. So, Russell's type theory
+shares the EPR objection for ``incompleteness'' not less than quantum mechanics after the original
+EPR ``paradox''. Indeed, the incompleteness of Russell's type theory has been known for a long time
+due to properly logical and mathematical reasons.
+
+Meaning that, one realizes Hilbert arithmetic's own contribution as follows. For any set regardless
+of being finite or infinite an unambiguous dual counterpart is introduced, so that they coincide in
+``classical'' set theory (where one means no ``entangled'' or ``curved'' sets) analogically to the
+coincidence of the covariant and contravariant representations in Euclidean geometry being
+inherently ``flat''. As for the Peano arithmetic corresponding to both dual twin sets it is
+idempotently anti-isometric in the flat case thus obeying rigorous complementarity similar to that
+in ``classical'' quantum mechanics before being attacked by the EPR obstruction.
+
+However, if one admits any non-zero entanglement of the two dual copies of the same set (thus as if
+``curved''), a necessary violation of the set-theoretical and logical, i.e. Boolean equivalent of
+Bell's inequalities follows. Their observance/ violation would distinguish their intersection after
+``classical'' set theory (obeying the equivalent of Bell's inequality) from ``entangled sets''
+(violating them) so that one dare allow for two sets to be (possibly) more linked than to be only
+identical. Obviously, a conjecture seeming to be ridiculous and absurd for common sense's prejudice
+shared during Modernity (including by its science), but corresponding to quantum correlations in the
+area of $[2 2; 2$] in Bell's original equations which are sufficient, but not necessary conditions
+for entanglement.
+
+One can visualize that rather strange idea for ``more than identity'' by the concept of a system
+irreducible to its compounds in the particular case of two identical elements so that their system
+is more than the ``sum'' of them. Their unity is more than their sum just for which they constitute
+a system%
+\footnote{For example a family more than a man and a woman together (which can be easily generalized
+for avoiding ``heterosexual chauvinism'').}.
+
+Of course, those illustrations cannot prove the conjecture, which, fortunately, is easily and
+naturally deducible in Hilbert arithmetic in a wide sense where a qubit is the counterpart of each
+unit in Hilbert arithmetic in a narrow sense. Indeed two units in Peano arithmetic cannot be
+immediately ``entangled'', but indirectly, by the mediation of the corresponding qubits, that is
+simply definable after the entanglement of two qubits which is not representable any more by the
+tensor product of the two qubits at issue.
+
+As for the proper terms of Hilbert arithmetic in a narrow sense, one needs an additional axioms for
+example $1 + 1 \geq 2$%
+\footnote{Winking at the idiom ``as simple and clear as 1+1=2'' since it is not ``clear'' any
+more.}. Of course, that additional ``entanglement'' axiom can be expressed by various equivalent (or
+partly equivalent statements).
+
+Summarizing, what is the ``set'' (rather in Hilbert arithmetic/ mathematics, but it can be directly
+translated in the standard mathematics) doubles its elements by their dual counterparts: initially,
+in a ``flat'', or arithmetically anti-isometric way. Then, it can be easily and conservatively
+generalized to arbitrarily ``curved'' (respectively, entangled) qubits equivalent (after their
+representation as Bloch spheres) to pseudo-Rieamanian space of general relativity.
+
+As for the present study's subject, that approach to the concept of ``set'' demonstrates how
+fundamental contemporary physics (general relativity and quantum mechanics) follows immediately from
+Hilbert arithmetic/ mathematics in an unambiguous and necessary logical way, even as corollaries so
+that the simpler and ``flat'' case is yet mathematics, and its ``curved'' generalization is already
+physics. The Cartesian abyss of Modernity, in particular dividing mathematics and physics to be on
+its opposite shores, is now bridged as the ``curving'' of Hilbert arithmetic/ mathematics resulting
+in the two most fundamental and very well confirmed theories of contemporary physics: general
+relativity and quantum mechanics (which implies more or less directly the Standard model as the
+``flat'', ``classical quantum mechanics).
+
+The ``curving'' at issue (now demonstrating its ontomathematical origin) is to be described by
+quantum gravity: a theory inherently prohibited in Modernity since it would violate its taboo
+mathematics (``mind'') and physics (``body'') not to be linked (just what quantum gravitation does):
+so within that abyss, philosophy situates the ``human figure'' due to its monopoly of deciding both
+shores to be connected by a given mathematical model (after which it is heralded to be a ``theory')
+or not; respectively, theology situates ``God'' gifted by the same monopoly, which transfers partly
+to humankind derivatively gifted by free will unlike all the rest entities in the world (being
+expressly postulated in German classical philosophy more or less following Descartes).
+
+So, science (by physics, astronomy, cosmology, and cosmogony) creates the ostensibly scientific myth
+of the Big Bang, and (Christian, for example) religion and theology involve the Bible's ``Genesis''
+which the present study demonstrates to be not less ``scientific'' than the former: after the
+conception of the primordial semantic ``broth'' consistent to John (1:1) and God's ``Word''.
+However, the proper scientific method is ontomathematical, thus substituting both myths, in fact
+originating from humankind's ignorance about the fundamental theorem of the universe showing as the
+world appears from nothing in virtue of the only mathematical (rather ontomathematical) necessity
+thus not needing either the ``Big Bang'' or God's creation. In other words, the world is
+(philosophically, ``Being'') because it cannot but be.
+
+\section{ABOUT THE SET-THEORETICAL DEFINITION OF INFORMATION AND QUANTUM INFORMATION VIA THEIR UNITS
+OF BIT AND QUIBIT}
+
+Claude Shannon introduced the concept of information to be relevant to communication and thus to technique%
+\footnote{The context of a few most influential papers about the definition of information, its
+generalizations, its interpretations as a physical quantity linkable to thermodynamic entropy:
+Bennett (\yc{bennett1982}{1982}); Brillouin (\yc{brillouin1951}{1951}); Chaitin
+(\yc{chaitin1966}{1966}); Hartley (\yc{hartley1928}{1928}); Holevo (\yc{holevo1973}{1973}); Jaynes
+(\yc{jaynes1957}{1957}; \yc{jaynes1957a}{1957a}); Jaynes, E. T. (\yc{jaynes1957a}{1957a});
+Kolmogorov (\yc{kolmogorov1965}{1965}); Kullback, Leibler (\yc{kullback1951}{1951}); Landauer
+(\yc{landauer1961}{1961}); Neumann (\yc{neumann1932}{1932}); Rényi (\yc{renyi1961}{1961});
+Schumacher (\yc{schumacher1995}{1995}); Shannon (\yc{shannon1948}{1948}); Shannon, Weaver
+(\yc{shannon1949}{1949}); Solomonoff (\yc{solomonoff1964}{1964}); Szilard, L.
+(\yc{szilard1929}{1929}); Tsallis (\yc{tsallis1988}{1988}); Wiener (\yc{wiener1948}{1948}); Zurek
+(\yc{zurek1989}{1989}); Wheeler (\yc{wheeler1990}{1990}); etc.}. However, Norbert Wiener generalized
+as a fundamental quantity for the newly introduced by him science of cybernetics shared by all kinds
+of systems whether natural or technical. Its link to the physical quantity of entropy was expressly
+articulated and investigated.
+
+A crucially new stage of realizing information as one of the most fundamental concepts, even as a
+philosophical category has started and now continues after quantum information which generalized
+``classical'' quantum mechanics and was officially recognized by the 2022 Nobel Prize in physics for
+entanglement.
+
+From the viewpoint sketched in the previous section, quantum information is the dual counterpart of
+quantum gravitation%
+\footnote{The holographic principle is absolutely consistent with the advocated viewpoint (even
+being inferrable from the ;atter) since limit ordinals, respectively, the dual qubit Hilbert space
+can be interpreted as the enveloping surface of spacetime: e.g., Bolotin 2024; Giambruno 2025;
+Lengyel (\yc{lengyel2025}{2025}; \yc{lengyel2024}{2024}); Manin, Marcolli 2001). About the
+holographic principle in the present context: Almheiri, Engelhardt, Marolf, Maxfield
+(\yc{almheiri2019}{2019}); Bekenstein (\yc{bekenstein1981}{1981}; \yc{bekenstein1973}{1973}); Bousso
+(\yc{bousso2002}{2002}; \yc{bousso1999}{1999}); Gubser, Klebanov, Polyakov (\yc{gubser1998}{1998});
+Fischler, Susskind (\yc{fischler1998}{1998}); Hartshorn (\yc{hartshorn2026}{2026}); Hawking
+(\yc{hawking1975}{1975}); Hooft (\yc{hooft1993}{1993}); Hubeny, V. E., M. Rangamani, T. Takayanagi
+(\yc{hubeny2007}{2007}); Maldacena, Susskind (\yc{maldacena2013}{2013}); Maldacena
+(\yc{maldacena1998}{1998}); Pastawski, Yoshida, Harlow, Preskill (\yc{pastawski2015}{2015});
+Penington (\yc{penington2020}{2020}); Raamsdonk (\yc{raamsdonk2010}{2010}); Ryu, Takayanagi
+(\yc{ryu2006}{2006}); Susskind (\yc{susskind2016}{2016}; \yc{susskind1995}{1995}); Witten
+(\yc{witten2025}{2025}; \yc{witten1998}{1998}); etc.}, and thus falling in the ``forbidden zone'' of
+the abyss between physics and mathematics, tabooed by Modernity. On the contrary, the heralded
+ontomathematical Postmodernity forces its study to be fundamental and philosophical; particularly as
+for the foundations of mathematics especially insofar it is just ``Hilbert mathematics'', thus
+properly relevant to ontomathematics.
+
+So, and from quantum information as the generalization of ``classical'' quantum mechanics, thus via
+the qubit Hilbert space equivalent to ``Hilbert arithmetic in a wide sense'', information (both
+classical information in Hilbert arithmetic in a narrow sense and quantum information in Hilbert
+arithmetic in a wide sense) enters the foundations of Hilbert mathematics as a rigorous and
+mathematical description of the abyss thoroughly tabooed by Modernity and therefore by the standard
+(Gödel) mathematics: expressly emphasized by the Gödel dichotomy about the relation of arithmetic to
+set theory.
+
+The reformulation of set theory as it is cursorily sketched in the previous section directly
+involves both classical binary (to be ``flat'') and quantum, i.e. ``qubit'' (to be arbitrarily
+``curved'') information (or ``informations'' if one opposes them to each other). So, given both dual
+Peano arithmetics: $\{n_{i}\}_{i=1}^{S=i+1}$ and its idempotent counterpart $\{n_{j}\}_{j=\omega
+}^{S=j-1}$, any pair $\{n_{i}, n_{j}\}_{i=j}$ is obviously a bit of information since the choice of
+either $n_{i}$ or $n_{j}$ excludes the choice of its counterpart (accordingly, either $n_{j}$ or
+$n_{i}$) since they are anti-isometric to each other (which in turn represents the more general
+concept of mathematical ``duality'' or physical ``complementarity''): so, chosen $n_{i}$, it implies
+the ``straight'' function successor, $S= i+ 1$ being contradictory to the ``reverse'' function
+successor, $S= j-1$, consequently excluding, $n_{j}$. In other words, and utilizing the standard
+visualization of a bit by a Turing machine tape sell, one is forced to choice in a mutually
+excluding each other way either ``0'' (conventionally, for the choice of any natural number
+belonging to $\{n_{i}\}_{i=1}^{S=i+1}$) or ``1'' (conventionally, for the choice of any natural
+number belonging to $\{n_{j}\}_{j=\omega }^{S=j-1}$). Therefore any pair $\{n_{i}, n_{j}\}_{i=j}$ is
+isomorphic to a bit of information, and one is able to introduce information as a proper
+mathematical variable if and only if it is measured in the so-defined, i.e. Hilbert-arithmetically
+units of bits), therefore in the very foundations of mathematics, once it is Hilbert mathematics
+obeying Hilbert arithmetic.
+
+Respectively, one introduces the ``curved'' case, i.e. quantum information by the corresponding
+counterparts of $\{n_{i}, n_{j}\}_{i=j}$(belonging to Hilbert arithmetic in a narrow sense): that
+is, $\{Q_{i}, Q_{j}\}_{i=j}$ thus belonging to Hilbert arithmetic in a wide sense: since in the
+former case, about Peano arithmetics, it is impossible to involve ``entanglement'' (at least
+immediately, without referring to their counterparts in Hilbert arithmetic in a wide sense). In
+other, rigorous and mathematical words, $\forall \{Q_{i}, Q_{j}\}_{i=j}: \exists _{1}Q_{ij}\neq 0$
+implies that $Q_{i}, Q_{j}$ are entangled since they satisfy its definition: namely, the system of
+$Q_{i}, Q_{j}$ is impossible to be factorized to a tensor product of $Q_{i}$ and $Q_{j}$ in any way
+just due to the nonzero residuum of $Q_{ij}$.
+
+In particular, if one establishes for any pair $\{Q_{i}, Q_{j}\}_{i=j}$ to violate Bell's
+inequalities, loosely speaking, $Q_{i}, Q_{j}$ to be more linked than $Q_{i}\equiv Q_{j}$ (i.e.,
+they as if to be ``more than identical''), their quantum correlation is a sufficient condition to be
+entangled: experimentally very well established and authorized by the the 2022 Nobel Prize for
+physics thus confirming that our universe's ``real mathematics'' is just Hilbert mathematics rather
+than Gödel mathematics at least in a not only figurative sense in which the physical experiments
+corroborating general relativity proved that our universe's ``real geometry'' is pseudo-Riemannian
+rather than Euclidean.
+
+One can immediately notice that both quantum and classical information (after being already
+understood in (and by means of) the foundations of Hilbert arithmetic/ mathematics) originate from
+mathematical duality or physical complementarity. Even more, the observation that (i.e., vice versa)
+information (both classical and quantum) in turn implies mathematical duality and physical
+complementarity is almost obvious and thus rather trivial. Indeed, given classical information and
+Peano arithmetic, it implies the dual counterpart of Peano arithmetic, and given quantum information
+(thus entanglement), and the one of both qubit Hilbert spaces, it implies analogically its dual
+counterpart.
+
+As for the present study's proper subject reasoning ``creatio ex nihilo'' thoroughly
+ontomathematically and thus only by the mathematical necessity rather than by any mythical ``cause''
+such as the ``Big Bang'' or God's ``Creation'', the introduction of classical and quantum
+information in the foundations of mathematics directly implies the ``creation from nothing'' since
+the existence of the dual counterpart forces that. In the case of Hilbert arithmetic in a narrow
+sense, that is already demonstrated above: as the dual counterpart implies the actual infinity of
+set theory and thus it needs the permanent finite growth of the (conventionally ``straight')
+function successor under the axiom of induction (in turn implying for that growth to be inherently
+and only finite).
+
+One can naturally conjecture that quantum information (until now introduced in the ontomathematical
+framework of Hilbert mathematics) is to be immediately identified with ``dark energy'' (from which
+``dark matter'' follows under the condition for ``mass at rest'')%
+\footnote{Dark matter and dark energy are very well confirmed: Abbott, (\yc{abbott2018}{2018}); Alam
+(\yc{alam2017}{2017}); Blumenthal, Faber, Primack, Rees (\yc{blumenthal1984}{1984}); Clowe
+(\yc{clowe2006}{2006}); Davis, Efstathiou, Frenk, White (\yc{davis1985}{1985}); DESI Collaboration
+(\yc{desicollaboration2025}{2025}); Eisenstein (\yc{eisenstein2005}{2005}); Faber, Gallagher
+(\yc{faber1979}{1979}); Heymans (\yc{heymans2021}{2021}); Hinshaw (\yc{hinshaw2013}{2013}); Komatsu
+(\yc{komatsu2011}{2011}); Perlmutter (\yc{perlmutter1999}{1999}); Planck Collaboration
+(\yc{planckcollaboration2020}{2020}; \yc{planckcollaboration2014}{2014}); Riess
+(\yc{riess1998}{1998}); Rubin, Ford (\yc{rubin1970}{1970}); Rubin, Thonnard, Ford
+(\yc{rubin1980}{1980}); Spergel et al. (\yc{spergel2003}{2003}); Zwicky, F. (\yc{zwicky1937}{1937};
+\yc{zwicky1933}{1933}); etc.} once one projects ontomathematical reality out of Plato's ``cave'' as
+``shadows'' on its ``wall'' for ``people chained'', in fact, by Modernity. So, after restricting to
+that particular physical viewpoint, the direct physical cause (corresponding to the proper
+ontomathematical reason) for ``creatio ex nihilo'' is ``dark energy (and matter)'', i.e. quantum
+information, permanently generating ``light energy (and matter)'' after its decoherence (so, one can
+interpret the approximate ratio of dark energy (and matter) to light ones, about 20:1 as the
+corresponding degree of the universe's decoherence, though purely mathematically the decoherence of
+the universe as its creation from ``nothing'' should be infinite: therefore generating a paradox or
+problem to be resolved in the future.
+
+The proper (in a narrow sense) ``fundamental theorem of the universe'' is a corollary from the
+already proved above generation of new and new natural numbers by itself due to the function
+successor deduced from the GKS threshold in the ``straight'' direction $(H_{d=2} \to H_{d=3})$. The
+same threshold but in its idempotent (conventionally ``reverse'') direction: $(H_{d=3} \to H_{d=2})$
+implies its anti-isometric counterpart: $S: = j-1$ and thus the dual Peano arithmetic:
+$\{n_{j}\}_{j=\omega }^{S=j-1}$. However, insofar Hilbert arithmetic does not allow for neither
+quantum correlations nor entanglement (respectively, any violation of Bell's inequalities) to be
+inferred from it immediately, the complete (or proper in a narrow sense) ``fundamental theorem of
+the universe'' is to be proved as for Hilbert arithmetic in a wide sense though it is an almost
+trivial corollary of the corresponding observation for the Hilbert arithmetic in a narrow sense as
+above.
+
+\section{THE FUNDAMENTAL THEOREM OF THE UNIVERSE}
+
+So, the starting point is the monotonic growth of the (conventionally, ``straight'') function
+successor $S= i+ 1$ already deduced from the equivalence of the axiom of choice (and thus,
+``AC=WOT'') from the ``straight'' transition $H_{d=2} \to H_{d=3}$ through the GKS threshold as for
+Hilbert arithmetic in a narrow sense. Since all consecutive units of Hilbert arithmetic in a narrow
+sense (respectively, those of the ``straight'' Peano arithmetic) are the classes of equivalence of
+all possible values of a qubit (in other words, an ``empty qubit'' in which no value has been yet
+recorded), the former monotonic growth implies the monotonic growth of ``empty qubits''.
+
+In fact, that monotonic growth (above deduced from the GKS threshold) is initially embedded in the
+separable complex Hilbert space (from where it is translated into the qubit Hilbert space) due to
+the equivalence of its (as if ``arithmetic'') vector representation and its (as if ``set
+theoretical'') function representation%
+\footnote{And the GKS theorems are the necessary and sufficient condition for the equivalence of the
+vector and function representations of the separable complex (and thus, qubit as well) Hilbert space
+proved as above as in other papers (Penchev \yc{penchev2025aug4}{2025 August 4}).}.
+
+The next and crucial step is that one ascribes the elementary action of the Planck constant to any
+bit, empty qubit, and recorded qubit (i.e., belonging to a certain, including qubit wave function:
+therefore describing a real physical quantum state); in other words, and speaking loosely, to the
+permanent (for the function successor), but nonetheless always finite (for the axiom of induction)
+counting itself featuring Hilbert arithmetic in both narrow and wide sense. In fact, the ascription
+at issue is postulated (though rather implicitly) in ontomathematics by the identification of the
+proper mathematical Hilbert arithmetic in a wide sense and the qubit Hilbert space of quantum
+information (equivalent to the separable complex Hilbert space of ``classical'' quantum mechanics):
+and it is reasoned and justified by interpreting the Kochen--Specker theorem in a rather
+philosophical manner:
+
+Indeed, any mismatch of Hilbert arithmetic in a wide sense to the separable complex (qubit) Hilbert
+space would imply at least one ``hidden variable'' able to distinguish the former mathematical model
+from the latter physical reality. Furthermore, that fundamental coincidence is initially embedded in
+the concept of Hilbert space due to the granted equivalence of its vector and function
+representations (because of the aforementioned necessary and sufficient condition of the GKS
+theorems). So, only transitively extending the syllogism, the identification of any unit of
+arithmetic counting with the Planck constant is already in advance (though implicitly) by the
+identification of Heisenberg's matrix mechanics and Schrödinger's undulatory mechanics into quantum
+mechanics based on the separable complex (and thus, qubit as well) Hilbert space.
+
+Thus, though the ascription at issue seems to be radically revolutionary, in fact, it has been made
+a long time ago, since the establishment of quantum mechanics, and only articulated expressly by
+ontomathematics. Just this statement implies in the final analysis, i.e. as the starting premise of
+the syllogism proving the fundamental theorem of the universe, the notorious ``creatio ex nihilo''
+instead of the mythical ``Big Bang''. Ontomathematics and Hilbert arithmetic/ mathematics only infer
+all corollaries from that identification of the vector and function representations of Hilbert space
+established since the 20th century's twenties (and expressly and in detail articulated in Neumann's
+``Grundlagen der Quantenmechanics'' published for the first time in 1932), therefore about a century
+ago. The ostensible ``Big Bang'' is inconsistent with quantum mechanics, however, the emphasized
+articulation of that contradiction has been prevented until now by Modernity's taboo for
+investigating the link and smooth transition between mathematical models and reality. So, quantum
+mechanics (in a rather schizophrenic way) de facto violates the taboo, but de jure ostensibly it
+does not do it.
+
+So, the fundamental theorem of the universe can be interpreted as kind of ``psychiatric (or
+psychoanalytic care'' for Modernity for becoming conscious about the Freudian ``repression'
+(sometimes, even ``denial'' or ``suppression'') of quantum mechanics, to which the acceptance the
+Big Bang is the corresponding ``rationalization'': i.e. a pseudo-rational and thus pseudo-scientific
+theory, the real objective of which is to repress the trauma caused by quantum mechanics and the
+corresponding dethronement of ``God'' (in theology) and ``human'' (in philosophy) as the only
+mediators between the ``shores'' of the Cartesian ``abyss''%
+\footnote{Indeed, the conception of the Big Bang appeared a few years later after Schrödinger
+conjectured the identification of his ``undulatory mechanics'' with Heisenberg's ``matrix
+mechanics''.}.
+
+Of course, the aforementioned obstacles do not originate from the syllogism itself (on the contrary,
+purely logically, all of them are almost trivially surmountable), but from the organization of
+cognition in Modernity and then interiorized by the physicists and all scientists during it. Thus,
+one grants for any unit whether being an empty qubit or a ``recorded'' qubit of a wave function
+describing a real quantum state an elementary action determined by the Planck constant. The
+identification of the physical dimension in both cases needs a brief elucidation:
+
+That identification is usual for all physical dimensions. For example, one says: ``Distance (at all,
+i.e. the class of distances) is measured in meters''; and ``A certain distance ` $x$' (i.e., a
+single representative of the former class) is measured to be ` $y$' [meters]''. As for the
+ascription of the Planck constant to be the unit of the physical dimension for both ``empty'' and
+``recorded'' qubits, one adopts the same commonly accepted convention about the units of the
+physical dimensions of all physical quantities, but nonetheless, it is not more than a human
+convention, thus rejectable and replaceable by its negation as any statement being an axiom.
+However, the proof of the fundamental theorem of the universe does not need that negation: even more
+it needs that commonly accepted ``prejudice'' of physics to be granted.
+
+However, why the value of the elementary physical action ascribable to any arithmetical unit of
+counting to be just that of the Planck constant (rather than any other determined value) cannot be
+reasoned or even only suggested and conjectured in the present framework outlined for the
+fundamental theorem of the universe. In other words, its proof refers to the class of all possible
+``Planck constants'' and thus, and only in particular, to ``our Planck constant'' as well.
+
+Obviously, the counting due to the function successor $S= i+ 1$ is postulated to be uniform, even,
+and steady. Its generalization to $S= i+ \mathit{const}$ would not less uniform and thus reducible
+to the former after the convention: ``$\mathit{const}= \mathit{unit}= 1$''. So, the essential
+generalization would be $S= i+ U(i)$ where ``$U(i)$'' would mean a variable unit and resultatively,
+a variable function successor. Since the uniform counting by the function successor is now
+interpreted to be equivalent to the uniform growth of action (as if $S= S_{i}+ h$ where $S$ is
+action, and $h$ is the Planck constant), it can be considered as an arithmetic equivalent (i.e.
+always finite due to the axiom of induction) of the Löwenheim--Skolem countable model of the Noether
+(\yc{noether1918}{1918}) first theorem%
+\footnote{Completely reasoned and justified in another paper (Penchev \yc{penchev2025may7}{2025 May
+7}).}. So, the unit (weather ``1'', ``const'' or ``$U(i)$'') of the function successor after
+reinterpreting it to ``count the Planck constants'' is that energy ascribed to the ``Big Bang''
+(before the discovery of ``dark matter \& energy''): in other words, the total energy of the
+universe under the law of energy conservation after the Big Bang measured in the number of the
+Planck constants per a unit $i$ (i.e. an arithmetic equivalent of Newton's uniform, even-flowing
+time). Of course, that number would be monstrously huge, but nonetheless finite and constant after
+the ``classical Big Bang'' postulating that the full energy of the universe has appeared ``ex
+nihilo'' at the very moment (as if ``$t= 0$'') of the Big Bang after which it is constant under
+energy conservation forever. One can introduce an arithmetic derivative%
+\footnote{Reasoned in complete detail the same paper cited in the previous footnote.} $\frac{\Delta
+S}{\Delta i}=\frac{dS}{di}= E_{U}$ where $E_{U}$ is the total constant energy of the universe after
+energy conservation. Resultatively, two alternative cosmogonic pictures inconsistent to each other
+appear: (1) the classical Big Bang; (2) that after the fundamental theorem of the universe:
+
+(1) The classical Big Bang means the following. Somehow the Big Bang has happened though that
+phenomenon implies a colossal violation of energy conservation since the total energy of the
+universe has been suddenly created from nothing at the very moment (``$t= 0$'') of the Big Bang:
+obviously, a ridiculous statement contradicting both common sense and scientific explanation.
+However, the ``theory'' of the classical Big Bang merely taboos it as a ``singularity'' utilizing
+once again the ``paradox of material implication'' that the statement ``a false premise implies a
+true conclusion'' is true. So, the obviously false premise of the classical Big Bang implies the
+``true'' picture depicted by contemporary physics under energy conservation, but this statement is
+true after the material implication paradox, which is absolutely enough for today's science
+belonging to Modernity and confessing its prejudice about ``creation ex nihilo''
+
+However, one can complement the paradox of material implication by ``quodlibet ex contradictione''
+(i.e., the ``principle of explosion'': that ``explosion of logic'' which the explosion of the Big
+Bang implies). In the given case: the false premise of the classical Big Bang infers the violation
+of energy conservation not less than energy conservation (which would be an unambiguously true
+conclusion only the premise of the Big Bang were true, but it is obviously nonsense needing ``God's
+Creation'' at the Big Beginning, i.e. the very moment of the Big Bang).
+
+(2) So, the fundamental theorem of the universe can be interpreted to exploit the violation of
+energy conservation once the Big Bang premise is established to be nonsense. The theorem at issue
+replaces the classical pair of the Big Bang \& energy conservation after it -- with the newly
+introduced one: no Big Bang \& the permanent violation of energy conservation thus creating the
+universe ``ex nihilo'', more exactly, from the ``massless and energyless'' (i.e. zero energy)
+information, constantly after interpreting arithmetic counting $S= i+ 1$ of the function successor
+to be the physical counting $S= S_{i}+ h$ implying in turn $\frac{\Delta S}{\Delta i}=\frac{dS}{di}=
+E_{U}$.
+
+In a proper mathematical sense, the former and latter cosmogonic pictures are equivalent to each
+other. However, their conclusions about science and human cognition are diametrically opposite: the
+former not only forbids, but taboos any investigation situated to be about whatever within the
+Cartesian abyss, including the notorious ``creatio ex nihilo'' to be ostensibly ``anti-scientific'',
+``pseudo-scientific'', ``quasi-scientific'', etc., stigmatizing it and expelling it out of science.
+On the contrary, the alternative which can be called ``postmodern science'' encourages and promotes
+that research, including the ``fundamental theorem of the universe''.
+
+The latter cosmogonic picture explains the Big Beginning (about 15 billion years ago according to
+contemporary astronomy and cosmology) differently. Actually, the universe as if counts, ticks
+``tick-tock'' permanently just as the physically interpreted function successor needs therefore
+creating time by virtue of that ``tick-tock'': if one takes all time created by that ``tick-tock''
+of the universe it, would be those approximately 15 billion years, which the standard cosmology
+explains otherwise: they are all the period from the Big Beginning until now rather than all the
+time produced by the universe's permanently ``tick-tock'' and only ad hoc imaginarily projected back
+on the mythical Big Beginning.
+
+One can wrongly admit that ``God'' is to be the ultimate cause of that permanent counting of the
+universe: not at all. As after Laplace: ``Je n'avais pas besoin de cette hypothèse-là''. What causes
+that ``tick-tock'' by virtue of an ontomathematical, mathematical and thus proper scientific
+necessity is the the holistic wholeness of the universe due to its definition to be all, and
+consequently, a single one since not being a single one implies not to ``be all'' because there
+would exist something out of that ``all''. Indeed that wholeness at issue reasons the anti-isometric
+dual Peano arithmetic (in both narrow and wide senses) which in turn implies for the ``straight''
+counterparts to ``tick'' after the ``tick-tack'' of the function successor unlimitedly, but forever
+finitely under the axiom of induction.
+
+So, the universe is ``causa sui'' since it causes its own creation of itself in itself, and by
+itself, definitively being all, the single wholeness: that ``Genesis'' needs neither ``God'' nor the
+``Big Bang'', but only ontomathematics and thus being thoroughly within human cognition.
+
+Of course, the contemporary cosmogonic theory is much more sophisticated and complicated than the
+initial one, that of the ``classical'' Big Bang meant above. It would correspond to the general
+counting $S= i+ U(i)$ where furthermore $U(i)$ is subdivided to stages $j$, each of which is
+described by different $U_{j}(i)$. Even more, the discovery of dark matter and dark energy,
+supposedly also evoluting in time, but nonlinearly, makes the cosmogonic theory much more unclear
+and uncertain.
+
+However, whatever the function $U(i)$ would be, the above consideration, though exemplified and
+explicitly related to the ``classical'' Big Bang, clearly distinguishes two polarly opposite
+cosmogonic and philosophical viewpoints: (1) the initial creation by the Big Bang anyway under
+energy conservation valid after it so that each stage of the expansion of the universe obeys the
+universal energy conservation particularly needing external influence for the explanation of dark
+matter and dark energy: which is impossible if the universe is all and a single one; (2) the
+ontomathematical approach embedded in the ``fundamental theorem of the universe'' absolutely
+rejecting the former (for which the essential analogy to adding new and new ``Ptolemaic epicycles''
+for the explanation of the really observed motion of the planets) in favor of allowing violations of
+energy conservation anyway restricted by a more general law of quantum information conservation (to
+which the Copernican gestalt change is a relevant analogy insofar it replaces the postulate that the
+center is Earth with the sun instead of continuing the complication of the initial representation).
+
+The latter approach also admits the really observed cosmogonic evolution to be much more complicated
+and sophisticated but due to radically different reasons: the also created matter and energy
+influence on the process of ``creatio ex nihilo'' in a nonlinear way which necessarily involves
+quantum information and thus entanglement to be projected on the screen of energy conservation as
+hypothetical external interactions (the metaphor by Plato's parable about the ``cave with chained
+people'' is relevant). So, the ``fundamental theorem of the universe'' is only the initial impetus
+for a future quantum information cosmogonic theory of the universe just as the ``Copernican
+revolution'' is to be related to the contemporary much more complicated and sophisticated picture
+about the genesis and evolution of the solar system, but under the crucial difference that the
+universe is postulated to be the single one for ontomathematical cosmogony to be relevant versus the
+huge number of star systems similar to the solar system in the universe.
+
+Following the same Copernican analogy, the contribution of the fundamental theorem of the universe
+is rather philosophical and methodological, in fact ontomathematical since it changes the Gestalt
+and even only it: from the Big Bang cosmogony under energy conservation to that of no Big Bang under
+quantum information conservation. Thus, it claims rather a new and better paradigm than a new and
+better theory. One can refer to the paradox of the heliocentric system: initially, its predictions
+were worse than those of the geocentric system perfected by many enough ``Ptolemaic epicycles''.
+Indeed, the Copernican revolution created not a better theory (in fact it created a worse theory),
+but a better paradigm, in talweg of which theories much more matching reality than geocentric system
+(though counterfactually, the latter could also be perfected by new and new ``Ptolemaic epicycles''
+if all scientists were not abandon the old paradigm) were gradually introduced one after one.
+
+\section{INSTEAD OF CONCLUSION ABOUT HOW THE FUNDAMENTAL THEOREM OF THE UNIVERSE IMPLIES THE “BIG
+BANG” FOR PEOPLE “CHAINED BY MODERNITY TO WATCH SHADOWS ON THE CAVE'S WALL”)}
+
+There exist two alternative approaches for demonstrating that both paradigms generate theories
+matching the existent astronomical observations and computational (including AI) simulations equally
+well: (1) all those to be considered one by one doubled by the two paradigms, and and for each of
+them the coincidence at issue to be displayed; (2) to be proved that the two paradigms are
+empirically indistinguishable due to a kind of relativity more general than that underlying general
+relativity. Utilizing the Copernican analogy once again, the latter approach would mean that any
+observation in either of the heliocentric and geocentric systems can be transformed into the other's
+equivalent due the principle of general relativity implying that any smooth motion represented in an
+arbitrarily accelerated reference frame centered on Earth possesses an exact equivalent in its
+counterpart reference frame centered on the sun and vice versa. So, both paradigms are empirically
+and experimentally indistinguishable under general relativity in the final analysis, and the only
+advantage of the heliocentric system is that it is much more simple and the corresponding
+calculations and explanations seem much more natural for people; furthermore the heliocentric system
+fits to the context of all motions in the Milky way or wherever in the universe, but that context
+can be also equivalently transformed in the geocentric system's concepts and observations at the
+cost of huge complications and sophistications. One can also refer to the paradox of the Copernican
+paradigm's eve and dawn where its corresponding theory and predictions fitted reality worse than
+those after the Ptolemaic one.
+
+Obviously, the former approach needs a huge volume of pages much more than which is acceptable for
+the present paper or in other words, a standalone research. On the contrary, the latter approach is
+ontomathematically more general since it confirms the equivalence in general rather than only to all
+observations and calculations known and made until now: further it is much briefer just any proof to
+the consideration of the all known cases within its scope one by one. Nonetheless, it needs a
+relevant Gestalt change, which is the cost for its small volume and compactness.
+
+Fortunately, the necessary Gestalt change has been already in detail reasoned and justified in other
+papers (e.g., Penchev \yc{penchev2021jun9}{2021 June 9}). Its approach is thoroughly relevant to the
+present context since it investigates how quantum gravitation can be interpreted to be a
+conservative extension of general relativity thus including the latter as a particular case of the
+former in a way following and developing further, but maximally exactly corresponding to Einstein's
+style and talweg of thought. So, his concept of non-inertial reference frame is to be conservatively
+generalized by the concept of discrete reference frame (called also ``quantum'' or ``external''
+reference frame because of considerations in detail in the just cited paper) by introducing
+references frames and corresponding mechanical motions represented relative to those, which are
+neither smooth nor continuous; in other words and speaking loosely, they are transformable into each
+other only by a sudden (accomplished for $t= 0$) ``quantum leap''.
+
+The aforementioned interpretation to be mutually external to each other is crucial for the intended
+above proof. Indeed, any transition ``within a physical closed domain to out of it'' (for example,
+that of the imaginary to real one of Minkowski space through the light barrier) is necessary
+discrete for the infinitesimal values of at least some of the relevant quantities describing that
+transition (as for the transition through the light barrier: time, mass, and energy are
+infinitesimal though they are traditionally interpreted to forbid that transition since
+infinitesimal values of any physical quantities are inadmissible). As for the present context, one
+needs ``reference frames external to the universe'', i.e. rejecting the definition to be the single
+one and thus absolutely closed insofar the corresponding ``Big Bang'' representations involve
+frequently enough ``many universes'', multiverse(s); many worlds, etc. to which our universe is only
+relatively closed and the transition through its ``surface'' would be acceptable as a phase
+transition or discrete leap.
+
+That more general concept of reference frame in order to include discrete motions or phase
+transition is necessary, first of all, in order to be generalized Einstein's principle of general
+covariance (or general relativity) according to which, e.g., gravitation can be equivalently
+represented by the transition between accelerated reference frames (as in his ``elevator''
+Gedankenexperiment%
+\footnote{Einstein 1911; 1907.}). Thus, if one admits that ``thought elevator'' moves discretely (as
+if by quantum leaps, though quite counterfactual to any real elevator), quantum gravitation would
+correspond to the description of mechanical motion of the ``quantum elevator's reference frame''.
+
+So, one needs a principle of relativity more general than that involved by general relativity (which
+can be a little jokingly called, the ``principle of more general relativity'', or seriously enough:
+the ``principle of quantum relativity''). Rigorously formulated, it posits that all physical laws
+obey quantum relativity covariance rather than only general relativity covariance restricting the
+former only to all smooth (i.e. non-discrete reference frames). So, quantum gravitation generalizes
+Einstein's gravitation in order to include all quantum reference frames or all phase transition
+reference frames (including that ``from within the universe to out of the universe'' necessary for
+the present proof).
+
+If one transforms the viewpoint from that of general relativity generalized to quantum gravity in
+the way sketched just above to that of quantum information, the rather surprising observation
+appears to be relevant: from the latter viewpoint of quantum information, quantum gravitation is
+entanglement, at least the same as entanglement in a fundamentally indistinguishable way implied by
+quantum relativity. ``Quantum gravity = entanglement'' is in detail reasoned, justified, even partly
+proved in the afore-cited paper, furthermore it is not necessary for the present proof so that its
+further consideration will be omitted here.
+
+Once, all physical laws obey that ``more general'' or quantum covariance, it implies that any
+empirical or experimental confirmation of the Big Bang paradigm%
+\footnote{Those observational and experimental confirmations are given in: Bennett, et al.
+(\yc{bennett2003}{2003}); Burles, et al. (\yc{burles2001}{2001}); Dicke, Peebles, Roll, Wilkinson
+(\yc{dicke1965}{1965}); Freedman, et al. (\yc{freedman2001}{2001}); Eisenstein, et al.
+(\yc{eisenstein2005}{2005}); Hinshaw, et al. (\yc{hinshaw2013}{2013}); Hubble
+(\yc{hubble1929}{1929}); Mather, et al (\yc{mather1990}{1990}); Penzias, Wilson
+(\yc{penzias1965}{1965}); Perlmutter, et al. (\yc{perlmutter1999}{1999}); Planck Collaboration
+(2020: 2018; 2016; 2014); Riess, et al. (\yc{riess2022}{2022}; \yc{riess2016}{2016};
+\yc{riess1998}{1998}); Smoot, et al (1992); Spergel, et al. (\yc{spergel2003}{2003}); Steigman
+(\yc{steigman2007}{2007}); etc.} can be equivalently represented in the paradigm of the fundamental
+theorem of the universe. The analogy to the equivalence of any evidence of either heliocentric or
+geocentric system under general relativity is only generalized in a conservative way following the
+afore-sketched transition to quantum gravity:
+
+Indeed, general relativity implies that all physical laws have to be equivalent to the choice of
+eider of two reference frames such as that with the center of Earth and that with the center of the
+sun since both are accelerated to each other and thus they fall in the general case of non-inertial
+reference frames in Einstein's theory of gravitation grounded on pseudo-Riemannian space. Quantum
+gravity in turn implies that the analogical exchange between any reference frame: (1) internal and
+(2) external to the universe is equivalent under quantum covariance; or otherwise said, to that
+covariance able to include discrete reference frames rather than those meant by general relativity:
+arbitrarily accelerated to each other and thus only smoothly transformable from each other:
+
+So, the Big Bang paradigm needs many external causes such as the Big Bang itself or other universes
+external to ours and causing the interaction observable as the influence of dark matter and dark
+energy. After involving all those external causes (external to our universe), one keeps energy
+conservation to be universal for physics and science. Modernity's cosmogony and cosmology needing
+the Cartesian abyss outlines just those external causes such as the Big Bang itself. It discovers
+many confirmations however without explicitly and expressly articulating that all of them are
+represented in Modernity's language, in which the equivalent explanations by internal causes are
+prohibited, even tabooed.
+
+On the contrary, ontomathematical Postmodernity removes that ``taboo'' as only a serial human
+conventionality therefore not originating from nature itself and needing not more that the Gestalt
+change from physics (standalone, gapped and opposed to mathematics) to ontomathematics in which
+physics and mathematics are inherently merged smoothly or at least bridged not needing the mediation
+of humans' (or ``God's'') decisions any more. Then, and particularly, under quantum covariance all
+those observations ostensibly confirming the Big Bang cosmogony and cosmology can be equivalently
+represented in the language of the fundamental theorem of the universe so that all those external
+influences are rewritten as already allowed (in ontomathematical Postmodernity) violations of energy
+conservation but nonetheless obeying the more general conservation of quantum information (after
+which, in particular, creatio ex nihilo is usual and able to replace the Big Bang).
+
+Summarizing, what is absolutely sufficient to reject all arguments ostensibly in favor of the ``Big
+Bang and other universes'' is the introduction of quantum invariance, after which each of those
+arguments has an unambiguous counterpart in the language of thoroughly internal causes, i.e. in the
+language of ontomathematical Postmodernity, and the fundamental theorem of the universe in
+particular. Though both paradigms are formally equivalent under quantum invariance at issue, the
+latter is much better just as the Copernican revolution (though formally equivalent to the Ptolemaic
+tradition) provided a language in which all explanations can be much more simplified and natural
+especially to the way of how all humans think.
+
+A series of previous papers (e.g., Penchev \yc{penchev2025aug4}{2025 August 4};
+\yc{penchev2025may7}{2025 May 7}) demonstrate that many of the most difficult contemporary
+mathematical problems (for example, those heralded by CMI to be the Seven Problems of the
+Millennium) can be surprisingly elementary resolved in Hilbert arithmetic/ mathematics at the cost
+only of abandoning Modernity's basic prejudice for mathematics gapped from physics. In other words,
+those problems are not really difficult by themselves, but only after complementing them with a
+thoroughly artificial obstacle conventionally and very strongly restricting which mathematical
+manipulations are admissible (loosely speaking not liking within themself mathematics by itself and
+the world and thus, obeying the standard mathematics the Gödel restrictions).
+
+One can utilize the following visualization. One can build a small model of a ship not too difficult
+in comparison with the same model to be constructed within a bottle in turn needing really virtuous
+skills and many years of patient labor. Analogically, the CMI Millennium problems (and many other
+unresolved though not being included in those seven ones) are not really so difficult if one
+resolves them in Hilbert arithmetic/ mathematics, i.e. not within ``Modernity's bottle'' (which
+symbolizes the framework of standard, i.e. Gödel mathematics) just as one can build a ship model
+rather easily not be artificially hindered by the additional convention for it to be within a
+bottle.
+
+As for the illustration by the comparison of the Copernican and Ptolemaic paradigms, the above
+visualization means that the two ``ship models'' can be the same (or mathematically isomorphic) as
+the covariance of general relativity is able to demonstrate. However, that one built ``within the
+Ptolemaic bottle'' is artificially hindered and thus much more difficult for construction. So, the
+Copernican revolution can be interpreted only to remove the ridiculous obstacle of the ``Ptolemaic
+bottle'' and just the only proper meaning of the notorious Copernican scientific revolution consists
+in replacing the geocentric tradition as an absolutely redundant and hindering human prejudice
+(i.e., a convention).
+
+Analogically, Modernity's bottle is thoroughly harmful for scientific progress and human advance
+nowadays. In particular, the Big Bang paradigm builds a model of reality (though formally equivalent
+under quantum covariance) within its ``bottle''. In other words, the slogan of ontomathematical
+Postmodernity can figuratively be: ``Remove the bottle!'', i.e. ``Remove the ``bottle'' of Modernity
+since it hinders redundantly science and technique exceptionally much!''
+
+\nocite{*}
+\renewcommand{\refname}{\normalfont\normalsize REFERENCES:}
+{\small
+\bibliographystyle{plainnat}
+\bibliography{ssrn-6147368-latex}
+}
+\end{document}
