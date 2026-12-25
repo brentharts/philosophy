@@ -1,0 +1,100 @@
+% SIMPLE EDITION, Part I (level 1). The second primer chapter. Standard textbook physics.
+Take a piece of anything, a crumb of bread or a drop of water, and cut it in half. Cut one of the halves in half. Keep going. Can you go on for ever?
+
+You cannot. \Fact\ After about seventy cuts you are down to a single \term{atom}, and if you cut that, what you have is no longer bread or water. Atoms are the smallest pieces of ordinary stuff. They are very small indeed: line up ten million of them and the row is one millimetre long.
+
+For a long time people thought an atom was a tiny hard ball with nothing inside. It is not. It has parts, and the parts are held together by the forces of the last chapter.
+
+\section{Zooming in}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  % the atom
+  \shade[inner color=accent!45, outer color=white] (0,0) circle (1.7);
+  \draw[densely dashed, accent!60] (0,0) circle (1.7);
+  \fill[protonc!85!black] (0,0) circle (1.3pt);
+  \node[eball] at (-0.75,0.6) {};
+  \node[eball] at (0.85,-0.45) {};
+  \node[font=\small\bfseries] at (0,2.15) {an atom};
+  \node[align=center, anchor=north] at (0,-1.9) {a cloud of electrons,\\ with a speck in the middle};
+  \node[anchor=east] (el) at (-1.9,1.3) {electron};
+  \draw[gray, thin] (el.east) -- (-0.85,0.68);
+  % zoom to the nucleus, then to one proton and one neutron (lines first, so the particles sit on top)
+  \draw[gray, thin] (0.03,0.04) -- (4.92,0.66);
+  \draw[gray, thin] (0.03,-0.04) -- (4.92,-0.66);
+  \draw[gray, thin] (5.91,0.66) -- (9.8,1.68);
+  \draw[gray, thin] (5.91,0) -- (9.8,0.32);
+  \draw[gray, thin] (5.91,0) -- (9.8,-0.32);
+  \draw[gray, thin] (5.91,-0.66) -- (9.8,-1.68);
+  \node[nball=19pt] at (5.25,0.33) {n};
+  \node[pball=19pt] at (5.91,0.33) {p};
+  \node[pball=19pt] at (5.25,-0.33) {p};
+  \node[nball=19pt] at (5.91,-0.33) {n};
+  \node[font=\small\bfseries] at (5.58,2.15) {its nucleus};
+  \node[align=center, anchor=north] at (5.58,-1.9) {protons (p) and neutrons (n),\\ stuck together};
+  \draw[fill=protonc!12, draw=protonc!85!black] (9.8,1.0) circle (0.68);
+  \node[qball] at (9.53,1.2) {u}; \node[qball] at (10.07,1.2) {u}; \node[qball] at (9.8,0.72) {d};
+  \draw[fill=neutronc!14, draw=neutronc!90!black] (9.8,-1.0) circle (0.68);
+  \node[qball] at (9.53,-0.8) {u}; \node[qball] at (10.07,-0.8) {d}; \node[qball] at (9.8,-1.28) {d};
+  \node[font=\small\bfseries] at (10.5,2.15) {three quarks in each};
+  \node[anchor=west, align=left] at (10.65,1.0) {\textbf{proton}\\ up, up, down};
+  \node[anchor=west, align=left] at (10.65,-1.0) {\textbf{neutron}\\ up, down, down};
+\end{tikzpicture}
+\figcap{\centering A helium atom, opened up twice. The drawing is not to scale: the real nucleus is far too small to show.}
+\end{center}
+
+\Fact\ In the middle of every atom is a tiny, heavy lump called the \term{nucleus}. It is made of two kinds of particle packed tightly together.
+\begin{itemize}
+  \item \term{Protons} carry a \emph{plus} electric charge.
+  \item \term{Neutrons} carry no charge at all. That is where the name comes from: they are neutral.
+\end{itemize}
+Around the nucleus are the \term{electrons}. An electron carries a \emph{minus} charge, exactly as big as a proton's plus, and it is nearly two thousand times lighter than a proton. An ordinary atom has the same number of electrons as protons, so the pluses and minuses cancel and the whole atom has no charge.
+
+Older books draw the electrons as little planets going round a sun. That picture is wrong, and it matters for this book. An electron in an atom does not have a path. It is spread around the nucleus like a cloud, and the cloud tells you where the electron is \emph{likely} to be found if you look. We will come back to that strange word ``likely'' in Chapter~\ref{ch:handshake}.
+
+\section{Mostly empty}
+The nucleus holds nearly all of the atom's weight, more than 999 parts in every 1000. But it takes up almost none of the room.
+
+\begin{tryit}{the pea in the stadium}
+Picture the biggest sports stadium you have ever seen, and imagine it is one atom. The cloud of electrons fills the whole stadium, out to the top row of seats. The nucleus is a pea lying on the centre spot.
+
+Nearly all the weight of the stadium is in the pea. Everything else is a thin cloud. So you, the chair you are sitting on, and the Earth under it are almost entirely empty space, held in shape by forces.
+\end{tryit}
+
+\section{All four forces in one atom}
+An atom is a good place to see the forces of Chapter~\ref{ch:forces} at work.
+
+\textbf{Electromagnetism} holds the atom together. The plus charge of the nucleus pulls on the minus charge of the electrons and keeps them close. The same force joins atom to atom, and that is all of chemistry: water, rock, wood and you.
+
+\textbf{The strong force} holds the nucleus together. The protons in a nucleus all carry plus charges, so they push each other apart. The strong force is stronger, and it wins. The neutrons help: they add more strong-force glue without adding any more electric push. That is why nearly every nucleus needs neutrons.
+
+\textbf{The weak force} can change a neutron into a proton, or a proton into a neutron. When it does, the atom becomes a different kind of atom. We will watch it happen in the next chapter.
+
+\textbf{Gravity} does next to nothing inside an atom. It is far too weak. It only begins to matter when you pile up an enormous number of atoms, as in a planet or a star.
+
+\section{What makes gold gold}
+\Fact\ The number of protons decides what kind of atom you have. One proton is hydrogen. Two is helium. Six is carbon, eight is oxygen, twenty-six is iron and seventy-nine is gold. There are about a hundred kinds, and everything you have ever touched is built from them.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  % hydrogen
+  \node[pball=15pt] at (0,0) {p};
+  \node[align=center, anchor=north] at (0,-1.3) {\textbf{hydrogen}\\ 1 proton};
+  % helium
+  \begin{scope}[xshift=4cm]
+    \node[pball=15pt] at (-0.26,0.26) {p}; \node[nball=15pt] at (0.26,0.26) {n};
+    \node[nball=15pt] at (-0.26,-0.26) {n}; \node[pball=15pt] at (0.26,-0.26) {p};
+    \node[align=center, anchor=north] at (0,-1.3) {\textbf{helium}\\ 2 protons, 2 neutrons};
+  \end{scope}
+  % carbon: 12 nucleons, 4 inside and 8 around
+  \begin{scope}[xshift=8.6cm]
+    \foreach \i/\k in {0/pball,1/nball,2/pball,3/nball} \node[\k=15pt] at (45+90*\i:0.37) {};
+    \foreach \i/\k in {0/nball,1/pball,2/nball,3/pball,4/nball,5/pball,6/nball,7/pball} \node[\k=15pt] at (45*\i:0.9) {};
+    \node[align=center, anchor=north] at (0,-1.3) {\textbf{carbon}\\ 6 protons, 6 neutrons};
+  \end{scope}
+  \node[pball=11pt] at (11.6,0.25) {}; \node[anchor=west] at (11.85,0.25) {proton};
+  \node[nball=11pt] at (11.6,-0.25) {}; \node[anchor=west] at (11.85,-0.25) {neutron};
+\end{tikzpicture}
+\figcap{\centering Three nuclei. Count the protons and you know the element.}
+\end{center}
+
+Where did they all come from? \Fact\ The simplest atoms, hydrogen and helium, are nearly as old as the universe. Almost every heavier atom was built later, inside a star, by pressing small nuclei together to make bigger ones. The carbon in your body and the iron in your blood were made that way, long before the Sun was born. That is what Chapter~\ref{ch:particle} means when it says the particles in your hand were once inside a star.

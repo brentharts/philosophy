@@ -1,0 +1,162 @@
+% SIMPLE EDITION, Part I (level 1). The third primer chapter: the particles the book uses, the neutron in
+% detail, and how a neutron star is made (Chapter "Dead Stars That Might Be Thinking" builds on it).
+A play has a list of characters at the front, so that you know who is who when they walk on. This chapter is that list. These are the particles the rest of the book talks about, and there are only six. (The gluon, the W and the Z have already done their part in Chapter~\ref{ch:forces}.)
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \newcommand{\castcard}[3]{%
+    \draw[rounded corners=3pt, draw=accent!45, fill=accent!4] (0,0) rectangle (5.0,1.75);
+    \node[anchor=north west, text width=3.4cm] at (1.3,1.68) {{\small\bfseries #1}\hfill #2\\[1pt] \raggedright #3};}
+  \begin{scope}[yshift=2.0cm]
+    \castcard{Electron}{charge $-1$}{Very light. Electrons make up the outside of every atom.}
+    \node[eball=7pt] at (0.68,0.88) {};
+  \end{scope}
+  \begin{scope}[xshift=5.25cm, yshift=2.0cm]
+    \castcard{Proton}{charge $+1$}{Heavy. In the nucleus. Made of three quarks.}
+    \node[pball=19pt] at (0.68,0.88) {p};
+  \end{scope}
+  \begin{scope}[xshift=10.5cm, yshift=2.0cm]
+    \castcard{Neutron}{charge $0$}{Heavy. In the nucleus. Made of three quarks.}
+    \node[nball=19pt] at (0.68,0.88) {n};
+  \end{scope}
+  \begin{scope}
+    \castcard{Quark}{two kinds}{The \emph{up} and the \emph{down}. Never found alone.}
+    \node[qball] at (0.47,0.88) {u}; \node[qball] at (0.91,0.88) {d};
+  \end{scope}
+  \begin{scope}[xshift=5.25cm]
+    \castcard{Photon}{charge $0$}{A piece of light. No weight at all. Carries the electric force.}
+    \draw[->, thick, accent, decorate, decoration={snake, amplitude=1.6pt, segment length=5pt, post length=3pt}] (0.2,0.88) -- (1.18,0.88);
+  \end{scope}
+  \begin{scope}[xshift=10.5cm]
+    \castcard{Neutrino}{charge $0$}{Almost no weight. Passes through nearly anything.}
+    \draw[->, densely dashed, neutronc!90!black] (0.2,0.88) -- (1.18,0.88);
+    \node[nuball] at (0.55,0.88) {};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering The cast. Charge is counted in units of the proton's charge.}
+\end{center}
+
+\section{The six, one at a time}
+\textbf{The electron.} \Fact\ As far as anyone can tell, an electron has no parts. It is one of the true basic pieces of the world. It is light and easy to move, which is why it is electrons that flow along a wire and electrons that jump when you get a shock from a door handle.
+
+\textbf{The proton and the neutron.} These two are almost twins. Each is nearly two thousand times heavier than an electron. A neutron is a tiny bit heavier than a proton, by about one part in seven hundred. The big difference is the charge: the proton has one, the neutron has none.
+
+\textbf{The quark.} \Fact\ Protons and neutrons do have parts. Each is made of three smaller particles called \term{quarks}, held together by the strong force. The quarks in ordinary matter come in two kinds, with the plain names \emph{up} and \emph{down}. Nobody has ever pulled a quark out to look at it by itself. The strong force will not allow it. Try to drag one out and the force does not fade the way gravity does. It holds on like a rubber band that never snaps.
+
+\textbf{The photon.} Light comes in pieces, and one piece of light is a \term{photon}. It has no charge and no weight, and it always travels at the same speed, the speed of light. When two charged particles push or pull on each other, they do it by passing photons between them. So the photon is both the thing you see by and the messenger of the electric force.
+
+\textbf{The neutrino.} The \term{neutrino} is the shy one. It has no charge and almost no weight, and it does not feel the strong force or the electric force. It feels only the weak force and gravity, so it passes through nearly everything as if nothing were there. Trillions of neutrinos from the Sun go through your body every second, day and night, and you never notice.
+
+\section{A closer look at the neutron}
+One member of the cast has a large part to play later in this book, so here it is again, close up.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  % inside
+  \node[font=\small\bfseries] at (0.6,2.15) {What is inside};
+  \draw[fill=neutronc!14, draw=neutronc!90!black, line width=0.7pt] (0,0) circle (1.25);
+  \node[qball=20pt] (u) at (0,0.55) {u};
+  \node[qball=20pt] (d1) at (-0.55,-0.4) {d};
+  \node[qball=20pt] (d2) at (0.55,-0.4) {d};
+  \draw[accent, thick, decorate, decoration={coil, aspect=0, amplitude=1.3pt, segment length=3pt}] (u) -- (d1);
+  \draw[accent, thick, decorate, decoration={coil, aspect=0, amplitude=1.3pt, segment length=3pt}] (u) -- (d2);
+  \draw[accent, thick, decorate, decoration={coil, aspect=0, amplitude=1.3pt, segment length=3pt}] (d1) -- (d2);
+  \node[anchor=west] (lu) at (1.7,1.2) {one up quark: charge $+\frac{2}{3}$};
+  \draw[gray, thin] (lu.west) -- (u.east);
+  \node[anchor=west] (ld) at (1.7,-0.1) {two down quarks: charge $-\frac{1}{3}$ each};
+  \draw[gray, thin] (ld.west) -- (d2.east);
+  \node[anchor=west] (ls) at (1.7,-1.2) {the strong force holds them in};
+  \draw[gray, thin] (ls.west) -- (0.05,-0.47);
+  \node[anchor=north] at (0,-1.45) {total charge: $0$};
+  % alone
+  \begin{scope}[xshift=9.6cm]
+    \node[font=\small\bfseries] at (1.7,2.15) {What happens to a neutron on its own};
+    \node[nball=24pt] (n) at (-0.6,0) {n};
+    \node[anchor=north] at (-0.6,-0.55) {neutron};
+    \draw[->, thick, accent] (n.east) -- node[above, align=center, text=black] {about\\ 15 minutes} (1.75,0);
+    \node[pball=24pt] (p) at (2.5,0.95) {p};
+    \node[anchor=west] at (3.05,0.95) {a proton};
+    \node[eball=7pt] at (2.5,0) {};
+    \node[anchor=west] at (3.05,0) {an electron};
+    \node[nuball] at (2.5,-0.95) {};
+    \node[anchor=west] at (3.05,-0.95) {a neutrino};
+    \node[anchor=north] at (1.7,-1.45) {the weak force at work};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering A neutron is three quarks whose charges add up to nothing. Left alone, it does not last.}
+\end{center}
+
+\begin{tryit}{add up the quarks}
+An up quark has a charge of two thirds. A down quark has a charge of \emph{minus} one third.
+
+A neutron is one up and two downs: two thirds, take away a third, take away another third. What is left? Nothing. That is why a neutron has no charge.
+
+Now do a proton, which is two ups and one down. You should get exactly one.
+\end{tryit}
+
+\Fact\ A neutron by itself does not last. Take one out of its nucleus and, after about a quarter of an hour, it changes into a proton, and an electron and a neutrino fly away. That is the weak force doing its job: inside the neutron, one down quark has turned into an up quark. The messenger is a W, which lasts for almost no time at all and then becomes the electron and the neutrino. (Strictly, the neutrino that comes out is an \emph{anti}neutrino, the neutrino's mirror twin. The difference will not matter in this book.)
+
+Inside the nucleus of an ordinary atom, a neutron is safe. There the change would cost more energy than it would give back, so it does not happen, and the neutrons in your body have lasted for billions of years.
+
+There is one other place where neutrons are safe, and it is the strangest place in the universe.
+
+\section{A star made of neutrons}
+A star is a tug of war. Gravity pulls all of the star's matter inward. The heat of its fire pushes outward. For millions or billions of years the two are in balance.
+
+\Fact\ Then the fuel runs out. In a star more than about eight times as heavy as the Sun, the fire in the middle goes out quite suddenly, and gravity wins. The centre of the star, a ball as wide as the Earth, falls in on itself in less than one second.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  % 1. the giant star
+  \shade[inner color=guesscolor!35, outer color=guesscolor!8] (0,0) circle (1.7);
+  \draw[guesscolor!60] (0,0) circle (1.7);
+  \draw[fill=neutronc!45, draw=neutronc!90!black] (0,0) circle (0.3);
+  \node[anchor=west] (core) at (0.75,1.95) {the core};
+  \draw[gray, thin] (core.west) -- (0.15,0.2);
+  \node[font=\small\bfseries] at (-0.6,2.4) {1. The fuel runs out};
+  \node[align=center, anchor=north] at (0,-1.9) {a giant star,\\ many times heavier than the Sun};
+  \draw[->, very thick, accent] (2.05,0) -- (3.05,0);
+  % 2. the collapse
+  \begin{scope}[xshift=5.2cm]
+    \draw[densely dashed, neutronc!90!black] (0,0) circle (1.25);
+    \foreach \ang in {0,60,...,300} \draw[->, thick, accent] (\ang:1.22) -- (\ang:0.6);
+    \draw[fill=neutronc!45, draw=neutronc!90!black] (0,0) circle (0.3);
+    \node[font=\small\bfseries] at (0,2.4) {2. Gravity crushes the core};
+    \node[align=center, anchor=north] at (0,-1.9) {electrons are squeezed\\ into protons};
+    \node[pball=13pt] at (-1.5,-3.25) {p};
+    \node at (-1.05,-3.25) {$+$};
+    \node[eball] at (-0.65,-3.25) {};
+    \draw[->, thick, accent] (-0.3,-3.25) -- (0.35,-3.25);
+    \node[nball=13pt] at (0.75,-3.25) {n};
+    \node at (1.2,-3.25) {$+$};
+    \node[nuball] at (1.6,-3.25) {};
+    \node[anchor=north] at (0.05,-3.55) {proton $+$ electron makes neutron $+$ neutrino};
+    \draw[->, very thick, accent] (1.8,0) -- (2.8,0);
+  \end{scope}
+  % 3. the neutron star
+  \begin{scope}[xshift=10.6cm]
+    \node[font=\small\bfseries] at (0,2.4) {3. A neutron star is left};
+    \draw[fill=neutronc!45, draw=neutronc!90!black, line width=0.7pt] (0,0.35) circle (0.55);
+    \draw[|-|] (-0.55,-0.6) -- (0.55,-0.6);
+    \node[anchor=north] at (0,-0.68) {about 20 km};
+    \node[align=center, anchor=north] at (0,-1.9) {more matter than the Sun,\\ in a ball the size of a city};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering How a neutron star is made. The three pictures are not to the same scale: the core in the first is already as wide as the Earth.}
+\end{center}
+
+As the centre falls in, the atoms in it are crushed. The electrons are forced into the nuclei, and there the weak force joins each electron to a proton and makes a neutron. In a moment, a ball of ordinary matter becomes a ball of almost nothing but neutrons. The neutrinos rush out, the outer layers of the star are blown off into space in an explosion called a \term{supernova}, and what is left behind is a \term{neutron star}.
+
+\Fact\ A neutron star has more matter in it than the Sun, pressed into a ball about twenty kilometres across. You could fit it inside a big city. It holds about a thousand million million million million million million million million million neutrons: a 1 with 57 zeros. A teaspoon of it would weigh a few billion tonnes.
+
+All four forces had a hand in making it.
+\begin{itemize}
+  \item \textbf{Gravity} did the crushing, and gravity holds the neutron star together. Pile up enough matter, and the weakest force beats all the others.
+  \item \textbf{Electromagnetism} lost. It is what keeps ordinary atoms puffed up and mostly empty, and gravity overwhelmed it.
+  \item \textbf{The weak force} turned the protons and electrons into neutrons.
+  \item \textbf{The strong force} helps to stop the fall. Neutrons pushed too close together push back, and there is also a rule of quantum theory that no two neutrons may be squeezed into the very same state. Between them, they hold the star up.
+\end{itemize}
+
+So a neutron star is like one enormous atomic nucleus, twenty kilometres wide, held together by gravity. If the dead star is heavier still, about three times the Sun or more, not even the neutrons can hold, and it becomes a \term{black hole}.
+
+Keep the neutron star in mind. In Chapter~\ref{ch:stars} we will open one up and look inside, and ask a very odd question about it.

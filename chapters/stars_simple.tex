@@ -9,9 +9,46 @@ Chapter~\ref{ch:minds} gave the waiting time for a single proton in two places a
 \Fact\ The way to a quick reduction is to move a lot of mass, all together, and the denser the better. The densest thing in the universe that is not a black hole is a \term{neutron star}.
 
 \section{Dead stars}
-A neutron star is what is left when a big star burns out and collapses. It has more mass than the Sun, squeezed into a ball about twenty kilometres across. A teaspoon of it would weigh as much as a mountain. It is, in the plainest sense, a dead star: its fires are out.
+A neutron star is what is left when a big star burns out and collapses. Chapter~\ref{ch:cast} showed how one is made. It has more mass than the Sun, squeezed into a ball about twenty kilometres across. A teaspoon of it would weigh as much as a mountain. It is, in the plainest sense, a dead star: its fires are out.
 
 \Fact\ Its inside is far from dull, though. Once the star has cooled, its interior becomes a \term{superfluid}, a liquid that flows with no friction whatever. A spinning superfluid cannot turn the way a cup of tea does. It can only carry its spin in a forest of tiny whirlpools called \term{vortices}, each exactly the same strength. A neutron star that turns once a second has about $10^{17}$ of them, a hundred thousand million million. The vortices snag on the star's crust. As the star slowly loses its spin, they creep outward, hopping from one snag to the next. Now and then a great many let go at once, and astronomers see the star suddenly spin a little faster. They call that a \term{glitch}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84, font=\footnotesize, >={Stealth}]
+  % the two radio beams, along the magnetic axis (tilted from the spin axis)
+  \fill[guesscolor!22] (57:2.15) -- (51:3.6) -- (69:3.6) -- (63:2.15) -- cycle;
+  \fill[guesscolor!22] (237:2.15) -- (231:3.6) -- (249:3.6) -- (243:2.15) -- cycle;
+  % crust, superfluid, vortices, centre
+  \fill[neutronc!55] (0,0) circle (2.2);
+  \fill[accent!7] (0,0) circle (1.92);
+  \begin{scope}
+    \clip (0,0) circle (1.92);
+    \foreach \x in {-1.8,-1.6,...,1.81} \draw[accent!70, line width=0.5pt] (\x,-2) -- (\x,2);
+  \end{scope}
+  \draw[densely dashed] (0,-2.75) -- (0,2.2);
+  \draw[fill=accent!22, draw=accent!70, densely dashed] (0,0) circle (0.7);
+  \node[font=\normalsize\bfseries, text=accent] at (0,0) {?};
+  \draw[neutronc!60!black, line width=0.6pt] (0,0) circle (2.2);
+  % spin axis (its dashed part is drawn above, under the centre)
+  \draw[->] (0,2.2) -- (0,3.3);
+  \draw[->, thick] (-0.38,2.78) arc (180:510:0.38 and 0.12);
+  % labels
+  \node[anchor=east] at (-0.5,3.15) {the star spins about this line};
+  \node[anchor=west, align=left] (b) at (2.55,2.85) {a beam of radio waves};
+  \draw[gray, thin] (b.west) -- (60:3.1);
+  \node[anchor=west, align=left] (c) at (3.3,1.45) {\textbf{crust}: solid, about 1 km thick};
+  \draw[gray, thin] (c.west) -- (25:2.06);
+  \node[anchor=west, align=left] (f) at (3.3,0.35) {\textbf{superfluid}: neutrons that flow\\ with no friction};
+  \draw[gray, thin] (f.west) -- (1.5,0.35);
+  \node[anchor=west, align=left] (v) at (3.3,-0.9) {\textbf{vortices}: thin whirlpools, all lined up\\ with the spin (really $10^{17}$ of them)};
+  \draw[gray, thin] (v.west) -- (1.4,-0.9);
+  \node[anchor=east, align=right] (k) at (-3.3,0.3) {\textbf{the centre}: nobody knows\\ what matter does here};
+  \draw[gray, thin] (k.east) -- (-0.6,0.15);
+  \draw[|-|] (-2.2,-3.75) -- (2.2,-3.75);
+  \node[anchor=north] at (0,-3.83) {about 20 km};
+\end{tikzpicture}
+\figcap{\centering A neutron star cut open. The crust is drawn a little thicker than it is, and the vortices far fewer.}
+\end{center}
 
 So a dead star contains a vast, ordered array of identical things, moving in tiny steps, at enormous density. That is exactly the kind of place where Penrose's rule should bite.
 

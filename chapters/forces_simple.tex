@@ -1,0 +1,208 @@
+% SIMPLE EDITION, Part I (level 1). The first of three primer chapters (forces, atom, cast) that give the reader
+% the textbook physics the rest of the book leans on. Everything here is standard; nothing is the author's own.
+Before this book tries any new ideas, it needs a few old ones. This chapter and the next two are the plain, textbook part: what pushes and pulls, what things are made of, and the names of the small pieces. Nearly every line in them is a \Fact. If you know it all already, skip to Chapter~\ref{ch:particle}.
+
+Start with a question. How many different kinds of push and pull are there in the whole universe?
+
+It feels like there must be thousands. A kick, a magnet, the wind, a rubber band, the bite of a dog. But when scientists traced every one of them back to its root, they found only four. They are called the \term{four forces of nature}.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \newcommand{\forcepanel}[2]{%
+    \draw[rounded corners=3pt, draw=accent!45, fill=accent!4] (-1.8,-1.35) rectangle (1.8,1.45);
+    \node[font=\small\bfseries, text=accent, text height=1.6ex, text depth=0.5ex] at (0,1.8) {#1};
+    \node[align=center, anchor=north] at (0,-1.5) {#2};}
+  % 1. gravity
+  \begin{scope}
+    \forcepanel{Gravity}{pulls everything\\ toward everything}
+    \draw[fill=accent!30, draw=accent!70] (-0.75,0.2) circle (0.55);
+    \draw[fill=neutronc!30, draw=neutronc!90!black] (1.1,0.2) circle (0.2);
+    \draw[->, thick, accent] (-0.12,0.2) -- (0.33,0.2);
+    \draw[->, thick, accent] (0.82,0.2) -- (0.45,0.2);
+    \node at (-0.75,-0.65) {Earth};
+    \node at (1.1,-0.65) {Moon};
+  \end{scope}
+  % 2. electromagnetism
+  \begin{scope}[xshift=3.95cm]
+    \forcepanel{Electromagnetism}{pulls or pushes anything\\ with an electric charge}
+    \node[pball] (a) at (-1.0,0.85) {$+$};
+    \node[eball=13pt, text=white, font=\scriptsize\bfseries] (b) at (1.0,0.85) {$-$};
+    \draw[->, thick, accent] (a.east) -- ++(0.5,0);
+    \draw[->, thick, accent] (b.west) -- ++(-0.5,0);
+    \node at (0,0.4) {opposites pull together};
+    \node[pball] (c) at (-0.3,-0.4) {$+$};
+    \node[pball] (d) at (0.3,-0.4) {$+$};
+    \draw[->, thick, accent] (c.west) -- ++(-0.55,0);
+    \draw[->, thick, accent] (d.east) -- ++(0.55,0);
+    \node at (0,-0.9) {likes push apart};
+  \end{scope}
+  % 3. the strong force
+  \begin{scope}[xshift=7.9cm]
+    \forcepanel{The strong force}{holds the middle of\\ every atom together}
+    \foreach \ang in {45,135,225,315} \draw[->, thick, accent] (\ang:1.05) ++(0,0.15) -- ++(\ang+180:0.42);
+    \node[pball=15pt] at (-0.26,0.41) {p};
+    \node[nball=15pt] at (0.26,0.41) {n};
+    \node[nball=15pt] at (-0.26,-0.11) {n};
+    \node[pball=15pt] at (0.26,-0.11) {p};
+    \node at (0,-1.05) {a nucleus};
+  \end{scope}
+  % 4. the weak force
+  \begin{scope}[xshift=11.85cm]
+    \forcepanel{The weak force}{changes one kind of\\ particle into another}
+    \node[nball=15pt] (n) at (-1.1,0.1) {n};
+    \draw[->, thick, accent] (n.east) -- (-0.4,0.1);
+    \node[pball=15pt] at (-0.05,0.85) {p};
+    \node[anchor=west] at (0.2,0.85) {proton};
+    \node[eball] at (-0.05,0.1) {};
+    \node[anchor=west] at (0.2,0.1) {electron};
+    \node[nuball] at (-0.05,-0.65) {};
+    \node[anchor=west] at (0.2,-0.65) {neutrino};
+    \node at (-1.1,-0.4) {neutron};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering The four forces. Every push and pull there is comes from one of these.}
+\end{center}
+
+\section{Gravity}
+\term{Gravity} is the one you have known all your life. It pulls every thing toward every other thing. It holds you on the ground, the Moon around the Earth, and the Earth around the Sun. It never pushes. It only pulls. And it reaches as far as you like, growing fainter with distance but never stopping.
+
+Here is the surprise. Gravity is by far the \emph{weakest} of the four. It only seems strong because the Earth is so big, and because gravity always adds up and never cancels.
+
+\begin{tryit}{a magnet against a planet}
+Put a paperclip on the table. The whole Earth, all six thousand million million million tonnes of it, is pulling that paperclip down. Now hold a small fridge magnet just above it. The paperclip jumps up.
+
+A magnet the size of a coin has just beaten a planet. That is how weak gravity is.
+\end{tryit}
+
+\section{Electromagnetism}
+The magnet won with the second force. It has a long name, \term{electromagnetism}, because electricity and magnetism turned out to be two faces of one thing.
+
+This force acts on anything that has an \term{electric charge}. Charge comes in two kinds, called \emph{plus} and \emph{minus}. Opposite charges pull together. Charges of the same kind push apart. Because it can push as well as pull, the pluses and minuses in ordinary things nearly cancel, and that is the only reason you do not feel it tugging at you all day long.
+
+You meet this force far more often than you think. It holds every atom together. It is why a table is hard and why your hand does not pass through it. It is every spark, every muscle, every thought in your brain. And \term{light} is made of it: light is a ripple in the electric and magnetic force, travelling through space.
+
+How much stronger than gravity is it? Take two of the tiny particles called protons, which we will meet in the next chapter. The electric push between them is stronger than the pull of gravity between them by 1,000,000,000,000,000,000,000,000,000,000,000,000 times. That is a 1 with thirty-six zeros.
+
+\section{The strong force}
+The third force was not found until the twentieth century, because it works only across the tiniest distances, deep in the middle of an atom. It is called the \term{strong force}, and it is well named. At those distances it is about a hundred times stronger than electromagnetism.
+
+Its job is to be glue. The middle of an atom is packed with particles that all carry a plus charge, so they push each other apart, hard. Without something stronger to hold them, every atom except the simplest would fly to pieces. The strong force holds them.
+
+But its reach is tiny. Move two particles apart by only a few times their own width and the strong force between them is gone. That is why you never feel it, even though it is holding together every atom of your body right now.
+
+\section{The weak force}
+The last one is the oddest. The \term{weak force} is not much of a push or a pull. It is the force that lets one kind of particle \emph{change into another}. Its reach is even shorter than the strong force's.
+
+You might think a force like that hardly matters. It is the reason the Sun shines. The Sun's fire begins with one particle changing into another, and only the weak force can do that. It is a slow and reluctant force, which is lucky for us, because it means the Sun burns its fuel over billions of years and not all at once.
+
+\section{The messengers}
+How does a force get from one particle to another? \Fact\ Three of the four forces work by particles tossing other particles back and forth, like two skaters throwing a ball. Each force has its own messengers. Here is what makes the weak force so different: its messengers are \emph{heavy}.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \newcommand{\msgpanel}[3]{%
+    \draw[rounded corners=3pt, draw=accent!45, fill=accent!4] (0,0) rectangle (3.7,1.9);
+    \node[font=\small\bfseries, text=accent, text height=1.6ex, text depth=0.5ex] at (1.85,2.2) {#1};
+    \node[anchor=north, text height=1.6ex, text depth=0.5ex] at (1.85,-0.05) {#2};
+    \node[anchor=north, font=\footnotesize\bfseries, text height=1.6ex, text depth=0.5ex] at (1.85,-0.5) {#3};}
+  \tikzset{msgwave/.style={->, thick, accent, decorate, decoration={snake, amplitude=2pt, segment length=7pt, post length=4pt}}}
+  \begin{scope}
+    \msgpanel{Electromagnetism}{the photon}{no mass}
+    \draw[msgwave] (0.6,0.95) -- (3.1,0.95);
+  \end{scope}
+  \begin{scope}[xshift=4.0cm]
+    \msgpanel{The strong force}{the gluon}{no mass}
+    \draw[->, thick, accent, decorate, decoration={coil, aspect=0.6, amplitude=3pt, segment length=5pt, post length=5pt}] (0.6,0.95) -- (3.1,0.95);
+  \end{scope}
+  \begin{scope}[xshift=8.0cm]
+    \msgpanel{The weak force}{the W and the Z}{very heavy}
+    \node[circle, draw=guesscolor, fill=guesscolor!18, line width=0.8pt, inner sep=0pt, minimum size=1.25cm, font=\large\bfseries, text=guesscolor] at (1.05,0.95) {W};
+    \node[circle, draw=guesscolor, fill=guesscolor!18, line width=0.8pt, inner sep=0pt, minimum size=1.4cm, font=\large\bfseries, text=guesscolor] at (2.6,0.95) {Z};
+  \end{scope}
+  \begin{scope}[xshift=12.0cm]
+    \msgpanel{Gravity}{the graviton?}{never seen}
+    \node[font=\Large\bfseries, text=neutronc!60!black] at (1.85,0.95) {?};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering The messengers of the forces. Only the weak force has heavy ones.}
+\end{center}
+
+The messenger of electromagnetism is the particle of light, the \term{photon}. The messengers of the strong force are called \term{gluons}, because they are the glue. Neither has any \term{mass}. (Mass is how much stuff there is in a thing. It is what a scale is really measuring when it tells you your weight.)
+
+The weak force is carried by the \term{W} and \term{Z} particles, and they are giants. A W has the mass of about 86 protons and a Z of about 97. One of these tiny messengers is heavier than a whole atom of iron.
+
+That mass explains the two odd things about the weak force. It is why the \emph{reach} is so short: a messenger that heavy can be borrowed only for an instant, and in that instant it gets almost nowhere, less than a hundredth of the way across a proton. And it is why the force is \emph{weak}: such heavy messengers are very rarely sent. A photon has no mass to hold it back, so electromagnetism reaches right across the universe.
+
+(The gluon has no mass either, so why does the strong force not reach for ever? Because gluons pull on each other as well as on quarks. They tie themselves up in knots, and hardly any of the force leaks out.)
+
+\section{The four, side by side}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\bfseries}l l l l@{}}
+\toprule
+ & \textbf{What it acts on} & \textbf{How far it reaches} & \textbf{What it does for us}\\
+\midrule
+Gravity & everything & without limit & holds planets and stars together\\
+Electromagnetism & electric charge & without limit & holds atoms together; makes light\\
+Strong force & quarks, protons, neutrons & the width of a nucleus & holds the nucleus together\\
+Weak force & nearly every particle & less than a proton's width & changes particles; lights the Sun\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The odd one out}
+This book will keep coming back to one more fact. Three of the four forces, electromagnetism, the strong force and the weak force, are described by one kind of theory, called \term{quantum theory}. It is the theory of the very small, and it has passed every test so far. In it, forces are carried by messengers.
+
+Gravity is different. Our best account of it is Albert Einstein's, and it does not talk about messengers at all. It says that gravity is the \emph{shape} of space and time: anything with mass bends them, and everything else follows the bends. Einstein's theory has passed every test too.
+
+\section{Why things fall: it is mostly time}
+When people hear that gravity bends space and time, they usually picture the space part: a bowling ball making a dent in a rubber sheet. But that is not what pulls you down. \Fact\ \textbf{What we feel as the pull of gravity comes almost entirely from the bending of time.}
+
+Here is what bent time means. A clock near the ground ticks a little more slowly than a clock higher up. It is not a broken clock. Time itself runs slower down there. Your feet are getting older more slowly than your head.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  % left: clocks at three heights
+  \node[font=\small\bfseries] at (1.9,4.0) {Time runs slower lower down};
+  \fill[accent!25] (-0.4,-0.35) rectangle (4.2,0);
+  \draw[accent!70, thick] (-0.4,0) -- (4.2,0);
+  \node at (1.9,-0.18) {the ground};
+  \draw[neutronc!80!black, line width=2pt] (0.6,0) -- (0.6,3.5);
+  \foreach \y/\ang/\lab in {0.55/60/{slowest},1.75/20/{a little faster},2.95/-20/{faster still}} {
+    \begin{scope}[shift={(0.6,\y)}]
+      \fill[accent!30] (0,0) -- (90:0.42) arc (90:\ang:0.42) -- cycle;
+      \draw[fill=white, fill opacity=0, draw=accent, line width=0.9pt] (0,0) circle (0.42);
+      \foreach \t in {0,30,...,330} \draw[accent, thin] (\t:0.36) -- (\t:0.42);
+      \draw[accent, line width=1pt] (0,0) -- (\ang:0.33);
+      \fill[accent] (0,0) circle (1pt);
+      \node[anchor=west] at (0.6,0) {\lab};
+    \end{scope}}
+  % right: the apple's path through time
+  \begin{scope}[xshift=6.6cm]
+    \node[font=\small\bfseries] at (3.3,4.0) {So a path through time bends down};
+    \shade[bottom color=accent!30, top color=white] (0,0) rectangle (6.4,3.5);
+    \draw[->] (0,0) -- (6.7,0);
+    \draw[->] (0,0) -- (0,3.65);
+    \node[anchor=north] at (3.3,-0.08) {time};
+    \node[rotate=90, anchor=south] at (-0.08,1.75) {height};
+    \draw[densely dashed, neutronc!70!black, thick] (0,3.0) -- (6.3,3.0);
+    \node[anchor=south east] at (6.35,3.02) {if there were no gravity};
+    \draw[very thick, guesscolor, domain=0:5.35, samples=40] plot (\x,{3.0-0.0995*\x*\x});
+    \foreach \x in {0,1.8,3.6,5.2} \fill[guesscolor] (\x,{3.0-0.0995*\x*\x}) circle (3pt);
+    \node[anchor=east, align=right, text=guesscolor] at (3.2,1.45) {an apple\\ let go};
+    \node[anchor=west] at (0.15,0.3) {time runs slower down here};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering Left: three clocks started together (the difference is hugely exaggerated). Right: an apple drifts toward slower time.}
+\end{center}
+
+Why would that make an apple fall? Think of a toy car rolling along a pavement, with its right-hand wheels running onto the grass. The wheels on the grass go slower, so the car turns, all by itself, \emph{toward the slow side}. Nothing pulled it. Everything in the world is rolling forward through time, even an apple that is sitting still. The side nearer the ground goes through time a little slower, so the apple's path bends that way: down. That bending is what we call falling. (The car is only a picture, but the turn toward slower time is real.)
+
+And when you stand on the floor, you are not falling because the floor is in the way. The push you feel under your feet is the floor, holding you off the path that time would have you take.
+
+Space is bent too. So why does it count for so little? Because you hardly move through space at all. In one second you travel a whole second through time, and light would cross 300,000 kilometres in that second. Next to that, a walk, a falling apple, or even the Earth racing around the Sun is almost standing still. So you feel nearly all of the bending of time and next to none of the bending of space. Only something that moves as fast as light feels both of them equally. Chapter~\ref{ch:clocks} shows how to work out the pull from the clocks.
+
+How big is the difference between the clocks? Tiny. Raise a clock by one metre and it gains one second in about 300 million years. That small a slope in time is enough to hold you to the Earth.
+
+\section{Two theories that do not fit}
+So we have two excellent theories, and nobody has managed to join them into one. \Idea\ Most physicists think that joining them will mean learning what space and time are really made of. That gap, between the quantum theory of three forces and the geometry of the fourth, is where a great deal of this book lives.
