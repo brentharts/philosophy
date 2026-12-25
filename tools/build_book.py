@@ -14,6 +14,7 @@ files no longer build as standalone documents.
     tools/build_book.py --alt           # build book/book_alt.pdf, the concise edition (chapters/*_alt.tex sources)
     tools/build_book.py --tiny          # build book/book_tiny.pdf, the tiny edition (chapters/*_tiny.tex sources; no figures or tables)
     tools/build_book.py --micro         # build book/book_micro.pdf, the micro edition (chapters/*_micro.tex sources; at most 100 pages)
+    tools/build_book.py --penchev       # build book/book_penchev.pdf, the simple edition with the Penchev chapters
     tools/build_book.py --simple        # build book/book_simple.pdf, the simple edition (chapters/*_simple.tex sources; about 60 pages, for all ages)
 """
 import argparse
@@ -28,6 +29,7 @@ BOOK_TEX = "book.tex"
 TINY_TEX = "book_tiny.tex"
 MICRO_TEX = "book_micro.tex"
 SIMPLE_TEX = "book_simple.tex"
+PENCHEV_TEX = "book_penchev.tex"
 ALT_TEX = "book_alt.tex"
 ENGINE_FLAGS = {"pdflatex": "-pdf", "xelatex": "-xelatex", "lualatex": "-lualatex"}
 
@@ -39,6 +41,8 @@ def main() -> int:
                     help="build the tiny edition, book/book_tiny.tex (chapters/*_tiny.tex sources)")
     ap.add_argument("--simple", action="store_true",
                     help="build the simple edition, book/book_simple.tex (chapters/*_simple.tex sources)")
+    ap.add_argument("--penchev", action="store_true",
+                    help="build the Penchev edition, book/book_penchev.tex (the simple edition plus chapters/*_penchev.tex)")
     ap.add_argument("--micro", action="store_true",
                     help="build the micro edition, book/book_micro.tex (chapters/*_micro.tex sources)")
     ap.add_argument("--alt", action="store_true",
@@ -62,7 +66,7 @@ def main() -> int:
         cmd += ["-interaction=nonstopmode", "-file-line-error", "-halt-on-error"]
         if args.force:
             cmd.append("-g")
-    book_tex = ALT_TEX if args.alt else TINY_TEX if args.tiny else MICRO_TEX if args.micro else SIMPLE_TEX if args.simple else BOOK_TEX
+    book_tex = ALT_TEX if args.alt else TINY_TEX if args.tiny else MICRO_TEX if args.micro else SIMPLE_TEX if args.simple else PENCHEV_TEX if args.penchev else BOOK_TEX
     cmd.append(book_tex)
 
     start = time.monotonic()
