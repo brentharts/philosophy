@@ -1,0 +1,284 @@
+% The Hidden State, PENCHEV EDITION. Build with: make book_penchev (or python3 tools/build_book.py --penchev)
+% A fork of the simple edition (book_simple.tex) that brings in God, through the two papers of Vasil Penchev
+% ported in Vasil_Penchev/. It reuses the chapters/*_simple.tex sources unchanged and adds chapters/*_penchev.tex:
+%   word_penchev     Part I,   new chapter  "In the Beginning Was the Word"
+%   counts_penchev   Part II,  new chapter  "A Universe That Counts Itself"
+%   letters_penchev  Part III, new chapter  "Alpha, Omega and Four Letters"
+%   ledger_penchev   Part III, new sections at the end of "One Ledger"
+%   glossary_penchev, sources_penchev       back matter additions
+% Penchev is quoted verbatim in the penchev environment; tools/check_penchev_quotes.py checks every quotation
+% against the ports. The bibliography (book/references_penchev.tex) is written by tools/micro_refs.py penchev.
+% ---- what follows is the simple edition's own header ----
+% The Hidden State, SIMPLE EDITION.
+% Built from the chapters/*_simple.tex sources. This edition is not a fork of another one: it is written from
+% the author's sketch (Book_Simple.tex) and the micro edition, for readers of all ages, in three levels.
+%   Part I   (level 1): readers starting in elementary school can keep up. No equations.
+%   Part II  (level 2): high-school readers can keep up. Arithmetic, a little algebra, a few formulas in words.
+%   Part III (level 3): the advanced reader. The statements as the longer editions make them.
+% About sixty pages at most. The tags are the sketch's: [FACT], [IDEA], [GUESS] (the [E], [C], [F] of the other
+% editions). The bibliography (book/references_simple.tex) is written by tools/micro_refs.py simple.
+\input{preamble}
+
+% ---- simple edition only ---------------------------------------------------
+\geometry{left=1in,right=1in,top=0.95in,bottom=0.9in,headheight=15pt,headsep=16pt}
+\setlength{\headwidth}{\textwidth}% the header rule is as wide as the text
+\usepackage{microtype,etoolbox}
+\AtBeginEnvironment{quote}{\small}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
+\AtBeginDocument{\abovedisplayskip=6pt plus 2pt minus 3pt\belowdisplayskip=6pt plus 2pt minus 3pt}
+\usetikzlibrary{positioning,decorations.pathmorphing}
+\usepackage{array}
+\definecolor{factcolor}{RGB}{22, 101, 52}
+\definecolor{ideacolor}{RGB}{30, 64, 175}
+\definecolor{guesscolor}{RGB}{154, 52, 18}
+\definecolor{accent}{RGB}{15, 76, 129}
+\newcommand{\Fact}{\textcolor{factcolor}{\textbf{[FACT]}}}
+\newcommand{\Idea}{\textcolor{ideacolor}{\textbf{[IDEA]}}}
+\newcommand{\Guess}{\textcolor{guesscolor}{\textbf{[GUESS]}}}
+\newcommand{\term}[1]{\textbf{#1}}
+% Particles in the figures: pball a proton, nball a neutron, eball an electron, qball a quark, nuball a neutrino.
+% Protons and neutrons differ in colour and are also lettered (p, n), so no figure leans on colour alone.
+\definecolor{protonc}{RGB}{190, 84, 40}
+\definecolor{neutronc}{RGB}{120, 125, 135}
+\tikzset{
+  pball/.style={circle, draw=protonc!85!black, fill=protonc!28, line width=0.5pt, inner sep=0pt, minimum size=#1, font=\scriptsize\bfseries, text=protonc!55!black},
+  pball/.default=13pt,
+  nball/.style={circle, draw=neutronc!90!black, fill=neutronc!30, line width=0.5pt, inner sep=0pt, minimum size=#1, font=\scriptsize\bfseries, text=neutronc!45!black},
+  nball/.default=13pt,
+  eball/.style={circle, fill=accent, inner sep=0pt, minimum size=#1},
+  eball/.default=5pt,
+  qball/.style={circle, draw=accent!80, fill=white, line width=0.5pt, inner sep=0pt, minimum size=#1, font=\scriptsize\bfseries, text=accent},
+  qball/.default=13pt,
+  nuball/.style={circle, draw=neutronc!90!black, fill=white, line width=0.5pt, inner sep=0pt, minimum size=4pt}}
+
+% Boxes. tryit: something to do with your hands. trymath: a short piece of arithmetic. saying: one thing people
+% say, its precise version, and whether it survives (the California passages of the other editions).
+\newsavebox{\simplebox}
+\newenvironment{simpleboxed}[2]{\par\medskip\noindent\setlength{\fboxsep}{6pt}%
+  \begin{lrbox}{\simplebox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\footnotesize
+  {\bfseries\color{accent}#1: #2}\par}{\end{minipage}\end{lrbox}\fcolorbox{accent!35}{accent!4}{\usebox{\simplebox}}\par\medskip}
+\newenvironment{tryit}[1]{\begin{simpleboxed}{Try it yourself}{#1}}{\end{simpleboxed}}
+\newenvironment{trymath}[1]{\begin{simpleboxed}{Try the math}{#1}}{\end{simpleboxed}}
+\newenvironment{saying}[1]{\par\begin{quote}\footnotesize\noindent\textsc{People say:} \emph{``#1''}\par\vskip 2pt\noindent\ignorespaces}{\end{quote}}
+% penchev: a quotation from Vasil Penchev, word for word. The argument says where it is from.
+\newenvironment{penchev}[1]{\par\medskip\noindent\setlength{\fboxsep}{6pt}%
+  \begin{lrbox}{\simplebox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\small
+  {\footnotesize\bfseries\color{guesscolor}Vasil Penchev writes \normalfont\footnotesize(#1):}\par\itshape}{\end{minipage}\end{lrbox}\fcolorbox{guesscolor!35}{guesscolor!4}{\usebox{\simplebox}}\par\medskip}
+\newcommand{\omitdots}{{\upshape[\,\dots]}}
+\newcommand{\figcap}[1]{\par\nobreak\smallskip{\footnotesize\itshape #1\par}}
+
+\makeatletter
+% A Part does not take a page. \simplepart{title}{label}{level}{who it is for} is held, and every chapter of the
+% Part prints one line above its title: the Part on the left, the level on the right.
+\let\simple@part\@empty
+\let\simple@partlabel\@empty
+\def\simple@level{0}
+\def\simple@who{}
+\newcommand{\simplepart}[4]{\stepcounter{part}\gdef\simple@part{#1}\gdef\simple@partlabel{#2}\gdef\simple@level{#3}\gdef\simple@who{#4}%
+  \addcontentsline{toc}{part}{Part \thepart\hspace{1em}#1\hspace{1em}{\normalfont\itshape (#4)}}}
+\newcommand{\simple@dots}{\ifcase\simple@level\or\textbullet\,\textopenbullet\,\textopenbullet\or\textbullet\,\textbullet\,\textopenbullet\or\textbullet\,\textbullet\,\textbullet\fi}
+\newcommand{\simple@banner}{\ifx\simple@part\@empty\else
+  \ifx\simple@partlabel\@empty\else\phantomsection\def\@currentlabel{\thepart}\label{\simple@partlabel}\global\let\simple@partlabel\@empty\fi
+  {\normalsize{\scshape Part \thepart\quad\textperiodcentered\quad\simple@part}\hfill{\small\color{accent}\simple@dots\quad\simple@who}\par}\vskip 4pt\hrule\vskip 12pt\fi}
+\def\@makechapterhead#1{{\parindent\z@\raggedright\normalfont\simple@banner
+  {\LARGE\bfseries\ifnum\c@secnumdepth>\m@ne\if@mainmatter\thechapter\quad\fi\fi#1\par}\nobreak\vskip 14pt}}
+\def\@makeschapterhead#1{{\parindent\z@\raggedright\normalfont{\LARGE\bfseries#1\par}\nobreak\vskip 14pt}}
+\newcommand{\simpleendparts}{\global\let\simple@part\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.9ex \@plus -.8ex \@minus -.3ex}{.7ex \@plus .2ex}{\normalfont\large\bfseries}}
+% A table of contents that fits a page.
+\renewcommand*\l@part[2]{\ifnum\c@tocdepth>-2\relax\addpenalty{-\@highpenalty}\addvspace{0.9em \@plus\p@}%
+  \begingroup\parindent\z@{\small\scshape#1}\par\nobreak\endgroup\fi}
+\renewcommand*\l@chapter[2]{\ifnum\c@tocdepth>\m@ne\addpenalty{-\@highpenalty}\vskip 0.15em \@plus\p@
+  \setlength\@tempdima{1.5em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+  \leavevmode\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\endgroup\fi}
+\makeatother
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{0}% chapters are numbered, sections are not
+\counterwithin{equation}{chapter}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{The Hidden State Has No Address, Only the Words We Left\\[0.5em]
+  \large How Particles Remember, Why Boundaries Matter, and How Space Gets Its Shape\\[0.6em]
+  \normalsize\textit{the simple edition, with God and the Word: a conversation with Vasil Penchev}}
+\author{Brent Hartshorn\\[0.3em]\small Stockton, California}
+\date{\today}
+
+\begin{document}
+\maketitle
+\frontmatter
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{How to Read This Book}{How to Read This Book}
+
+\begin{footnotesize}
+
+Most science books draw a particle as a tiny dot sitting at a place in space, at a time on an invisible wall clock. This book tries a different idea. What if a particle is more like an \term{ordered list of past events}: a receipt of everything that ever bumped it, and in what order?
+
+Starting from that one change, the book visits some of the boldest ideas in physics today: Julian Barbour's \emph{shape space}, Emily Adlam's \emph{all-at-once laws}, Ruth Kastner's \emph{handshake}, and Roger Penrose and Stuart Hameroff's idea about where minds come from. Along the way we find out why everything that knows anything needs a \emph{boundary}, we solve the riddle of the tree that falls with nobody there, and we see why nature will not let you send a message into the past.
+
+
+\[
+\begin{aligned}
+&\underbrace{
+  \overbrace{
+    \underbrace{I(\mathrm{in};\mathrm{out}) \le H(B) \le \ln |B|}_{\text{Markov blanket / doorway rule (Ch.\,\ref{ch:boundary}, \ref{ch:bits}, \ref{ch:aibox})}}
+  }^{\text{Self as boundary (Ch.\,\ref{ch:self}): } I(x;y\mid b)=0}
+  \;\longrightarrow\;
+  \overbrace{
+    D\!\left(\rho_{\mathrm{self}} \,\|\, \rho_{\mathrm{world}}\right)
+    = \sum_{x} \rho_{\mathrm{self}}(x)\ln\!\frac{\rho_{\mathrm{self}}(x)}{\rho_{\mathrm{world}}(x)}
+  }^{\text{One-sided horizon of the self (Ch.\,\ref{ch:self})}}
+}_{\text{1. Relational Boundary \& Horizon}} \\[14pt]
+&\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
+&\underbrace{
+  \overbrace{
+    \underbrace{S_{\mathrm{rel}} = \frac{\delta A}{4}}_{\substack{\text{Nariai horizon}\\ r_{*}=1/\sqrt{\Lambda},\; A/4=\pi/\Lambda}}
+  }^{\text{Gravity from a difference (Ch.\,\ref{ch:gravity})}}
+  \;\ge\;
+  \overbrace{
+    \underbrace{\bigl(|\partial R|-1\bigr)\ln 2}_{\text{Monotile Gauss law (Ch.\,\ref{ch:registers})}}
+  }^{\text{No locally readable bit}}
+}_{\text{2. Geometry as Boundary Bookkeeping}} \\[14pt]
+&\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
+&\underbrace{
+  \overbrace{
+    \underbrace{I(S;X) = 0}_{\text{No-signalling lock (Ch.\,\ref{ch:handshake})}}
+    \;\text{and}\;
+    \underbrace{\operatorname{Tr}_{R}\!\bigl[\mathcal{E}_{R}(\rho_{LR})\bigr] = \rho_{L}}_{\text{Alpha--Omega budget (Ch.\,\ref{ch:closure})}}
+  }^{\text{Correlations without backward signals}}
+  \;\Longrightarrow\;
+  \overbrace{
+    \underbrace{I(\alpha:\Omega) = 2S_{\alpha}}_{\text{All-at-once mosaic (Ch.\,\ref{ch:puzzles})}}
+  }^{\text{Constraints have no address}}
+}_{\textbf{3. Retrocausal Closure Without Paradox}} \\[14pt]
+&\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
+&\underbrace{
+  \overbrace{
+    \underbrace{\tau \approx \frac{\hbar}{E_{G}}}_{\text{Penrose OR (Ch.\,\ref{ch:minds}, \ref{ch:stars})}}
+    \;\xleftrightarrow{\;\text{vs.}\;}\;
+    \underbrace{\text{Handshake}}_{\text{Kastner TI (Ch.\,\ref{ch:handshake})}}
+  }^{\text{Non-bijective decision events}}
+  \;\longrightarrow\;
+  \overbrace{
+    \underbrace{\Delta Q \ge k_{B} T \ln 2}_{\text{Landauer cost (Ch.\,\ref{ch:cost})}}
+  }^{\text{Arrow of time \& expansion (Ch.\,\ref{ch:bigbangless})}}
+}_{\textbf{4. From Reversible Shuffles to Actual Events}}
+\end{aligned}
+\]
+
+\textbf{New in this edition.} The simple edition never mentions God, although its own title ends in \emph{the Words We Left}. This edition adds three chapters, one in each Part, that take up the oldest sentence about words and beginnings, ``In the beginning was the Word'', through two papers by the philosopher Vasil Penchev~\cite{Penchev2026Word,Penchev2026Letters}: Chapter~\ref{ch:word} (names before numbers), Chapter~\ref{ch:counts} (a universe that counts itself, set beside my own Big Bangless guess) and Chapter~\ref{ch:letters} (two arithmetics, four letters, and Alpha and Omega). Penchev is quoted word for word in tinted boxes, and his claims get the same tags and the same audit as everyone else's.
+
+\textbf{3. Closure Without Paradox}
+  Global, all-at-once constraints (Adlam's mosaics; Barbour's shape space) can tie the end ($\Omega$) to the beginning ($\alpha$)
+  with mutual information $I(\alpha:\Omega)=2S_{\alpha}$, yet the backward channel has strictly zero capacity ($I(S;X)=0$),
+  preserving both the Free Will budget and the absence of causal paradoxes.
+\textbf{4. Decisions \& the Arrow -- the Actual Events}
+  Reversible mechanics (perfect shuffles / bijections) preserves count and carries no arrow of time. An arrow emerges only where
+  possibilities become actual---whether by a completed handshake (Kastner) or objective reduction at $\tau\approx\hbar/E_{G}$ (Penrose--Hameroff)---paying
+  at least $k_{B}T\ln 2$ per bit (Landauer) and, in the author's cosmological guess, driving recent expansion.
+
+\end{footnotesize}
+
+\footnote{This is the short edition, the longer ones dive deeper: The concise (92 pages, \url{https://doi.org/10.5281/zenodo.25615565}) and complete edition (158 pages, \url{https://doi.org/10.5281/zenodo.25610194}).
+}
+
+\tableofcontents
+
+\mainmatter
+
+\simplepart{Start Here}{part:start}{1}{for everyone}
+\chapter{The Four Forces}\label{ch:forces}
+\input{../chapters/forces_simple}
+\chapter{Inside the Atom}\label{ch:atom}
+\input{../chapters/atom_simple}
+\chapter{The Particles in This Book}\label{ch:cast}
+\input{../chapters/cast_simple}
+\chapter{A Particle Is Not Just a Dot}\label{ch:particle}
+\input{../chapters/particle_simple}
+\chapter{Why Order Matters}\label{ch:order}
+\input{../chapters/order_simple}
+\chapter{Keeping Count}\label{ch:counting}
+\input{../chapters/counting_simple}
+\chapter{You Need a Wall to Be a You}\label{ch:boundary}
+\input{../chapters/boundary_simple}
+\chapter{The Falling Tree}\label{ch:tree}
+\input{../chapters/tree_simple}
+\chapter{Checking What People Say}\label{ch:sayings}
+\input{../chapters/sayings_simple}
+\chapter{In the Beginning Was the Word}\label{ch:word}
+\input{../chapters/word_penchev}
+
+\simplepart{Going Further}{part:further}{2}{for high school}
+\chapter{Physics Without a Stopwatch}\label{ch:stopwatch}
+\input{../chapters/stopwatch_simple}
+\chapter{Laws as Puzzles}\label{ch:puzzles}
+\input{../chapters/puzzles_simple}
+\chapter{Why Clocks Tick at Different Rates}\label{ch:clocks}
+\input{../chapters/clocks_simple}
+\chapter{How Much Can a Doorway Hold?}\label{ch:bits}
+\input{../chapters/bits_simple}
+\chapter{The Tree of Perfect Glass}\label{ch:glass}
+\input{../chapters/glass_simple}
+\chapter{The Handshake, and Why You Cannot Text the Past}\label{ch:handshake}
+\shorttitle{The Handshake}
+\input{../chapters/handshake_simple}
+\chapter{What Does It Cost to Look?}\label{ch:cost}
+\input{../chapters/cost_simple}
+\chapter{Was There a Big Bang?}\label{ch:bigbangless}
+\input{../chapters/bigbangless_simple}
+\chapter{A Universe That Counts Itself}\label{ch:counts}
+\input{../chapters/counts_penchev}
+\chapter{Minds, Cells, and a Collapse Set Off by Gravity}\label{ch:minds}
+\shorttitle{Minds, Cells and Collapse}
+\input{../chapters/minds_simple}
+\chapter{Dead Stars That Might Be Thinking}\label{ch:stars}
+\input{../chapters/stars_simple}
+\chapter{A Mind in a Box}\label{ch:aibox}
+\input{../chapters/ai_box_simple}
+
+\simplepart{The Deep End}{part:deep}{3}{for the advanced reader}
+\chapter{The Event Horizon of the Self}\label{ch:self}
+\input{../chapters/self_horizon_simple}
+\chapter{Registers: Four Ways to Give Up the Continuum}\label{ch:registers}
+\shorttitle{Registers}
+\input{../chapters/registers_simple}
+\chapter{Closing the Loop: Alpha and Omega}\label{ch:closure}
+\input{../chapters/closure_simple}
+\chapter{Alpha, Omega and Four Letters}\label{ch:letters}
+\input{../chapters/letters_penchev}
+\chapter{Gravity from a Difference}\label{ch:gravity}
+\input{../chapters/gravity_simple}
+\chapter{One Ledger}\label{ch:ledger}
+\input{../chapters/ledger_simple}
+\input{../chapters/ledger_penchev}
+
+\backmatter
+\simpleendparts
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+\input{../chapters/glossary_simple}
+\input{../chapters/glossary_penchev}
+
+\chapter*{Where This Comes From}
+\addcontentsline{toc}{chapter}{Where This Comes From}
+\markboth{Where This Comes From}{Where This Comes From}
+\begingroup\footnotesize
+\input{../chapters/sources_simple}\par
+\input{../chapters/sources_penchev}\par
+\endgroup
+
+% The bibliography follows on the same page, in two columns of small type (as in the micro edition).
+\begingroup\fontsize{7}{8}\selectfont
+\makeatletter\renewcommand{\chapter}{\@gobbletwo}\renewcommand{\@mkboth}[2]{}%
+\def\@listi{\leftmargin\leftmargini\parsep\z@\topsep 2pt\itemsep 0pt}\makeatother
+\setlength{\columnsep}{1.6em}\setlength{\premulticols}{10\baselineskip}
+\newcommand{\simplebibhead}{\bigskip{\noindent\Large\bfseries References\par}\medskip}
+\begin{multicols}{2}[\simplebibhead]
+\raggedright\def\UrlBreaks{\do\.\do\/\do\-\do\_}%
+\input{references_penchev}
+\end{multicols}
+\endgroup
+
+\end{document}
