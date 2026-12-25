@@ -1,0 +1,2157 @@
+% !TeX program = xelatex
+% A concise combined edition of two preprints by Vasil Penchev, cut from the LaTeX ports in ../
+%   Part I : ssrn-6147368-latex.tex            (SSRN 6147368, doi:10.2139/ssrn.6147368)
+%   Part II: the-four-letter-theorem-latex.tex (Cambridge Open Engage, doi:10.33774/coe-2026-zgxtr, CC BY-NC-SA 4.0)
+% The text is the author's; whole paragraphs are kept or omitted, none rewritten. See README.md.
+% Build: latexmk -xelatex penchev-combined   (XeLaTeX or LuaLaTeX, with BibTeX)
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{FreeSerif}{\newfontfamily\cyrfont{FreeSerif}}{%
+  \IfFontExistsTF{Liberation Serif}{\newfontfamily\cyrfont{Liberation
+Serif}}{\newfontfamily\cyrfont{DejaVu Serif}}}
+\newcommand{\cyr}[1]{{\cyrfont #1}}
+\IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{\setmathfont{Latin Modern Math}}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{longtable,booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{same}
+
+% Chapters keep the papers' own Roman numerals and titles; numbering restarts in each part.
+\renewcommand{\thepart}{\Roman{part}}
+\renewcommand{\thesection}{\Roman{section}}
+\counterwithin*{section}{part}
+\renewcommand{\theHsection}{\thepart.\arabic{section}}
+\titleformat{\section}[block]{\normalfont\normalsize\bfseries\raggedright}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .4ex}{0.6ex}
+
+% \yc{key}{text}: the author's hand-typed author--year mention, linked to its bibliography entry.
+\newcommand{\yc}[2]{\nocite{#1}\hyperlink{cite.#1}{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/\detokenize{#1}}{doi:\detokenize{#1}}}
+\newcommand{\Hfrac}{\frac{H_{(d=2)\leftrightarrow(d=3)}}{H_{(d=2)\to(d=3)}}}
+\newcommand{\Hbr}{\left[\Hfrac\right]}
+
+% ---- editorial apparatus (everything set by these commands is the editor's, not the author's) ----
+% \stmt{label}{name}: numbers and names the statement that the paragraph makes (I.1, I.2, ..., II.1, ...).
+\newcounter{stmt}\counterwithin*{stmt}{part}
+\renewcommand{\thestmt}{\thepart.\arabic{stmt}}
+\renewcommand{\theHstmt}{\thepart.\arabic{stmt}}
+\newcommand{\stmt}[2]{\refstepcounter{stmt}\label{#1}\textbf{[\thestmt\ #2]}\enspace}
+% \eqmark{label}: tags a key formula in the running text (E1, E2, ...).
+\newcounter{eqm}\renewcommand{\theeqm}{E\arabic{eqm}}
+\newcommand{\eqmark}[1]{\refstepcounter{eqm}\label{#1}\;\textbf{(\theeqm)}}
+% \xr{refs}: cross-link to statements elsewhere in the book.
+\newcommand{\xr}[1]{{\small\textbf{[$\to$\,#1]}}}
+% \hc{n}: point of contact with Hartshorn (2026), listed in Appendix B.
+\newcommand{\hc}[1]{\phantomsection\label{hcsrc:#1}\hyperref[hc:#1]{\small\textbf{[H\,#1]}}}
+% \ednote{text}: editor's note at the head of a chapter.  \omitted: one or more paragraphs left out.
+\newcommand{\ednote}[1]{{\small\itshape\noindent[Ed.: #1]\par}\smallskip}
+\newcommand{\omitted}{{\centering\small[\,\dots\,]\par}}
+
+\setlength{\parindent}{0.4in}
+\setlength{\emergencystretch}{3em}
+\frenchspacing
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries The Fundamental Theorem of the Universe\\[0.3ex] and the Four-Letter Theorem\par}
+\vspace{1.2ex}
+{\large A concise combined edition\par}
+\vspace{2.5ex}
+{\large Vasil Penchev}\\[0.5ex]
+Bulgarian Academy of Sciences: Institute of Philosophy and Sociology\\
+\href{mailto:vasildinev@gmail.com}{vasildinev@gmail.com}
+\end{center}
+\vspace{1ex}
+
+\subsection*{About this edition}
+{\small
+This is an abridged, cross-referenced edition of two preprints by Vasil Penchev:
+``In the beginning was the Word, and the Word was with God, and the Word was God: The fundamental theorem of
+the universe'' (SSRN, \url{https://doi.org/10.2139/ssrn.6147368}), here Part~\ref{part:ftu}, and
+``The `four-letter theorem' from the viewpoint of the `fundamental theorem of the universe'\,''
+(Cambridge Open Engage, \url{https://doi.org/10.33774/coe-2026-zgxtr}, licence CC BY-NC-SA 4.0),
+here Part~\ref{part:flt}.
+
+\emph{The text is the author's.} Paragraphs are kept whole or left out; none is rewritten. A centred
+[\,\dots\,] marks each place where one or more paragraphs are omitted, and a note in italics at the head
+of every chapter says what the chapter does and what was cut from it. A little under half of the two
+papers' running text is kept. Readers who need the full argument should go to the originals.
+
+\emph{What the editor added} is confined to the following, all set in bold or italic brackets:
+names and numbers for the main statements (\textbf{[I.3 \dots]}), tags for four key formulas (\textbf{(E1)}),
+cross-links between statements (\textbf{[$\to$\,II.16]}), the chapter notes, and markers \textbf{[H\,n]} at
+places that may bear on Hartshorn (2026), collected in Appendix~B. The statement names are the editor's
+reading aids, not the author's titles. Appendix~A lists all labelled statements.
+
+The two reference lists are merged, and only works cited in the retained text are listed. Part~II is
+distributed under CC BY-NC-SA 4.0, and this abridgement of it under the same licence. No licence is
+stated for Part~I; rights in it remain with the author.\par}
+
+\setcounter{tocdepth}{1}
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.8em}}\makeatother
+{\small\sloppy\tableofcontents}
+
+\part{The Fundamental Theorem of the Universe}\label{part:ftu}
+
+{\small\noindent
+\textit{Abstract}: If one replaces the standard (Gödel) mathematics with Hilbert arithmetic/
+mathematics thus able to merge ontomathematically reality and mathematics (in the former case, being
+prevented by the Gödel objection), ``creatio ex nihilo'' can be rigorously inferred only from the
+unlimited function successor, furthermore under the axiom of induction providing universal
+finiteness. It is caused in the final analysis by the closeness of the universe following from its
+definition to ``be all'' and thus single one, in particular excluding: the Big Bang; other universes
+(``worlds'', e.g. after Everett--Wheeler's interpretation); multiverse; etc. That deduction is
+called the ``fundamental theorem of the universe''. It is rather a new paradigm implying a class of
+theories belonging to ``ontomathematical Postmodernity'', rather than a new theory, belonging
+together with the Big Bang one (as causing the universe externally) to Modernity, thus needing
+energy conservation to be kept at any cost, and adding ad hoc external causes such as the Big Bang
+itself. On the contrary, the alternative paradigm, only in the framework of which the fundamental
+theorem of the universe can be proved, excludes any causes external to the universe by allowing
+violations of energy conservation, in turn equivalent to external causes in the former paradigm.
+Anyway, those violations obey a more general conservation of quantum information. Under the newly
+introduced ``quantum invariance'', a further conservative generalization of Einstein's principle of
+the physical law invariance to smooth transformations between noninertial reference frames in order
+to include discrete ones, all external causes are equivalent to internal ones. The metaphor of two
+``ship models'', the one of which is built ``within in a bottle'' (as a figurative illustration of
+Modernity's restrictions) since both models are quite similar, but that within a bottle needs
+virtuous skills to be constructed: so both paradigms are formally equivalent, but the
+ontomathematical one generates much simpler explanations and implies the huge extension of human
+cognition in the future.\par\noindent\textit{Keywords}: cosmogony, cosmology, energy conservation,
+entanglement, Hilbert arithmetic/ mathematics, Modernity, ontomathematical Postmodernity,
+ontomathematics, quantum gravitation, quantum information conservation, the Big Bang\par}
+\bigskip
+
+\section{INSTEAD OF INTRODUCTION: THE AXIOM OF CHOICE BY QUANTUM MECHANICS}
+
+\ednote{Sets out the two crossings of the GKS threshold and reads them as the axiom of choice and
+its inverse; introduces the proto-numbers and the twin Peano arithmetics. Omitted here: the
+comparison with Husserl's phenomena, the excursus on limit ordinals, and most of the parallel
+between the EPR and G\"odel arguments.}
+
+The starting point is about the transition from $H_{d=2}$ to $H_{d=3}$ after the Gleason
+(\yc{gleason1957}{1957})%
+\footnote{The Gleason theorem's context is further developed and extended in: Barnum, Müller, Ududec
+(\yc{barnum2023}{2023}); Beneduci, Busch, Carmeli, Heinosaari, Pellonpää (\yc{beneduci2021}{2021});
+Bodmann, Haas (\yc{bodmann2023}{2023}); Busch (\yc{busch2003}{2003}); Caves, Fuchs, Manne, Renes
+(\yc{caves2004}{2004}); Cooke, R., M. Keane, W. Moran (\yc{cooke1985}{1985}); Drisch, T.
+(\yc{drisch1979}{1979}); Flatt, Barnett, Cresser (\yc{flatt2017}{2017}); Grudka, Kurzyński
+(\yc{grudka2008}{2008}); Horwitz, Biedenharn (\yc{horwitz1984}{1984}); Kleinmann, Guehne, Portillo,
+Larsson, Cabello (\yc{kleinmann2014}{2014}); Kukushkin (\yc{kukushkin2023}{2023}); Moretti, Oppio
+(\yc{moretti2019}{2019}; \yc{moretti2018}{2018}); Pitowsky (\yc{pitowsky1998}{1998}); Razon, Horwitz
+(\yc{razon1991}{1991}); Richman, Bridges (\yc{richman1999}{1999}); Wright, Weigert
+(\yc{wright2019}{2019}; \yc{wright2019a}{2019a}); etc.} and Kochen--Specker (\yc{kochen1967}{1967})%
+\footnote{About the Kochen--Specker theorem: e.g., Appleby (\yc{appleby2005}{2005}); Barrett, Kent
+(\yc{barrett2004}{2004}); Bell (\yc{bell1966}{1966}); Cabello (\yc{cabello2013}{2013};
+\yc{cabello2008}{2008}; \yc{cabello2002}{2002}); Cabello, Estebaranz, García-Alcaine
+(\yc{cabello1996}{1996}); Cabello, Kleinmann, Larsson (\yc{cabello2022}{2022}); Hamilton, Isham,
+Butterfield (\yc{hamilton2000}{2000}); Hrushovski, Pitowsky (\yc{hrushovski2004}{2004}); Isham,
+Butterfield (\yc{isham2000}{2000}; \yc{isham1998}{1998}); Kernaghan (\yc{kernaghan1994}{1994});
+Navara, Voráček (\yc{navara2021}{2021}); Peres (\yc{peres1996}{1996}; \yc{peres1991}{1991});
+Ramanathan, Horodecki, Horodecki (\yc{ramanathan2020}{2020}); Ronde, Freytes, Domenech
+(\yc{ronde2014}{2014}); Yu, Oh (\yc{yu2012}{2012}).} theorems%
+\footnote{A few papers consider the link between Gleason's theorem and the Kochen--Specker theorem:
+Auffèves, Grangier (\yc{auffeves2018}{2018}); Bengtsson (\yc{bengtsson2012}{2012}); Granström
+(\yc{granstrom2006}{2006}); Hrushovski, Pitowsky (\yc{hrushovski2004}{2004}) Marzlin, Landry
+(\yc{marzlin2015}{2015}); Ronde (\yc{ronde2018}{2018}); Svozil (\yc{svozil2020}{2020}); etc.}. Both
+reduce the infinite set of possible parameters (Gleason -- probability measures, KS -- hidden
+variables) to a single and actual one after measurement by the collapse on $H_{d=3}$ by the
+apparatus. So, one is able to interpret the wave function of the measured state to correspond to the
+probability (density or not) distribution of those parameters as bijectively mappable to all
+possible real values of any quantum quantity. Thus, one can associate the probability distribution
+of those $H_{d=2}$ parameters with the measured quantity (e.g. position for certainty) as if the
+quality of ``position'' as the ``named'' probability distribution (to be just that of the position
+rather than that of any other quantum quantity). If one takes any other quantity of the same quantum
+entity it will be featured in another (in general) probability distribution of the same collection
+of parameters.
+
+The following question means the reverse transition from $H_{d=3}$ to $H_{d=2}$. Can that reverse
+transition be interpreted as the equivalent of the action reverse to ``choice'' after the axiom of
+choice in the context of ontomathematics? In other words, one introduces choice function ``C(M) = a
+certain element of M'' after the axiom of choice: does the transition from $H_{d=3}$ to $H_{d=2}$ is
+the mapping (generalized function: ``one to many'') reversed to C(M)?
+
+\stmt{st:gks}{The GKS threshold as choice}The key point is to understand the two transitions;
+forward: $H_{d=2} \to H_{d=3}$ (measurement, collapse, Gleason/ KS reduction); reverse: $H_{d=3} \to
+H_{d=2}$ (is this analogous to reversing a choice function). The forward transition ($H_{d=2} \to
+H_{d=3}$) means: (1) before measurement, the quantum system is represented in $H_{d=2}$: the ``plane
+of non-commuting alternatives'', i.e. the 2D Bloch sphere cross-section; (2) Gleason's theorem and
+the Kochen--Specker theorem assert: no assignment of probabilities/ hidden variables exists that is
+global and non-contextual; therefore, the infinite set of possible parameters (probabilities, hidden
+variables) must be reduced by measurement; (3) measurement apparatus embeds the system into the full
+3-dimensional Hilbert space: a self-adjoint operator; a spectral decomposition; a unique
+eigenvector/ eigendirection; that gives a single actual value out of infinitely many possible ones.
+Thus, the map $H_{d=2} \to H_{d=3}$ is effectively a ``many-to-one'' collapse selecting one actual
+direction (basis choice + eigenvector). So, the analogy is: ``forward transition = choice after
+AC''; from a set of possible probability distributions $\to$ choose one actual one.
+\xr{\ref{st:levels}, \ref{st:subjectless}}
+
+The next question is to be: can the reverse transition $H_{d=3} \to H_{d=2}$ be interpreted as the
+reverse of a choice function? One means that a choice function selects one element of a set. The
+reverse of $C$ would be a map $C^{-1} : a \longmapsto  \{M \ni  a\}$, but this is one-to-many, a
+``generalized inverse''. Is the transition from back to precisely such a one-to-many mapping?
+
+The answer might be ``yes'', but with a precise qualification. The reverse transition corresponds to
+the generalized inverse of a choice function. The reasons are: (a) the collapse chooses an
+eigenvector from a continuum of possible measurement bases; forward: many potential probability
+distributions $\longrightarrow$ one actual distribution; this is structurally identical to: $C(M) =
+x \in  M$; (b) reversing the collapse reinstates the entire family of contextual distributions
+compatible with the chosen result (reverse: take the actual post-measurement state $\psi  \in
+H_{d=3}$; lift it back to the pre-measurement domain). That is, $\psi \longmapsto$ \{all probability
+distributions on all non-commuting observables compatible with $\psi$\}, being exactly analogous to:
+$x \longmapsto  \{ M \mid  x \in  M \},$ a generalized inverse of AC.
+
+\omitted
+
+The conclusions and consequences are: (1) the Gleason/KS framework becomes an ontological
+implementation of choice; measurement = the physical instantiation of AC; (2) the reconstruction of
+contextuality is the ontological implementation of ``undoing choice''; (3) this creates a duality:
+$H_{d=3} \to H_{d=2}$: undoing choice is idempotently complementary to $H_{d=2} \to H_{d=3}$ doing
+choice; (4) ontomathematics gains a structural bridge between set-theoretic choice and quantum
+contextuality. The transition from $H_{d=3}$ back to $H_{d=2}$ can be rigorously interpreted as the
+ontomathematical analogue of the \textit{reverse} of a choice function. It maps one actualized
+quantum state (selected by measurement, analogous to AC) into the entire family of potential
+contextual probability distributions that were ``collapsed'' in the forward direction. This map is
+inherently \textbf{one-to-many}, non-functional, and matches the structure of the generalized
+inverse of a choice function.
+
+Now, one makes a huge jump (keeping the previous result in mind) to the theological context of
+John's Gospel (1:1) about ``In the beginning was the Word $\dots$'' One considers a primordial
+semantic ``broth'' where any item $A$ in the universe can obtain its true name $N$ by the
+fundamentally random choice function $C(A) = N$. So, one can consider that primordial semantic
+``broth'' as John's ``Word'', on the one hand, and on the other hand, as all natural
+``proto-numbers'' (where ``natural proto-numbers'' are distinguished from ``natural numbers'' only
+by the ``well-ordering'', which in turn is equivalent to the ``axiom of choice'': in the latter
+case, but not in the former case). In other words, the natural proto-numbers are all numbers only as
+``names'' without any ordering.
+
+\stmt{st:peano-conj}{Conjecture: the Peano axioms from GKS and choice}Nonetheless, those
+``proto-numbers'' can be interpreted to follow from the complement of the third semantic ``sign''
+dimension to the former two ones of ``words'' and ``things'' after the Gleason and KS theorems
+(briefly notated as ``GKS'' further) implying both fundamental randomness and unambiguity for those
+true (``divine'') names (too paradoxical for common sense). Now, one involves the following
+conjecture: the Peano axioms of natural numbers can be inferred from the ``random unambiguity'' of
+``God's words'' (i.e. the proto-numbers) only adding to them the axiom of choice to be well-ordered,
+however now reasoned to be the transition from $H_{d=3}$ to $H_{d=2}$ after GKS.
+
+\omitted
+
+The proposed ingredients are: (1) a primordial semantic ``broth'' = an unstructured set of
+``proto-numbers'' (names without ordering), or semantically said: the names of all ``things'' (or
+rather ``phenomena: $\equiv$ (things $\equiv$ names)'') as natural numbers, but deprived of their
+ordering (and thus, of their well-ordering). This means: any name entitles only not being another
+name rather than corresponding to any hypothetical ``thing'' ostensibly being named by the name at
+issue. So, that primordial semantic ``broth'' (proto-numbers) consists only of ``pure names''
+deprived of any things to which they refer: i.e., corresponding to the metaphor of ``God's Word''
+after John (1:1).
+
+\omitted
+
+Another ingredient is (2) random unambiguity (``GKS style''): each object receives a single,
+definite ``God-name'' when actualized. The axiom of choice is interpreted physically as the
+measurement/ choice: a choice function produces a selection from each relevant class, and via the
+well-ordering theorem one can well-order; formal consequences: AC admits some well-order (this is
+the standard equivalence: the axiom of choice $\leftrightarrow$ the well-ordering theorem). Random
+unambiguity gives a one-to-one mapping from physical instances to proto-numbers (no name ambiguity).
+So, one gets a well-ordered, uniquely-named set of proto-numbers: an ontomathematical instantiation
+of John's ``Word'' supplying unique names; the axiom of choice converts naming into an ordering (the
+apparatus/ choice actualizes a total order).
+
+\omitted
+
+The extraordinary contradiction forcing the unlimited but always finite growth of all natural
+numbers consists in the following: they cannot but increase (only formalized by the function
+successor) for reconciling both holistic fundamental randomness and finiteness to each other since
+any constant finite series of $n$ members cannot be any more fundamentally random: it generates an
+unambiguity, e.g., for always existing a finite algorithm for all elements of any finite set to be
+enumerated one by one, thus excluding them to be just ``fundamentally random'' as quantum holism
+needs.
+
+In order to somehow overcome that contradiction, the function successor appears: though always
+finite because of the axiom of induction, it is not any more absolutely determined at the cost of
+its permanent growth. In other words, and speaking loosely, fundamental randomness due to the holism
+of the universe (i.e., to be definitively all) causes its permanent growth and expansion via
+arithmetic and its (e.g., Peano) axioms where those reasons are only formalized.
+
+\omitted
+
+The metamorphosis from the ``left side'' (``LS'') into the ``right side'' (``RS''); that is: ``$M:
+"\mathit{LS}" \to "\mathit{RS}"$'' is due to the axiom of choice (respectively, the well-ordering
+``theorem''), on the one, ``mathematical'' hand, and to GKS, on the other, ``physical'' hand. The
+contribution of ontomathematics consists in equating both, ``mathematical'' and ``physical'' hands;
+formally: $M_{\mathit{AC}}\leftrightarrow M_{\mathit{GKS}}$. One notices that the metamorphosis at
+issue conserves the infinitesimal time smoothness from $t= 0$ to $t> 0$ and therefore the Lie group
+of time translation implying energy conservation after the first Noether (\yc{noether1918}{1918})
+theorem.
+
+However, what is essential to be emphasized is that the metamorphosis at issue does not obey energy
+conservation though it implies under the additional condition for time smoothness due to physical
+consideration. That circumstance is quite natural since $M_{\mathit{AC}}\leftrightarrow
+M_{\mathit{GKS}}$ is properly ontomathematical while energy conservation is only physical. In other
+words, and in particular, the mythical ``Big Bang'' is only the projection of the real
+ontomathematical ``Creation'' on the physical screen of energy conservation: however, not needing
+any more ``God'' (as theology and religion need) as well as the ``Big Bang'' (scientific cosmogony).
+
+Now, the fundamental randomness, being implicit for the set of all natural numbers and implying the
+function successor $\forall n\in N: \exists _{1}(n+ 1) \in N$ where furthermore both $n, n+ 1$ are
+always finite for the axiom of induction, will be reformulated in terms of ``limit ordinals''%
+\footnote{The context of ``limit ordinals'' is created and developed further by the following
+papers: Arai (\yc{arai2000}{2000}); Buchholz (\yc{buchholz1986}{1986}); Cantor
+(\yc{cantor1897}{1897}; \yc{cantor1883}{1883}); Gentzen (\yc{gentzen1936}{1936}); Gödel
+(\yc{godel1938}{1938}); Feferman (\yc{feferman1962}{1962}); Howard (\yc{howard1972}{1972}); Jäger
+(\yc{jager1986}{1986}); Neumann (\yc{neumann1923}{1923}); Pohlers (\yc{pohlers1992}{1992}); Rathjen
+(\yc{rathjen2014}{2014}; \yc{rathjen2006}{2006}; 2008); Schmidt (\yc{schmidt1976}{1976}); Schütte
+(\yc{schutte1960}{1960}); Skolem (\yc{skolem1922}{1923}); Takeuti (\yc{takeuti1954}{1954});
+Weiermann (\yc{weiermann1996}{1996}); Zermelo (\yc{zermelo1908}{1908}); etc.}, on the one ``hand of
+standard mathematics'': i.e., Peano arithmetic, set theory, propositional logic implying both Gödel
+papers (\yc{godel1930}{1930}; \yc{godel1931}{1931}); and parallely, in those of dual Peano
+arithmetic as for Hilbert arithmetic (where its ``narrow sense'' is rather essential), on the other
+``hand of Hilbert mathematics'' (Penchev \yc{penchev2024apr14}{2024 April 14};
+\yc{penchev2023jul16}{2023 July 16}; \yc{penchev2023may3}{2023 May 3}; \yc{penchev2023jan3}{2023
+January 3}; \yc{penchev2022oct21}{2022 October 21}).
+
+\omitted
+
+However, the present, proper philosophical insight implies for them to be doubled (since any
+``name'' including any ``natural number'' needs its unambiguous single repetition of its
+corresponding ``thing''). That doubling is necessary unlike its representation in Hilbert arithmetic
+in a narrow sense where it is additionally forced by the parallel with Hilbert arithmetic in a wide
+sense and the inherent anti-isometry of any dual Hilbert space (thus including the anti-isometry of
+the dual qubit Hilbert space of quantum information: the qubit Hilbert space = Hilbert arithmetic in
+a wide sense):
+
+\stmt{st:twin-pa}{The twin (dual, anti-isometric) Peano arithmetics}So, Peano arithmetic standardly
+starting from ``1'' (or respectively, from ``0'') with the function successor $n+ 1$, symbolically
+$\mathit{PA}^{n+1}_{1(0)}$, is dually doubled by one more Peano arithmetic starting from $\omega$
+(the least countable ordinal, or respectively, from $\omega  -1$) and the anti-isometric function
+successor $n-1$; i.e., $\mathit{PA}^{n-1}_{\omega -1(\omega )}$. Obviously, any ``$i$ '' pair:
+$(n_{i}\in \mathit{PA}^{n+1}_{1(0)}; n^{i}\in \mathit{PA}^{n-1}_{\omega -1(\omega )})$ is a bit of
+information and resultatively (as an option) generating a binary sequence following the
+increasing/decreasing ``$i$ ''. So, the two alternatives of any bit are represented by the
+complementary (mutual and idempotent) anti-isometry of the two dual (twin) Peano arithmetics in turn
+originating from the complementary isometry of the two dual qubit Hilbert space of quantum
+information. \xr{\ref{st:half}, \ref{st:qord}}
+
+One can compare Hilbert arithmetic with the foundations of standard mathematics (arithmetic, set
+theory, classical propositional logic) as for the opposition of arithmetic ordinals (``names'')
+versus limit ordinals (``things''). Hilbert arithmetic enumerates both, but in a complementary
+(formally, anti-isometric) way; on the contrary, the standard mathematics enumerate only arithmetic
+ordinals (corresponding to the class of topos categories in the category theory foundations), and
+limit ordinals are fundamentally incapable to constitute a set (after the Burali-Forti argument,
+thus corresponding to non-topos categories%
+\footnote{That is also a hint at the category rotation from ``Time'' (Heidegger I) to
+``Language/Logos'' (Heidegger II); in detail in: \textit{Penchev \yc{penchev2025dec19}{2025 December
+19}}.}). Consequently, there exist no insoluble statements in Hilbert mathematics (grounded on
+Hilbert mathematics unlike the standard mathematics where the Gödel argument is valid, or loosely
+said, a limit ordinal is to be assigned as a Gödel number for any insoluble Gödel statement (however
+in turn very well enumerable, though complementary or anti-isometrically in Hilbert arithmetic/
+mathematics).
+
+One further considers limit ordinals (opposed and unified anyway with arithmetic ordinals) to be GKS
+reinterpreted, first of all after the GKS threshold ($H_{d=2}/H_{d=3}$) in both directions: (1)
+$H_{d=2} \to H_{d=3}$; and (2) $H_{d=3} \to H_{d=2}$:
+
+(1) Among all elements of an infinite set of options $H_{d=2}$ is chosen only a single one as for
+$H_{d=3}$ in a fundamentally random way formally equivalent to the choice function in AC: so what is
+chosen is a limit ordinal since the choice of any arithmetic ordinal is not fundamentally random
+just the choice of any finite element of any finite set is not fundamentally random in a GKS sense%
+\footnote{In much more detail in: \textit{Penchev \yc{penchev2025jun3}{2025 June 3}}.}. However,
+once it has already been chosen, the equivalence of AC to the well-ordering ``theorem'' (WOT) orders
+it well and thus unambiguously, therefore transforming it into an arithmetic ordinal. It cannot be
+among all previous (i.e. until the choice at issue) arithmetic ordinal, consequently implying the
+function successor to transcend their arbitrary, but always finite (for the axiom of induction)
+``$n$ '' into ``$n+ 1$'':
+
+\omitted
+
+However, Hilbert arithmetic/ mathematics dare cross it as follows. Since all limit ordinals
+constitute a dual anti-isometric Peano arithmetic, one assigns painlessly a certain natural number
+belonging to it, for example to Gödel's statement ``liar'': so that is either true or false (as all
+``normal'', i.e. soluble statement), but its unambiguous certainness is ``complementary'' (or
+mathematically, ``dual'') to those of the ``normal'' statements. Otherwise said, one can introduce
+an analogy to Heisenberg's uncertainty: if the ``normal'' statements are soluble, those with Gödel
+numbers belonging to the dual anti-isometric Peano arithmetic are insoluble: and vice versa. So, the
+insoluble statements are relatively insoluble rather than absolutely insoluble.
+
+Then, one notices that there exists a parallel of the EPR argument (Einstein, Podolsky, Rosen 1935)
+and the transformation of any limit ordinal (set theory \& arithmetic:= infinity $\supset$
+finiteness) into a certain arithmetic ordinal (arithmetic: = finiteness alone) as it is described
+above. Indeed, their (nowadays notated ``EPR'') thought experiment demonstrates that any uncertain
+conjugated quantum quantity (counterpart to some limit ordinal) can be unambiguously transformed
+into an exactly measurable quantity (counterpart of an equivalent arithmetic ordinal) so that both
+conjugates at issue to be simultaneously measurable in a sharp contradiction with Heisenberg's
+uncertainty, Bohr's complementarity, quantum dualism and incommensurability, etc.
+
+However, it is above demonstrated that the EPR alleged incompleteness of quantum mechanics can be
+thoroughly consistently described as the Gödel incompleteness/ contradiction of arithmetic to set
+theory where the mediation of ``AC=WOT'' is crucial: at the cost of the permanent ``expansion'' of
+natural numbers due to the function successor (obviously hinting at the universe's expansion). So,
+the EPR argument is absolutely relevant and reasonable, but what (``classical'') quantum mechanics
+omits (due to which it is ``incomplete'') is not less omitted by the EPR argument itself: the
+simultaneous measurability of the two initial simultaneously incommensurable conjugates causes the
+expansion of the universe (being translated from mathematical language into physical one by the
+necessary mediation of ontomathematics). Speaking rather figuratively (but not only), the universe
+is forced to expand in order to provide a doubled place for both conjugates since initially they
+have occupied a single place where they should take turns: either the one or the other.
+
+\omitted
+
+More or less well, the direction $H_{d=2} \to H_{d=3}$ for crossing the GKS threshold is above
+described, which allows to start considering (2) $H_{d=3} \to H_{d=2}$, i.e. the opposite direction
+for crossing the same threshold; in particular and reflecting philosophically: from reality (or from
+``Hilbert mathematics'' after ontomathematics) to mathematical models (only after the standard
+mathematics's obedience of Modernity; i.e., ``Gödel mathematics''). It corresponds to the AC
+inversion discussed in detail above, especially in its relation to crossing the GKS just in the
+latter direction: as if any element of a set chosen by AC is then ``returned back'' into the set at
+issue. As for its admissibility, the standard mathematics is silent since it adopts the Gödel
+objection thoroughly, and it implies that return to be rather prohibited as follows:
+
+Only all chosen elements (i.e. without constituting a set: being furthermore well-ordered after
+``AC=WOT'') are an arithmetical sequence: always finite after the axiom of induction. However, the
+AC inversion needs its continuation to their set (the set of all natural numbers), and immediately
+meets the Gödel objection; that return is either incomplete (returning all elements will not
+constitute the set, even not any set at all) or contradictory (since the supposed set after
+returning should be simultaneously finite and infinite). So, the standard mathematics's silence
+about the AC inversion in fact means its rejection.
+
+\omitted
+
+Now, in (2), the same threshold is meant reversely, i.e., $H_{d=3} \to H_{d=2}$ and needs rather
+that GKS in turn implies the identification of the vector (finite and discrete) and function
+(infinite and continuous) versions of the separable complex Hilbert space (where the visualization
+by its bit and qubit versions is especially instructive). Though that ``lane'' of the ``highway
+finiteness -- infinity'' was put in operation by Modernity (rather only secularizing Christianity's
+conception) a long time ago, the cutting ribbon on the opposite lane implies an essential
+reinterpretation of the former lane, already a few centuries utilized. The core is the mutual
+idempotency of both lanes definable only after the ``second lane has been put in operation'' and
+thus implying infinity's realization just as a second though eventually complementary and dual
+finiteness, explicitly and expressly articulated by Hilbert arithmetic in a narrow sense and its two
+dual and anti-sometric Peano arithmetics.
+
+\section{MORE ABOUT THE DISTINCTIONS: BETWEEN ARITHMETICAL AND LIMIT ORDINALS; AND BETWEEN “ORDER
+TYPE \texorpdfstring{$\omega$}{ω}” AND ANY ORDER TYPE}
+
+\ednote{Answers five objections to deriving the Peano axioms from GKS: order type, the
+L\"owenheim--Skolem theorem, human finitude, de Broglie's wave (leading to $E=hI$), and the
+successor function. Omitted here: the four ways of strengthening the hypothesis, the model-theoretic
+detail, the non-Euclidean analogy, and, from the construction of the successor, its properties,
+candidate axioms, toy model and category-theoretic framing.}
+
+As a loose slogan: those distinctions exist and are essential in the standard (``Gödel'')
+mathematics, but not in Hilbert arithmetic/ mathematics. The present section will explain, justify
+and reason it. The starting point can be objections about the representation of John's ``Word''
+(John's Gospel 1:1) as a ``primordial semantic broth'' of ``proto-numbers'', and more exactly about
+the rigorous mathematical condition to be not only well-ordered, but unambiguously isomorphic (in
+fact, homomorphic) to the set of all natural numbers in arithmetic \& set theory and then, to all
+natural numbers in arithmetic alone after ``AC=WOT'' and the axiom of induction. In other words,
+``order type $\omega$ '' does not follow from the axiom of choice in the standard mathematics, but
+supposedly Hilbert mathematics implies it including as a corollary from the demarcation line between
+them: already philosophically reflected, the former gaps mathematics from reality, while the latter
+merges them even smoothly.
+
+A preliminary notice refers to the limit ordinals distinguishing the ``order type $\omega$ '' at
+issue and any other type either without or with the Löwenheim--Skolem theorem (Löwenheim 1915;
+Skolem 1920). The former case means for the corresponding limit ordinals to be the complement of the
+arithmetic ordinals to any cardinal number admissible in set theory. On the contrary, the latter
+case reduces that cardinal number to be countable alone, usually notated as $\aleph _{0}$. Insofar
+the Löwenheim--Skolem theorem is valid in set theory (in ZFC and any equivalent axiomatics
+containing AC), one can restrict only to those limit ordinals which are the complement $\complement
+_{\aleph_0}\{N\}$, i.e. the set theoretical complement of all natural numbers to the set of all
+natural numbers; or in other words, (the set of) those elements of the set of all natural numbers
+which are not natural numbers%
+\footnote{In the next section of the present paper, the just hinted option for any set to be
+equivalently definable also on the same hierarchical level as that of its elements only by their
+dual doubling will be developed in detail implying additionally its interpretation thoroughly in
+terms of both classical and quantum information.}.
+
+\stmt{st:complement}{Postulate of Hilbert arithmetic in a narrow sense}Hilbert arithmetic in a
+narrow sense only additionally postulate for $\complement _{\aleph_0}\{N\} \equiv
+\mathit{PA}_{\omega }^{n-1}$: this means, the dual, anti-isometric Peano arithmetic. Consequently,
+that representation by the twin Peano arithmetic in Hilbert arithmetic/ mathematics is equivalent to
+set theory in standard mathematics just by virtue of the Löwenheim--Skolem theorem. Anyway, the
+problem about their distinction by means just of arithmetic accessibility/ inaccessibility of the
+limit ordinals needs considerations in detail of the following objections: (1) about the
+identifiability of any order type in set theory with the ``order type $\omega$ ''; (2) whether (or
+as far) the Löwenheim--Skolem implies the former identification; (3) the identification at issue
+through the lens of the human experience's finitude; (4) about the interpretation of de Broglie's
+wave ontomathematically; (5) the GKS perspective for deriving the successor \& anti-succesor
+functions (operators) in Hilbert arithmetic.
+
+\omitted
+
+Briefly, the outlined counterargument is: GKS + AC $\Rightarrow$ unique names + a well-order. But
+not enough to deduce the full Peano axioms or the standard natural numbers without an extra
+assumption that the chosen well-order is of order type $\omega$ (or an equivalent
+discrete-successor/ initiality axiom). One optionally gives counterexamples: show explicit
+well-orders whose order type $\neq \omega$, explaining why they fail to produce Peano arithmetic
+(illustrating the gap).
+
+In fact, the sketched viewpoint is that of the standard (``Gödel'') mathematics; this means,
+arithmetic's finiteness and set theory's infinity are gapped and nobody dare break Modernity's taboo
+about the Cartesian abyss thus and including within mathematics itself: the gap between finiteness
+and infinity, reflecting the fundamental abyss at issue. The refusal of that counterargument is
+rather creative: by articulating its conventionality as being only a human postulate featuring
+Modernity and its mathematics in particular.
+
+Consequently, it can be painlessly rejected by an alternative axiom where Hilbert arithmetic/
+mathematics demonstrates the internal consistency of the newly introduced tuple distinguishing from
+the standard mathematics's counterpart in a single item: no gap between finiteness and infinity
+after the latter%
+\footnote{Reasoned in much more detail in the already cited paper (Penchev
+\yc{penchev2022oct21}{2022 October 21}) about the interpretation of the Gödel incompleteness/
+contradiction as an axiom insofar it depends on an unarticulated premise equivalent to the statement
+at issue.} is representable by a second though anti-isometric finiteness by the dual Peano
+arithmetic. Then, all limit ordinals regardless of their order type are reducible to that second and
+dual Peano arithmetic; thus, finitely accessible just as its standard counterpart, however, only
+complementary (so, onto-mathematically building a bridge between mathematical duality and physical
+complementarity; if the latter is meant, e.g., as after Bohr).
+
+(2) Does the axiom of choice not imply the necessary additional axiom that ``the chosen well-order
+is of order type $\omega$ '' as a necessary existent nonstandard model of any well-order of any
+order type (not only $\omega$ ) after the Löwenheim--Skolem theorem? In other words, whether the
+objection is that the refinement is not necessary since it follows from the axiom of choice without
+any other additional assumptions, but only in the context of ontomathematics, more exactly Hilbert
+arithmetic: distinguishable from the standard (``Gödel'') mathematics just in the premise (loosely
+speaking) of the ``no/ yes'' answer of ``Is there a gap between finiteness and infinity?''
+
+\omitted
+
+One can cursorily sketch why the above observation is not valid in Hilbert arithmetic/ mathematics.
+The above distinction of an external/ internal viewpoint to a model is rejected as for models proper
+(inherent) to the ``complement'' (rather in a figurative sense than in a set theoretical meaning) of
+Gödel mathematics to Hilbert mathematics (insofar the latter is a conservative generalization of the
+former analogically to the way of pseudo-Riemannan geometry to include the particular case of the
+``flat'' Euclidean geometry). In Hilbert (unlike Gödel) mathematics, there exist models coinciding
+with reality: and even much more, almost all models are such ones in it. Thus, for those models =
+reality the above distinction ``internal versus external viewpoints'' do not hold, and consequently,
+the above counterargument fails.
+
+\omitted
+
+So, the conclusion (but only strictly within the framework of the standard mathematics) is: AC + the
+Löwenheim--Skolem theorem do not imply that the chosen well-order must be of order type $\omega$ in
+the ambient universe. They only guarantee the existence of some well-order and existence of many
+models. The jump from ``there exists a well-order'' to ``the well-order is order-type $\omega$ '' is
+not justified by AC or LS alone. Nonetheless, one may state conditionally: if one wish, a model of
+Hilbert mathematics within the standard mathematics can be built by accepting model-relative or
+nonstandard naturals as the legitimate ``natural numbers'' (i.e., as if identifying God's naming
+with an internal $\omega$ of some model), then the combined metatheoretic facts (AC + LS) allow
+instantiating a Peano-like structure inside some model. But that changes what one means by ``the''
+naturals. As for the proper viewpoint of ontomathematics, it is explained already in detail above.
+
+(3) Let one abandon temporally ``John 1:1'', and God's ``Word''. The problem is the type $\omega$ to
+be inferred only within naming/ measurement. Both originate from the interpretation of $H_{d=2/3}$
+as the modern/ postmodern space of human experience. Thus both naming and measurement are always
+finite and that is sufficient to deduce the eventual additional axiom about the type $\omega$ from
+the (philosophically) commonly accepted postulate of human finitude in turn implying for naming/
+measurement to be inherently finite.
+
+Ontomathematics (e.g., by the principle of physical and mathematical induction) is necessary for
+human finite naming/ measurement to be unambiguously continued to God's ``Word''/ reality by itself.
+However, that continuation conserves the type $\omega$ (as whether finite or countable). For
+example, there are a finite set of ``things'' and another finite set of ``names'': nonetheless both
+are as finite as all natural numbers are finite after the axiom of induction%
+\footnote{``1 is finite''; ``n is finite'' implies that "n+1 is finite as well''; consequently all
+natural numbers are finite after the axiom of induction.}. One is to emphasize: that way for all
+natural numbers to be finite is fundamentally different from the way a set to be finite since the
+axiom of induction implying finiteness (for all natural numbers) is substituted with its
+(structural) negation in set theory, namely the axiom of infinity, implying infinity (for the SET of
+all natural numbers).
+
+\omitted
+
+\stmt{st:peano-gks}{The conjecture restated}Summarizing, the conjecture states that the Peano axioms
+are inferrable from GKS only expressly highlighting that they are to be interpreted physically (as
+ontomathematics implies) after the abstract mathematical $H_{d=2/3}$ is the space of human
+experience as far as the ``apparatus'' in quantum mechanics belongs definitively to the space of
+human experience as a physical body.
+
+\omitted
+
+That counterargument following implicitly from Modernity's mathematical tradition does not take
+account of the GKS (in quantum mechanics) transition $H_{d=2} \to H_{d=3}$ to be relevant to the
+axiom of choice (in set theory) after the considerations in Section I just because Modernity has
+postulated that between the former (on the shore of physics and thus of quantum mechanics) cannot
+exist any direct, i.e. logically ``automatic'' link, but only by the mediation of human free will
+decisions: in particular, that additional principle to be postulated only and strictly within the
+standard mathematics's framework, but not deductively inferred from the substitution of Gödel
+mathematics by Hilbert mathematics since Modernity has tabooed even the option itself one to think
+of the latter.
+
+\omitted
+
+(4) Let one extend the context to a way the concept of Louis de Broglie's wave for whatever of
+nonzero mass at rest/ energy to be redefined ontomathematically as follows: it implies unambiguously
+a certain frequency $f$ for $E$ by $h$ (the Planck constant including as in Einstein 1905's
+photoeffect equation). Now, grating that in advance, one starts reinterpreting $f$ (reciprocal to a
+period $T$) as the number of ``turns'' (reversibility) per a unit of time (irreversibility); where:
+the number of ``turns'' is physically dimensionless versus ``time'', physically dimensionful.
+
+The next step is crucial: reversibility/ irreversibility is interpreted as the ratio (or relation,
+more generally) of the two complementary ways to be involved the third dimension of human experience
+after GKS: reversible transition $H_{(d=2)\leftrightarrow (d=3)}$ for a ``unit'' of the same
+transition to be ``irreversible'': $H_{(d=2)\to (d=3)}$. Thus, the core is: the more reversibility
+per a unit of irreversibility implies proportionally more energy. Reversibility is purely
+mathematical, but it implies physical energy via mathematical irreversibility being granted to be
+equivalent to time, which is a unique and special physical quantity.
+
+Now, one involves ``information'' as the ``smooth bridge'' linking the ``shore'' of mathematical
+reversibility/ irreversibility with the opposite ``shore'' of energy (since anything claiming to be
+physical is featured by a certain finite nonzero energy). Keeping that objective, information will
+be defined (partly non-ordinary) by its unit of a bit: where two equiprobable options of an
+elementary choice will be now seen as the relation (incl. ratio) of a unit of elementary
+(``atomic'') reversibility to a unit of elementary (``atomic'') \textbf{ir}reversibility.
+
+Or speaking partly figuratively: as an elementary ``step'' (an elementary unit of ``lenght'') in the
+smooth bridge at issue. Now, ``information'' notated ``I'' is introduced as the number of bits in
+turn seen as above. Then, one reaches the fundamental equation linking information $I$ and energy
+$E= hI$\eqmark{eq:EhI} (or $E= \frac{h}{2\pi}I$). This is the intended ontomathematical continuation
+of Einstein's photoeffect equation and Louis de Broglie's wave. \xr{\ref{st:planck-flt}}
+
+However, that equation is further reinterpretable to be $E = h\Hfrac $\eqmark{eq:Ehratio} where one
+distinguishes the reversible transition to be notated as above $H_{(d=2)\leftrightarrow (d=3)}$, and
+$H_{(d=2)\to (d=3)}$ to mean only the irreversible transition. Furthermore, the square brackets
+$[...]$ will mean as usual the physical (qualitative) dimension which in the case is that of wave
+frequency, however, interpreted unusually, namely ``an arithmetic and finite number/ a
+set-theoretical interval''. However, the use of ``interval'' here means not the interval of a
+continuum (with $\aleph _{1}$) but rather that of the set of all natural numbers (i.e., $\aleph
+_{0}$) since it is sufficient after the reinterpretation of the Lövenheim--Skolem theorem in Hilbert
+arithmetic/ mathematics as above.
+
+\omitted
+
+Summarizing, one highlights de Broglie's conception to be relevant even ontomathematically as it
+builds a bridge over Modernity's taboo for not connecting directly physics and mathematics. The
+already articulated equation, namely $E = h\Hfrac $, or $E = h\Hbr $ corresponds to the final
+target. It makes clear ``creatio ex nihilo'' since ``E'' means anything being physical, or a
+``thing'' versus $\Hfrac $ being physically ``nothing'' (classical information), e.g. a ``word''
+(unlike ``God's Word'' after creating the world).
+
+\omitted
+
+That is, de Broglie's frequency is reinterpretable ontomathematically as a ratio of reversibility to
+irreversibility. Indeed, this is true because: (1) frequency is dimensionless ``turns per unit
+time''; if reversibility $H_{(d=2)\leftrightarrow (d=3)}$ and irreversibility $H_{(d=2)\to (d=3)}$,
+then (via the Planck constant able to transform ontomathematically information onto the physical
+quantity of action): $E= hf= h.\Hbr $: the ontomathematized Einstein (his photoeffect equation) --
+Planck (constant -de Broglie (wave) structure.
+
+Then, the step to information is natural: a bit = elementary relation of reversible: irreversible,
+that is, and formally,
+$[I]_{\mathit{bits}}=\frac{[H_{(d=2)\leftrightarrow(d=3)}]}{[H_{(d=2)\to(d=3)}]}$\eqmark{eq:Ibits} =
+the number of elementary binary choices for any structure to be unambiguously determined so that it
+is a natural number for mental or proper mathematical structures, but it is a limit ordinal
+(respectively, a dual natural number in the twin copy of Peano arithmetic) as for any material
+structure featured by a certain nonzero energy and studied by physics. So, indeed: $E= hI$, an
+ontomathematical and generalized conservation law: energy $\to _{\mathit{generalization}}\to$
+(information $\leftrightarrow$ reversible -- irreversible ratio). \hc{1}
+
+\omitted
+
+(5) A possible stage of the intended ``unfolding'' is the successor and anti-successor functions in
+Hilbert arithmetic (in a narrow sense) to be derived from the complete GKS argument. The roadmap can
+be: (1) two domains $H_{d=2}$ (possibility / reversible / proto) and $H_{d=3}$ (actual /
+irreversible / measured) are involved; (2) one defines a measurement map M: $H_{d=2} \to H_{d=3}$
+capturing GKS collapse (many$\to$one); (3) Use an apparatus + sequencing protocol to produce an
+iteration mechanism; that yields a canonical successor operator S on (a subset of) $H_{d=3}$; (4)
+one defines the anti-successor A (a generalized inverse / one $\to$ many relation) sending an actual
+state to its preimage family in $H_{d=2}$; (4) one proves the basic algebraic properties and shows
+how these correspond to Peano-style successor behavior (and where the gap to full Peano remains);
+(6) one gives a short categorical framing.
+
+\omitted
+
+The measurement/ choice map $M_{A}$ is ``many $\to$ one'': For a fixed apparatus A, one defines
+$M_{A}: P^{*}\to O^{*}$ so that for $p\in P, M_{A}(p)$ is the actual outcome (an eigenstate of A)
+realized when the proto-parameter $p$ is actualized under the apparatus $A$. GKS guarantees that
+$M_{A}$ is \textit{contextual} and generally \textit{many $\to$ one}: many proto-parameters map to
+the same actual outcome. Its properties are: $M_{A}$ is surjective onto the set of outcomes
+compatible with $A$. Preimages $M_{A}^{-1}(\omega )$ are in general nontrivial (many-element)
+blocks: the reversible possibility families that collapse to a single state $\omega$. This map is
+the ontomathematical equivalent of a choice function being applied (the forward collapse /
+``choice'' from the pool of possibilities).
+
+The anti-successor function is a generalized inverse function; ``one$\to$many''. Its definition
+would be the following. For a certain apparatus A, one defines the anti-successor relation (or
+multivalued map): $M^{*}_{A}: = M_{A}^{-1}: O^{*}\to P^{*}(P^{*})$ by $M^{*}_{A}(\omega ) = \{p\in
+P^{*}\mid M_{A}(p) = \omega \}$. The interpretation is: $M^{*}_{A}(\omega )$ is the entire
+reversible family of proto-parameters that would produce the outcome $\omega$ under the apparatus A.
+This is the ``one-many'' mapping proposed to be the reverse of choice. The key facts are: $\forall
+\omega  \in O^{*}, M^{*}_{A}(\omega ) \neq \emptyset$; $M_{A} \circ M^{*}_{A}$ is the identity in
+$O^{*}$ in the sense of images: $\forall \omega  \in O^{*}, M_{A}(M^{*}_{A}(\omega ) = \{\omega \}$
+(reading the left as the image of a set under $M_{A}$.) $M^{*}_{A}$ is not a function in general (it
+is set valued). It is a right-inverse in the relation sense. This is the anti-successor: from an
+actual outcome, recover the reversible multiplicity that could have produced it.
+
+\omitted
+
+The suggested protocol is: (1) given an apparatus $A$; (2) a deterministic re-preparation rule $R$
+that (given the last actual outcome $\omega$ ) selects a \textit{canonical} proto-parameter
+$p_{\omega } \in M^{*}_{A}(\omega )$ to be the seed for the next measurement. This is crucial: $R$
+is a rule that picks one element from the preimage set. In practice, $R$ may be ``the simplest/
+least/ nominal'' selection rule: ontologically (really, ``ontologically'' rather than
+ontomathematically), it corresponds to a disciplined choice, e.g. canonical naming convention.
+
+Given $R$, one defines the \textit{operational} \textit{successor} on $O^{*}$ as the map: $S_{A, R}:
+O^{*}\to O^{*}; S_{A, R}(\omega ): = M_{A}[R(\omega )]$ thus implying the following interpretation.
+One starts with actual $\omega$; uses $R$ to pick a canonical proto-parameter $p_{\omega }$ from the
+reversible family of $\omega$; measures that proto-parameter to obtain the next actual state $S_{A,
+R} (\omega )$.
+
+\omitted
+
+\stmt{st:successor}{Successor and anti-successor from GKS}The succinct conclusion is the following.
+Successor \textbf{S} arises naturally from GKS once an apparatus A is fixed, and a canonical
+re-preparation/section R. Formally, $S= M_{A}\circ R$. Anti-successor $M^{*}_{A}$ is the generalized
+inverse (fiber map) sending an actual state to the set of proto-parameters that could have produced
+it: $M^{*}_{A}= M_{A}^{-1}$. Peano behavior for $S$ requires additional ``ontomathematical'' axioms
+(existence of a least element, injectivity, orbit completeness / $\omega$-type, and induction).
+These are exactly the hypotheses earlier motivated via human finitude + the principle of physical
+and mathematical induction. Conceptually: collapse = forward choice (many $\to$ one), anti-successor
+= reverse choice (one $\to$ many), successor = iterated, canonicalized re-choice; the Peano
+successor is an emergent operator built from these primitives.
+
+\#\#\#Though the above consideration is in detail, it is in fact too complicated for deducing the
+proof since it is in the framework of the model of ontomathematics within the standard mathematics.
+(As if one proved Lobachevsky geometry's featuring theorems within Poincaré's model of chords in a
+circle.) However, one can easily infer it as a corollary from the theorem in Section I that $H_{d=2}
+\to H_{d=3}$ implies AC (and thus WOT), and the reverse AC follows from $H_{d=3} \to H_{d=2}$. The
+necessary missing step is the demonstration that the reverse AC implies the reverse and
+anti-isometric WOT:
+
+Let an infinite set is well-ordered after applying AC ``infinitely many'' times thus well-ordering
+not only all arithmetic ordinals (= natural numbers), but also all limit ordinals. Now, the reverse
+AC starts restoring the initial infinite set in a ``coherent'', unordered set. The only possible
+option is to start from the last (i.e. ``greatest'') limit ordinal since the reverse AC can
+immediately access only it: that is, without the complementary (and hence impossible) assistance of
+the straight AC. So, the reverse AC ``takes'' that last limit ordinal and returns it back into the
+initial set as one of its elements without any ordering (just as the primordial semantic ``broth''
+of ``God's Word'' needs). Since the last ordinal is already removed after the well ordered sequence
+after WOT, the reverse AC (again without the assistance of the straight AC) can take only the
+penultimate limit ordinal and then, return it into the primordial semantic ``broth''. Obviously,
+that is a monotonic scheme can be repeated again and again while all limit and arithmetical ordinals
+would be returned back though one by one in an unambiguous reverse sequence. That reverse sequence
+is exhaustively described by its anti-isometric function successor thus generating the dual twin of
+Peano arithmetic after keeping all the rest axioms identically.
+
+\stmt{st:ac-wot}{AC = WOT and its reverse}Consequently, and summarizing, both transitions, $H_{d=2}
+\to H_{d=3}$ and $H_{d=3} \to H_{d=2}$, imply accordingly ``AC=WOT'' and ``reverse AC =
+anti-isometric WOT'' thus the two dual twins of Peano arithmetic constituting Hilbert arithmetic (in
+a narrow sense). \xr{\ref{st:levels}}
+
+\section{ABOUT THE GENERALIZATION OF THE APPROACH OF HILBERT ARITHMETIC FOR DEFINING ANY SET
+EQUIVALENTLY ON THE HIERARCHICAL LEVEL OF ITS ELEMENTS BY THEIR DUAL DOUBLING}
+
+\ednote{Generalises the doubling to any set and links it to quantum gravity. Omitted here: the
+``logical EPR'' illustration and the Boolean calculation.}
+
+Though the consideration in the present section is rather indirect to the ``fundamental theorem of
+the universe'' (which reasons and proves only that ontomathematics implies ``creatio ex nihilo'' in
+a rigorous and necessary way), it reformulates set theory and thus the foundations of mathematics as
+a ``side effect'' however exceptionally important for mathematics and logics since it links
+arithmetic, set theory, and logics simply and symmetrically.
+
+The core question is to be how the wholeness (that of a set in this case) can be represented on the
+level of its parts (or ``elements'' in set theory). As after Russell's theory of types, and thus
+rather in the scope of classical propositional logic, it means the relation of two hierarchical
+levels, a problem resolved by Russell himself by stigmatizing all self-predicativity in mathematics
+as a form of vicious circles. However, that approach generates huge (not only technical) troubles
+about the complete release of mathematics from all self-predicativity with it comparable with those
+which faces Hilbert's original program for mathematics to be grounded only on arithmetic%
+\footnote{Though Hilbert arithmetic resurrects his idea, it simultaneously rejects Hilbert's own
+approach since mathematics is impossible to be founded on a single copy of Peano arithmetic.}.
+
+\omitted
+
+Meaning that, one realizes Hilbert arithmetic's own contribution as follows. For any set regardless
+of being finite or infinite an unambiguous dual counterpart is introduced, so that they coincide in
+``classical'' set theory (where one means no ``entangled'' or ``curved'' sets) analogically to the
+coincidence of the covariant and contravariant representations in Euclidean geometry being
+inherently ``flat''. As for the Peano arithmetic corresponding to both dual twin sets it is
+idempotently anti-isometric in the flat case thus obeying rigorous complementarity similar to that
+in ``classical'' quantum mechanics before being attacked by the EPR obstruction.
+
+However, if one admits any non-zero entanglement of the two dual copies of the same set (thus as if
+``curved''), a necessary violation of the set-theoretical and logical, i.e. Boolean equivalent of
+Bell's inequalities follows. Their observance/ violation would distinguish their intersection after
+``classical'' set theory (obeying the equivalent of Bell's inequality) from ``entangled sets''
+(violating them) so that one dare allow for two sets to be (possibly) more linked than to be only
+identical. Obviously, a conjecture seeming to be ridiculous and absurd for common sense's prejudice
+shared during Modernity (including by its science), but corresponding to quantum correlations in the
+area of $[2 2; 2$] in Bell's original equations which are sufficient, but not necessary conditions
+for entanglement.
+
+\omitted
+
+\stmt{st:set}{A set doubles its elements}Summarizing, what is the ``set'' (rather in Hilbert
+arithmetic/ mathematics, but it can be directly translated in the standard mathematics) doubles its
+elements by their dual counterparts: initially, in a ``flat'', or arithmetically anti-isometric way.
+Then, it can be easily and conservatively generalized to arbitrarily ``curved'' (respectively,
+entangled) qubits equivalent (after their representation as Bloch spheres) to pseudo-Rieamanian
+space of general relativity. \xr{\ref{st:duality}}
+
+As for the present study's subject, that approach to the concept of ``set'' demonstrates how
+fundamental contemporary physics (general relativity and quantum mechanics) follows immediately from
+Hilbert arithmetic/ mathematics in an unambiguous and necessary logical way, even as corollaries so
+that the simpler and ``flat'' case is yet mathematics, and its ``curved'' generalization is already
+physics. The Cartesian abyss of Modernity, in particular dividing mathematics and physics to be on
+its opposite shores, is now bridged as the ``curving'' of Hilbert arithmetic/ mathematics resulting
+in the two most fundamental and very well confirmed theories of contemporary physics: general
+relativity and quantum mechanics (which implies more or less directly the Standard model as the
+``flat'', ``classical quantum mechanics).
+
+The ``curving'' at issue (now demonstrating its ontomathematical origin) is to be described by
+quantum gravity: a theory inherently prohibited in Modernity since it would violate its taboo
+mathematics (``mind'') and physics (``body'') not to be linked (just what quantum gravitation does):
+so within that abyss, philosophy situates the ``human figure'' due to its monopoly of deciding both
+shores to be connected by a given mathematical model (after which it is heralded to be a ``theory')
+or not; respectively, theology situates ``God'' gifted by the same monopoly, which transfers partly
+to humankind derivatively gifted by free will unlike all the rest entities in the world (being
+expressly postulated in German classical philosophy more or less following Descartes).
+
+So, science (by physics, astronomy, cosmology, and cosmogony) creates the ostensibly scientific myth
+of the Big Bang, and (Christian, for example) religion and theology involve the Bible's ``Genesis''
+which the present study demonstrates to be not less ``scientific'' than the former: after the
+conception of the primordial semantic ``broth'' consistent to John (1:1) and God's ``Word''.
+However, the proper scientific method is ontomathematical, thus substituting both myths, in fact
+originating from humankind's ignorance about the fundamental theorem of the universe showing as the
+world appears from nothing in virtue of the only mathematical (rather ontomathematical) necessity
+thus not needing either the ``Big Bang'' or God's creation. In other words, the world is
+(philosophically, ``Being'') because it cannot but be.
+
+\section{ABOUT THE SET-THEORETICAL DEFINITION OF INFORMATION AND QUANTUM INFORMATION VIA THEIR UNITS
+OF BIT AND QUIBIT}
+
+\ednote{Defines the bit and the qubit from the twin arithmetics. Little is omitted.}
+
+Claude Shannon introduced the concept of information to be relevant to communication and thus to technique%
+\footnote{The context of a few most influential papers about the definition of information, its
+generalizations, its interpretations as a physical quantity linkable to thermodynamic entropy:
+Bennett (\yc{bennett1982}{1982}); Brillouin (\yc{brillouin1951}{1951}); Chaitin
+(\yc{chaitin1966}{1966}); Hartley (\yc{hartley1928}{1928}); Holevo (\yc{holevo1973}{1973}); Jaynes
+(\yc{jaynes1957}{1957}; \yc{jaynes1957a}{1957a}); Jaynes, E. T. (\yc{jaynes1957a}{1957a});
+Kolmogorov (\yc{kolmogorov1965}{1965}); Kullback, Leibler (\yc{kullback1951}{1951}); Landauer
+(\yc{landauer1961}{1961}); Neumann (\yc{neumann1932}{1932}); Rényi (\yc{renyi1961}{1961});
+Schumacher (\yc{schumacher1995}{1995}); Shannon (\yc{shannon1948}{1948}); Shannon, Weaver
+(\yc{shannon1949}{1949}); Solomonoff (\yc{solomonoff1964}{1964}); Szilard, L.
+(\yc{szilard1929}{1929}); Tsallis (\yc{tsallis1988}{1988}); Wiener (\yc{wiener1948}{1948}); Zurek
+(\yc{zurek1989}{1989}); Wheeler (\yc{wheeler1990}{1990}); etc.}. However, Norbert Wiener generalized
+as a fundamental quantity for the newly introduced by him science of cybernetics shared by all kinds
+of systems whether natural or technical. Its link to the physical quantity of entropy was expressly
+articulated and investigated.
+
+\omitted
+
+From the viewpoint sketched in the previous section, quantum information is the dual counterpart of
+quantum gravitation%
+\footnote{The holographic principle is absolutely consistent with the advocated viewpoint (even
+being inferrable from the ;atter) since limit ordinals, respectively, the dual qubit Hilbert space
+can be interpreted as the enveloping surface of spacetime: e.g., Bolotin 2024; Giambruno 2025;
+Lengyel (\yc{lengyel2025}{2025}; \yc{lengyel2024}{2024}); Manin, Marcolli 2001). About the
+holographic principle in the present context: Almheiri, Engelhardt, Marolf, Maxfield
+(\yc{almheiri2019}{2019}); Bekenstein (\yc{bekenstein1981}{1981}; \yc{bekenstein1973}{1973}); Bousso
+(\yc{bousso2002}{2002}; \yc{bousso1999}{1999}); Gubser, Klebanov, Polyakov (\yc{gubser1998}{1998});
+Fischler, Susskind (\yc{fischler1998}{1998}); Hartshorn (\yc{hartshorn2026}{2026}); Hawking
+(\yc{hawking1975}{1975}); Hooft (\yc{hooft1993}{1993}); Hubeny, V. E., M. Rangamani, T. Takayanagi
+(\yc{hubeny2007}{2007}); Maldacena, Susskind (\yc{maldacena2013}{2013}); Maldacena
+(\yc{maldacena1998}{1998}); Pastawski, Yoshida, Harlow, Preskill (\yc{pastawski2015}{2015});
+Penington (\yc{penington2020}{2020}); Raamsdonk (\yc{raamsdonk2010}{2010}); Ryu, Takayanagi
+(\yc{ryu2006}{2006}); Susskind (\yc{susskind2016}{2016}; \yc{susskind1995}{1995}); Witten
+(\yc{witten2025}{2025}; \yc{witten1998}{1998}); etc.}, and thus falling in the ``forbidden zone'' of
+the abyss between physics and mathematics, tabooed by Modernity. On the contrary, the heralded
+ontomathematical Postmodernity forces its study to be fundamental and philosophical; particularly as
+for the foundations of mathematics especially insofar it is just ``Hilbert mathematics'', thus
+properly relevant to ontomathematics. \hc{2}
+
+So, and from quantum information as the generalization of ``classical'' quantum mechanics, thus via
+the qubit Hilbert space equivalent to ``Hilbert arithmetic in a wide sense'', information (both
+classical information in Hilbert arithmetic in a narrow sense and quantum information in Hilbert
+arithmetic in a wide sense) enters the foundations of Hilbert mathematics as a rigorous and
+mathematical description of the abyss thoroughly tabooed by Modernity and therefore by the standard
+(Gödel) mathematics: expressly emphasized by the Gödel dichotomy about the relation of arithmetic to
+set theory.
+
+\stmt{st:bit}{Bit and qubit from the twin arithmetics}The reformulation of set theory as it is
+cursorily sketched in the previous section directly involves both classical binary (to be ``flat'')
+and quantum, i.e. ``qubit'' (to be arbitrarily ``curved'') information (or ``informations'' if one
+opposes them to each other). So, given both dual Peano arithmetics: $\{n_{i}\}_{i=1}^{S=i+1}$ and
+its idempotent counterpart $\{n_{j}\}_{j=\omega }^{S=j-1}$, any pair $\{n_{i}, n_{j}\}_{i=j}$ is
+obviously a bit of information since the choice of either $n_{i}$ or $n_{j}$ excludes the choice of
+its counterpart (accordingly, either $n_{j}$ or $n_{i}$) since they are anti-isometric to each other
+(which in turn represents the more general concept of mathematical ``duality'' or physical
+``complementarity''): so, chosen $n_{i}$, it implies the ``straight'' function successor, $S= i+ 1$
+being contradictory to the ``reverse'' function successor, $S= j-1$, consequently excluding,
+$n_{j}$. In other words, and utilizing the standard visualization of a bit by a Turing machine tape
+sell, one is forced to choice in a mutually excluding each other way either ``0'' (conventionally,
+for the choice of any natural number belonging to $\{n_{i}\}_{i=1}^{S=i+1}$) or ``1''
+(conventionally, for the choice of any natural number belonging to $\{n_{j}\}_{j=\omega }^{S=j-1}$).
+Therefore any pair $\{n_{i}, n_{j}\}_{i=j}$ is isomorphic to a bit of information, and one is able
+to introduce information as a proper mathematical variable if and only if it is measured in the
+so-defined, i.e. Hilbert-arithmetically units of bits), therefore in the very foundations of
+mathematics, once it is Hilbert mathematics obeying Hilbert arithmetic. \xr{\ref{st:bit2},
+\ref{st:duality}} \hc{3}
+
+Respectively, one introduces the ``curved'' case, i.e. quantum information by the corresponding
+counterparts of $\{n_{i}, n_{j}\}_{i=j}$(belonging to Hilbert arithmetic in a narrow sense): that
+is, $\{Q_{i}, Q_{j}\}_{i=j}$ thus belonging to Hilbert arithmetic in a wide sense: since in the
+former case, about Peano arithmetics, it is impossible to involve ``entanglement'' (at least
+immediately, without referring to their counterparts in Hilbert arithmetic in a wide sense). In
+other, rigorous and mathematical words, $\forall \{Q_{i}, Q_{j}\}_{i=j}: \exists _{1}Q_{ij}\neq 0$
+implies that $Q_{i}, Q_{j}$ are entangled since they satisfy its definition: namely, the system of
+$Q_{i}, Q_{j}$ is impossible to be factorized to a tensor product of $Q_{i}$ and $Q_{j}$ in any way
+just due to the nonzero residuum of $Q_{ij}$.
+
+\omitted
+
+One can immediately notice that both quantum and classical information (after being already
+understood in (and by means of) the foundations of Hilbert arithmetic/ mathematics) originate from
+mathematical duality or physical complementarity. Even more, the observation that (i.e., vice versa)
+information (both classical and quantum) in turn implies mathematical duality and physical
+complementarity is almost obvious and thus rather trivial. Indeed, given classical information and
+Peano arithmetic, it implies the dual counterpart of Peano arithmetic, and given quantum information
+(thus entanglement), and the one of both qubit Hilbert spaces, it implies analogically its dual
+counterpart.
+
+As for the present study's proper subject reasoning ``creatio ex nihilo'' thoroughly
+ontomathematically and thus only by the mathematical necessity rather than by any mythical ``cause''
+such as the ``Big Bang'' or God's ``Creation'', the introduction of classical and quantum
+information in the foundations of mathematics directly implies the ``creation from nothing'' since
+the existence of the dual counterpart forces that. In the case of Hilbert arithmetic in a narrow
+sense, that is already demonstrated above: as the dual counterpart implies the actual infinity of
+set theory and thus it needs the permanent finite growth of the (conventionally ``straight')
+function successor under the axiom of induction (in turn implying for that growth to be inherently
+and only finite).
+
+\stmt{st:dark}{Conjecture: quantum information as dark energy}One can naturally conjecture that
+quantum information (until now introduced in the ontomathematical framework of Hilbert mathematics)
+is to be immediately identified with ``dark energy'' (from which ``dark matter'' follows under the
+condition for ``mass at rest'')%
+\footnote{Dark matter and dark energy are very well confirmed: Abbott, (\yc{abbott2018}{2018}); Alam
+(\yc{alam2017}{2017}); Blumenthal, Faber, Primack, Rees (\yc{blumenthal1984}{1984}); Clowe
+(\yc{clowe2006}{2006}); Davis, Efstathiou, Frenk, White (\yc{davis1985}{1985}); DESI Collaboration
+(\yc{desicollaboration2025}{2025}); Eisenstein (\yc{eisenstein2005}{2005}); Faber, Gallagher
+(\yc{faber1979}{1979}); Heymans (\yc{heymans2021}{2021}); Hinshaw (\yc{hinshaw2013}{2013}); Komatsu
+(\yc{komatsu2011}{2011}); Perlmutter (\yc{perlmutter1999}{1999}); Planck Collaboration
+(\yc{planckcollaboration2020}{2020}; \yc{planckcollaboration2014}{2014}); Riess
+(\yc{riess1998}{1998}); Rubin, Ford (\yc{rubin1970}{1970}); Rubin, Thonnard, Ford
+(\yc{rubin1980}{1980}); Spergel et al. (\yc{spergel2003}{2003}); Zwicky, F. (\yc{zwicky1937}{1937};
+\yc{zwicky1933}{1933}); etc.} once one projects ontomathematical reality out of Plato's ``cave'' as
+``shadows'' on its ``wall'' for ``people chained'', in fact, by Modernity. So, after restricting to
+that particular physical viewpoint, the direct physical cause (corresponding to the proper
+ontomathematical reason) for ``creatio ex nihilo'' is ``dark energy (and matter)'', i.e. quantum
+information, permanently generating ``light energy (and matter)'' after its decoherence (so, one can
+interpret the approximate ratio of dark energy (and matter) to light ones, about 20:1 as the
+corresponding degree of the universe's decoherence, though purely mathematically the decoherence of
+the universe as its creation from ``nothing'' should be infinite: therefore generating a paradox or
+problem to be resolved in the future.
+
+\stmt{st:ftu}{The fundamental theorem of the universe}The proper (in a narrow sense) ``fundamental
+theorem of the universe'' is a corollary from the already proved above generation of new and new
+natural numbers by itself due to the function successor deduced from the GKS threshold in the
+``straight'' direction $(H_{d=2} \to H_{d=3})$. The same threshold but in its idempotent
+(conventionally ``reverse'') direction: $(H_{d=3} \to H_{d=2})$ implies its anti-isometric
+counterpart: $S: = j-1$ and thus the dual Peano arithmetic: $\{n_{j}\}_{j=\omega }^{S=j-1}$.
+However, insofar Hilbert arithmetic does not allow for neither quantum correlations nor entanglement
+(respectively, any violation of Bell's inequalities) to be inferred from it immediately, the
+complete (or proper in a narrow sense) ``fundamental theorem of the universe'' is to be proved as
+for Hilbert arithmetic in a wide sense though it is an almost trivial corollary of the corresponding
+observation for the Hilbert arithmetic in a narrow sense as above. \xr{\ref{st:flt-ftu},
+\ref{st:ftu-from-flt}}
+
+\section{THE FUNDAMENTAL THEOREM OF THE UNIVERSE}
+
+\ednote{States and argues the theorem. Omitted here: the discussion of physical dimensions and of
+the value of the Planck constant, the logical aside on material implication, and the remarks on
+contemporary cosmogony.}
+
+So, the starting point is the monotonic growth of the (conventionally, ``straight'') function
+successor $S= i+ 1$ already deduced from the equivalence of the axiom of choice (and thus,
+``AC=WOT'') from the ``straight'' transition $H_{d=2} \to H_{d=3}$ through the GKS threshold as for
+Hilbert arithmetic in a narrow sense. Since all consecutive units of Hilbert arithmetic in a narrow
+sense (respectively, those of the ``straight'' Peano arithmetic) are the classes of equivalence of
+all possible values of a qubit (in other words, an ``empty qubit'' in which no value has been yet
+recorded), the former monotonic growth implies the monotonic growth of ``empty qubits''.
+
+In fact, that monotonic growth (above deduced from the GKS threshold) is initially embedded in the
+separable complex Hilbert space (from where it is translated into the qubit Hilbert space) due to
+the equivalence of its (as if ``arithmetic'') vector representation and its (as if ``set
+theoretical'') function representation%
+\footnote{And the GKS theorems are the necessary and sufficient condition for the equivalence of the
+vector and function representations of the separable complex (and thus, qubit as well) Hilbert space
+proved as above as in other papers (Penchev \yc{penchev2025aug4}{2025 August 4}).}.
+
+\stmt{st:planck}{The Planck constant ascribed to each unit of counting}The next and crucial step is
+that one ascribes the elementary action of the Planck constant to any bit, empty qubit, and recorded
+qubit (i.e., belonging to a certain, including qubit wave function: therefore describing a real
+physical quantum state); in other words, and speaking loosely, to the permanent (for the function
+successor), but nonetheless always finite (for the axiom of induction) counting itself featuring
+Hilbert arithmetic in both narrow and wide sense. In fact, the ascription at issue is postulated
+(though rather implicitly) in ontomathematics by the identification of the proper mathematical
+Hilbert arithmetic in a wide sense and the qubit Hilbert space of quantum information (equivalent to
+the separable complex Hilbert space of ``classical'' quantum mechanics): and it is reasoned and
+justified by interpreting the Kochen--Specker theorem in a rather philosophical manner:
+\xr{\ref{st:planck-flt}}
+
+\omitted
+
+Obviously, the counting due to the function successor $S= i+ 1$ is postulated to be uniform, even,
+and steady. Its generalization to $S= i+ \mathit{const}$ would not less uniform and thus reducible
+to the former after the convention: ``$\mathit{const}= \mathit{unit}= 1$''. So, the essential
+generalization would be $S= i+ U(i)$ where ``$U(i)$'' would mean a variable unit and resultatively,
+a variable function successor. Since the uniform counting by the function successor is now
+interpreted to be equivalent to the uniform growth of action (as if $S= S_{i}+ h$ where $S$ is
+action, and $h$ is the Planck constant), it can be considered as an arithmetic equivalent (i.e.
+always finite due to the axiom of induction) of the Löwenheim--Skolem countable model of the Noether
+(\yc{noether1918}{1918}) first theorem%
+\footnote{Completely reasoned and justified in another paper (Penchev \yc{penchev2025may7}{2025 May
+7}).}. So, the unit (weather ``1'', ``const'' or ``$U(i)$'') of the function successor after
+reinterpreting it to ``count the Planck constants'' is that energy ascribed to the ``Big Bang''
+(before the discovery of ``dark matter \& energy''): in other words, the total energy of the
+universe under the law of energy conservation after the Big Bang measured in the number of the
+Planck constants per a unit $i$ (i.e. an arithmetic equivalent of Newton's uniform, even-flowing
+time). Of course, that number would be monstrously huge, but nonetheless finite and constant after
+the ``classical Big Bang'' postulating that the full energy of the universe has appeared ``ex
+nihilo'' at the very moment (as if ``$t= 0$'') of the Big Bang after which it is constant under
+energy conservation forever. One can introduce an arithmetic derivative%
+\footnote{Reasoned in complete detail the same paper cited in the previous footnote.} $\frac{\Delta
+S}{\Delta i}=\frac{dS}{di}= E_{U}$ where $E_{U}$ is the total constant energy of the universe after
+energy conservation. Resultatively, two alternative cosmogonic pictures inconsistent to each other
+appear: (1) the classical Big Bang; (2) that after the fundamental theorem of the universe:
+
+(1) The classical Big Bang means the following. Somehow the Big Bang has happened though that
+phenomenon implies a colossal violation of energy conservation since the total energy of the
+universe has been suddenly created from nothing at the very moment (``$t= 0$'') of the Big Bang:
+obviously, a ridiculous statement contradicting both common sense and scientific explanation.
+However, the ``theory'' of the classical Big Bang merely taboos it as a ``singularity'' utilizing
+once again the ``paradox of material implication'' that the statement ``a false premise implies a
+true conclusion'' is true. So, the obviously false premise of the classical Big Bang implies the
+``true'' picture depicted by contemporary physics under energy conservation, but this statement is
+true after the material implication paradox, which is absolutely enough for today's science
+belonging to Modernity and confessing its prejudice about ``creation ex nihilo''
+
+\omitted
+
+(2) So, the fundamental theorem of the universe can be interpreted to exploit the violation of
+energy conservation once the Big Bang premise is established to be nonsense. The theorem at issue
+replaces the classical pair of the Big Bang \& energy conservation after it -- with the newly
+introduced one: no Big Bang \& the permanent violation of energy conservation thus creating the
+universe ``ex nihilo'', more exactly, from the ``massless and energyless'' (i.e. zero energy)
+information, constantly after interpreting arithmetic counting $S= i+ 1$ of the function successor
+to be the physical counting $S= S_{i}+ h$ implying in turn $\frac{\Delta S}{\Delta i}=\frac{dS}{di}=
+E_{U}$.
+
+In a proper mathematical sense, the former and latter cosmogonic pictures are equivalent to each
+other. However, their conclusions about science and human cognition are diametrically opposite: the
+former not only forbids, but taboos any investigation situated to be about whatever within the
+Cartesian abyss, including the notorious ``creatio ex nihilo'' to be ostensibly ``anti-scientific'',
+``pseudo-scientific'', ``quasi-scientific'', etc., stigmatizing it and expelling it out of science.
+On the contrary, the alternative which can be called ``postmodern science'' encourages and promotes
+that research, including the ``fundamental theorem of the universe''.
+
+The latter cosmogonic picture explains the Big Beginning (about 15 billion years ago according to
+contemporary astronomy and cosmology) differently. Actually, the universe as if counts, ticks
+``tick-tock'' permanently just as the physically interpreted function successor needs therefore
+creating time by virtue of that ``tick-tock'': if one takes all time created by that ``tick-tock''
+of the universe it, would be those approximately 15 billion years, which the standard cosmology
+explains otherwise: they are all the period from the Big Beginning until now rather than all the
+time produced by the universe's permanently ``tick-tock'' and only ad hoc imaginarily projected back
+on the mythical Big Beginning.
+
+One can wrongly admit that ``God'' is to be the ultimate cause of that permanent counting of the
+universe: not at all. As after Laplace: ``Je n'avais pas besoin de cette hypothèse-là''. What causes
+that ``tick-tock'' by virtue of an ontomathematical, mathematical and thus proper scientific
+necessity is the the holistic wholeness of the universe due to its definition to be all, and
+consequently, a single one since not being a single one implies not to ``be all'' because there
+would exist something out of that ``all''. Indeed that wholeness at issue reasons the anti-isometric
+dual Peano arithmetic (in both narrow and wide senses) which in turn implies for the ``straight''
+counterparts to ``tick'' after the ``tick-tack'' of the function successor unlimitedly, but forever
+finitely under the axiom of induction.
+
+\stmt{st:causa-sui}{The universe as causa sui}So, the universe is ``causa sui'' since it causes its
+own creation of itself in itself, and by itself, definitively being all, the single wholeness: that
+``Genesis'' needs neither ``God'' nor the ``Big Bang'', but only ontomathematics and thus being
+thoroughly within human cognition. \hc{4}
+
+\omitted
+
+Following the same Copernican analogy, the contribution of the fundamental theorem of the universe
+is rather philosophical and methodological, in fact ontomathematical since it changes the Gestalt
+and even only it: from the Big Bang cosmogony under energy conservation to that of no Big Bang under
+quantum information conservation. Thus, it claims rather a new and better paradigm than a new and
+better theory. One can refer to the paradox of the heliocentric system: initially, its predictions
+were worse than those of the geocentric system perfected by many enough ``Ptolemaic epicycles''.
+Indeed, the Copernican revolution created not a better theory (in fact it created a worse theory),
+but a better paradigm, in talweg of which theories much more matching reality than geocentric system
+(though counterfactually, the latter could also be perfected by new and new ``Ptolemaic epicycles''
+if all scientists were not abandon the old paradigm) were gradually introduced one after one.
+
+\section{INSTEAD OF CONCLUSION ABOUT HOW THE FUNDAMENTAL THEOREM OF THE UNIVERSE IMPLIES THE “BIG
+BANG” FOR PEOPLE “CHAINED BY MODERNITY TO WATCH SHADOWS ON THE CAVE'S WALL”)}
+
+\ednote{Argues that the two paradigms are formally equivalent under quantum invariance. Omitted
+here: the first of the two approaches and the detail on reference frames.}
+
+\omitted
+
+Fortunately, the necessary Gestalt change has been already in detail reasoned and justified in other
+papers (e.g., Penchev \yc{penchev2021jun9}{2021 June 9}). Its approach is thoroughly relevant to the
+present context since it investigates how quantum gravitation can be interpreted to be a
+conservative extension of general relativity thus including the latter as a particular case of the
+former in a way following and developing further, but maximally exactly corresponding to Einstein's
+style and talweg of thought. So, his concept of non-inertial reference frame is to be conservatively
+generalized by the concept of discrete reference frame (called also ``quantum'' or ``external''
+reference frame because of considerations in detail in the just cited paper) by introducing
+references frames and corresponding mechanical motions represented relative to those, which are
+neither smooth nor continuous; in other words and speaking loosely, they are transformable into each
+other only by a sudden (accomplished for $t= 0$) ``quantum leap''.
+
+\omitted
+
+\stmt{st:qrel}{Principle of quantum relativity}So, one needs a principle of relativity more general
+than that involved by general relativity (which can be a little jokingly called, the ``principle of
+more general relativity'', or seriously enough: the ``principle of quantum relativity''). Rigorously
+formulated, it posits that all physical laws obey quantum relativity covariance rather than only
+general relativity covariance restricting the former only to all smooth (i.e. non-discrete reference
+frames). So, quantum gravitation generalizes Einstein's gravitation in order to include all quantum
+reference frames or all phase transition reference frames (including that ``from within the universe
+to out of the universe'' necessary for the present proof).
+
+\omitted
+
+Once, all physical laws obey that ``more general'' or quantum covariance, it implies that any
+empirical or experimental confirmation of the Big Bang paradigm%
+\footnote{Those observational and experimental confirmations are given in: Bennett, et al.
+(\yc{bennett2003}{2003}); Burles, et al. (\yc{burles2001}{2001}); Dicke, Peebles, Roll, Wilkinson
+(\yc{dicke1965}{1965}); Freedman, et al. (\yc{freedman2001}{2001}); Eisenstein, et al.
+(\yc{eisenstein2005}{2005}); Hinshaw, et al. (\yc{hinshaw2013}{2013}); Hubble
+(\yc{hubble1929}{1929}); Mather, et al (\yc{mather1990}{1990}); Penzias, Wilson
+(\yc{penzias1965}{1965}); Perlmutter, et al. (\yc{perlmutter1999}{1999}); Planck Collaboration
+(2020: 2018; 2016; 2014); Riess, et al. (\yc{riess2022}{2022}; \yc{riess2016}{2016};
+\yc{riess1998}{1998}); Smoot, et al (1992); Spergel, et al. (\yc{spergel2003}{2003}); Steigman
+(\yc{steigman2007}{2007}); etc.} can be equivalently represented in the paradigm of the fundamental
+theorem of the universe. The analogy to the equivalence of any evidence of either heliocentric or
+geocentric system under general relativity is only generalized in a conservative way following the
+afore-sketched transition to quantum gravity:
+
+\omitted
+
+On the contrary, ontomathematical Postmodernity removes that ``taboo'' as only a serial human
+conventionality therefore not originating from nature itself and needing not more that the Gestalt
+change from physics (standalone, gapped and opposed to mathematics) to ontomathematics in which
+physics and mathematics are inherently merged smoothly or at least bridged not needing the mediation
+of humans' (or ``God's'') decisions any more. Then, and particularly, under quantum covariance all
+those observations ostensibly confirming the Big Bang cosmogony and cosmology can be equivalently
+represented in the language of the fundamental theorem of the universe so that all those external
+influences are rewritten as already allowed (in ontomathematical Postmodernity) violations of energy
+conservation but nonetheless obeying the more general conservation of quantum information (after
+which, in particular, creatio ex nihilo is usual and able to replace the Big Bang).
+
+\stmt{st:qinv}{Quantum invariance}Summarizing, what is absolutely sufficient to reject all arguments
+ostensibly in favor of the ``Big Bang and other universes'' is the introduction of quantum
+invariance, after which each of those arguments has an unambiguous counterpart in the language of
+thoroughly internal causes, i.e. in the language of ontomathematical Postmodernity, and the
+fundamental theorem of the universe in particular. Though both paradigms are formally equivalent
+under quantum invariance at issue, the latter is much better just as the Copernican revolution
+(though formally equivalent to the Ptolemaic tradition) provided a language in which all
+explanations can be much more simplified and natural especially to the way of how all humans think.
+\xr{\ref{st:ftu-from-flt}}
+
+\omitted
+
+\stmt{st:bottle}{Modernity's bottle}One can utilize the following visualization. One can build a
+small model of a ship not too difficult in comparison with the same model to be constructed within a
+bottle in turn needing really virtuous skills and many years of patient labor. Analogically, the CMI
+Millennium problems (and many other unresolved though not being included in those seven ones) are
+not really so difficult if one resolves them in Hilbert arithmetic/ mathematics, i.e. not within
+``Modernity's bottle'' (which symbolizes the framework of standard, i.e. Gödel mathematics) just as
+one can build a ship model rather easily not be artificially hindered by the additional convention
+for it to be within a bottle. \xr{\ref{st:flt-proof}}
+
+As for the illustration by the comparison of the Copernican and Ptolemaic paradigms, the above
+visualization means that the two ``ship models'' can be the same (or mathematically isomorphic) as
+the covariance of general relativity is able to demonstrate. However, that one built ``within the
+Ptolemaic bottle'' is artificially hindered and thus much more difficult for construction. So, the
+Copernican revolution can be interpreted only to remove the ridiculous obstacle of the ``Ptolemaic
+bottle'' and just the only proper meaning of the notorious Copernican scientific revolution consists
+in replacing the geocentric tradition as an absolutely redundant and hindering human prejudice
+(i.e., a convention).
+
+Analogically, Modernity's bottle is thoroughly harmful for scientific progress and human advance
+nowadays. In particular, the Big Bang paradigm builds a model of reality (though formally equivalent
+under quantum covariance) within its ``bottle''. In other words, the slogan of ontomathematical
+Postmodernity can figuratively be: ``Remove the bottle!'', i.e. ``Remove the ``bottle'' of Modernity
+since it hinders redundantly science and technique exceptionally much!''
+
+
+\part{The Four-Letter Theorem}\label{part:flt}
+\setcounter{footnote}{0}
+
+{\small\noindent
+\textit{Abstract}. The four-color theorem in standard mathematics and the four-letter theorem in
+Hilbert mathematics are juxtaposed. The former is a topological theorem thus not allowing for its
+elementary metric proof as the latter. This is interpreted as an example of ``Modernity's bottle''
+forcing mathematics not to use any tools entering reality even provisionally for complying with the
+taboo for the gap between mathematical models and what they refer to. The same relation in Hilbert
+arithmetic is interpreted as passing through the ``threshold'' between two and three dimensions
+after the Gleason and Kochen--Specker theorems. The representation of mathematical duality and
+physical complementarity is discussed. The philosophical concept of ``the totality'' translated in
+ontomathematics implies for mathematical models to be ``concave'' in order to obey the absoluteness
+of the totality. A principle of the equivalence of ``concave'' (philosophical or ``metaphysical'')
+and ``convex'' (proper mathematical) explanations being inherent from the viewpoint of
+ontomathematics is investigated by the example of the correspondence of the Bohmian (non-local and
+metaphysic: thus ``concave'') versus ``Copenhagen'' (local and agnostic: thus, ``convex'')
+interpretations of quantum mechanics. The eventual representation of quantum contextuality/ holism
+as fractal structures/ functional (Hausdorff) dimensionality is conjectured. The third dimension of
+reality (in the sense of the cited theorems) is researched in its two versions: ``concave''
+(metaphysic, in particular, Bohmian) and ``convex'' (traditional and mathematical, particularly,
+``Copenhagen''). An illustration by the ``four letters'' of DNA (RNA) is considered. An
+interpretation of Peano arithmetic as the ``half'' of Boolean algebra unifying propositional logic
+and set theory is linked. The ``fundamental theorem of the universe'' is demonstrated as a corollary
+from the ``four-letter theorem''.\par\noindent\textit{Keywords}: arithmetic as the ``half'' of
+Boolean algebra; Bohmian nonlocal metaphysics versus ``Copenhagen'' agnosticism; Boolean identity of
+set theory and propositional logic; ``concave'' philosophy versus ``convex'' mathematics; DNA (RNA)
+``four letters''; four-color theorem, four-letter theorem; fundamental theorem of the universe; GKS
+threshold of reality; spin statistics; the totality\par}
+\bigskip
+
+\section{INSTEAD OF INTRODUCTION: FROM THE “FUNDAMENTAL THEOREM OF THE UNIVERSE” TO THE “FOUR-LETTER THEOREM”}
+
+\ednote{States the four-letter theorem, ties it to Part~I, and gives the short geometric proof.
+Omitted here: the Copernican aside, the remarks on mathematicians working ``within a bottle'', and
+the comparison of generality with the four-color theorem.}
+
+\stmt{st:flt}{The four-letter theorem}The ``four-letter theorem''%
+\footnote{Penchev \yc{penchev2020jul17}{2020 July 17}.} means that only ``four letters'' are
+sufficient for naming anything in the universe in an unambiguously distinguishable way. The exact
+meaning and sense of that statement originates from Hilbert arithmetic/ mathematics, discernibly
+featuring it from the standard mathematics. So, a possible starting point can be one to elucidate
+how ridiculous (if not nonsense) it is from the viewpoint of the latter:
+
+Indeed, anything in the universe should be finite being material and physical and the number of the
+entities in the universe is to be finite as well. So, they can be well-ordered as any finite set can
+be always well-ordered and the two letters (usually ``0'' and ``1'') are minimally sufficient for
+the unambiguous binary string of the serial number of the entity at issue in the well-ordered
+sequence of all things in the universe. If new entities appear, they only continue the inherently
+finite string thus satisfied by two ``letters'' to be named. Obviously, the four-letter theorem is
+absurd from the viewpoint of standard mathematics.
+
+If possible, the link of that ridiculous statement to the ``four-color theorem'' (i.e. a topological
+theorem, though difficult for proving, but without any relation to foundations of mathematics) seems
+to be even more absurd. In fact, that observation about the doubtless ``stupidness'' of the
+for-letter statement is able to illustrate Thomas Kuhn's finding that the true statements in two
+paradigms are incommensurable and due to which the representatives of each of both considers the
+alternative approach to be ``stupid'', ``ridiculous'', ``nonsense''.
+
+The previous paper (Penchev \yc{penchev2026feb12}{2026 February 12}; here Part~\ref{part:ftu})
+reasons that the ``fundamental theorem of the universe'' is not a better cosmogonic and cosmologic
+theory (much more probably, it would be worse), but a better paradigm: involving the illustration by
+the heliocentric system as a better paradigm though initially a worse theory%
+\footnote{For example, before Kepler's innovation of the elliptic orbits of the planets and the sun
+being in the one focus of that ellipses rather than in their ``centers''.}, furthermore formally
+equivalent to the geocentric system under the the principle of general relativity of Einstein's
+theory of gravitation: so, the fight of the heliocentric and geocentric paradigm can be interpreted
+to be even meaningless and being due to ignorance about general relativity in Copernicus's age.
+\xr{\ref{st:ftu}}
+
+\omitted
+
+Then, the latter pair of ``letters'' claimed by the four-letter theorem (absolutely redundant from
+the viewpoint of common sense's traditional paradigm) are not only relevant, but necessary for
+enumerating any entity in a way however being unavoidably complementary (physically) or dual
+(mathematically) to the former enumeration, just due to the complementarity or duality of which
+still two letters are absolutely necessary. Speaking loosely, the postulated ultimate wholeness of
+the universe is the zero point of a complementary or dual reference frame providing the second
+``eye'' for the binocular vision of any entity of the universe, including a ``second'', however
+complementary or dual ``name'' without which whatever in the universe cannot be unambiguously
+determined.
+
+\stmt{st:flt-ftu}{How the two theorems are linked}So, the statements of the ``fundamental theorem of
+the universe'' and the ``four-letter theorem'' are linked as follows. Both as well as the standard
+(Gödel) mathematics accept at least a single copy of Peano arithmetic, even the Gödel dichotomy
+about the relation of it to set theory. However, the distinction to the standard mathematics
+consists in that the latter absolutizes it unlike Hilbert arithmetic/ mathematics demonstrating that
+it is easily surmountable by complementing the initial copy of Peano arithmetic (shared as a premise
+by all the three) by its dual anti-isometric counterpart (shared as a premise only by the latter two
+ones). \xr{\ref{st:ftu}, \ref{st:twin-pa}}
+
+Then, each of the two theorems infers different conclusions though they are due to the same source:
+loosely speaking, to the influence of the twin (dual and anti-isometric) Peano arithmetic. The
+fundamental theorem of the universe deduces the function successor from the influence at issue, and
+utilizing it as for Hilbert arithmetic in a wide sense demonstrates that the universe is ``causa
+sui'', only for its absolute closeness or uniqueness. It appears ``from nothing'', then continues
+expanding not needing either ``God's Creation'' or the mythical ``Big Bang'' (an ostensibly
+``scientific'' counterpart of the former), but only the Gestalt change to ontomathematics and thus
+its inherent smooth transition from mathematics to physics: from mathematical structures,
+``numbers'' or ``information'', i.e. from the physical ``nothing'' (rigorously definable by its zero
+or infinitesimally small energy) to any physical entities opposable to describing mathematical
+models by its nonzero, finite energy, eventually in particular a certain nonzero ``mass at rest''
+(but not being necessary).
+
+\omitted
+
+Though, sharing the same formal source, namely, the influence of the dual and anti-isometric copy of
+Peano arithmetic, the statement of the four-color theorem is not so challenging to the boundaries of
+all cognition possible during and within Modernity. Its modest claim is that the entities in the
+universe needs (at least) two dimensions (so the one-dimensional linearity for naming is inherently
+insufficient, thus reinterpreting the ``Gödel incompleteness'' as the trivial incompleteness, resp.,
+contradiction, of one single dimension to two ones); and then it additionally proves that two
+dimensions are both necessary and sufficient; in other words ``four letters'' (two binary letters
+for each of both dimensions) are not only necessary, but sufficient as well.
+
+\omitted
+
+On the contrary, the four-letter theorem means the two-dimensionality at issue just in the context
+of the ``GKS threshold in straight direction''%
+\footnote{The concept of the GKS threshold is introduced in the previous paper (Penchev
+\yc{penchev2026feb12}{2026 February 12}; here Part~\ref{part:ftu}) for notating the crucial
+distinction between Hilbert spaces of two dimensions versus Hilbert spaces of three dimensions in
+the context of the Gleason (\yc{gleason1957}{1957}) and Kochen--Specker (\yc{kochen1967}{1967})
+theorems.} ($H_{d=2} \to H_{d=3}$) so that the plurality ``before the threshold of reality''
+(associable with the plurality of all possible models of reality versus the uniqueness and
+unambiguous certainty of reality) is what is reasoned as for the formulation of the four-letter
+theorem versus the same, but accidental and occasional formulation of the four-color theorem.
+\xr{\ref{st:gks}}
+
+\omitted
+
+In the previous paper (Penchev \yc{penchev2026feb12}{2026 February 12}; here Part~\ref{part:ftu}),
+where the fundamental theorem of the universe has been proved, the metaphor of ``Modernity's
+bottle'' was coined (as well as the appeal that ``bottle to be removed''): one can construct a ship
+model within a bottle and out of any bottle. They might be the same (mathematically, isomorphic to
+each other), however the former needs virtuoso skills and many years of patient labor. Of course,
+the requirement for the ship model to be built in a bottle is a human convention, quite artificial
+and redundant as for the ship model by itself, but necessary if one would like those virtuoso skills
+and patience to stand out. \xr{\ref{st:bottle}}
+
+\omitted
+
+The four-color theorem (especially in the present context of the ``four-letter theorem'') is an
+excellent example of the ``bottle'' at issue after the following considerations. It is a topological
+theorem in an obvious and questionless way. In standard mathematics, topology is more general than
+geometry (if the latter is meant as usual to involve a certain metric in topological spaces by
+themselves). So, if one proves the theorem geometrically (i.e., referring to metric properties) that
+proof would not satisfy the much wider generality of its proper topological formulation not needing
+any metric.
+
+However, that much wider generality of topology is suspended in Hilbert arithmetics/ mathematics
+since topology is not more general (any more) than (inherently metrical) geometry since any set
+(thus any set meant by topology) is unambiguously metric though in two dual and anti-isometric
+metrics (just as Hilbert arithmetic in both senses shows convincingly). Even more crucially, the
+duality of anti-isometry allows for a consistent isometric representation by two-dimensionality, a
+mathematical approach and method known a long time ago and utilized many times in Modernity
+including in the fundamental physical theories of special and general relativity and quantum
+mechanics.
+
+This means, the dual anti-isometry (thus being incommensurable) of the twin Peano arithmetic
+(respectively, the qubit Hilbert space) to be represented as a second, but isometric (therefore,
+commensurable) dimension of the planar maps directly considered in the four-color theorem. So, the
+ostensibly accident and occasional circumstance that the four-color theorem refer to the
+two-dimensional, planar case is now already well-reasoned by the aforementioned two-dimensional
+representation of duality (anti-isometry), in particular able to transform incommensurability into
+commensurability (exploited and utilized in both original EPR argument and revision of it for
+reasoning entanglement and quantum information).
+
+\stmt{st:flt-proof}{Geometric (metric) proof}After those preliminary notices, one can prove the
+four-letter theorem geometrically and thus metrically quite easily. Indeed, one considers the map to
+be situated on a planar coordinate system involving for simplicity, the usual Euclidean metric
+though it is not necessary and the result can be trivially generalized to any (at least convex)
+metric. So, one can distinguish each point in it from any other one by its two-dimensional
+coordinates: traditionally, its $x-$ coordinate (``abscissa'') and its $y-$ coordinate
+(``ordinate''). Iff at least one of both is different, the corresponding points are different.
+
+Then, one questions about the minimal number of digits necessary for representing the equivalent
+difference of two points. The answer is trivial: four, since binary numbers for each of both axes is
+the minimal number of digits, i.e. $\{[(0, 1)_{x}\equiv 0_{x}, 1_{x}]; [(0, 1)_{y}\equiv 0_{y},
+1_{y}]\}$, So, one can call $0_{x}, 0_{y}, 1_{x}, 1_{y}$ to be called ``colors'' and then to state
+that those ``four colors'' are sufficient to distinguish any planar point from any other one:
+obviously, an almost trivial statement.
+
+One is to compare its generality with that of the standardly formulated four-color theorem. The
+latter excludes any fractal structures such as boundaries of infinite segments or infinitely
+embedded ``enclaves'', etc. However, the just proved statement admits them since it refers to any
+planar points, not only to those belonging to compact planar areas (as all ``regions'' in the
+four-color theorem are meant for referencing to real geographical maps). So, it implies the
+four-letter theorem as for the particular case of points belonging to compact ``regions''.
+
+\section{THE “FOUR-LETTER THEOREM” AS THE GENERALIZATION OF THE “FOUR-COLOR THEOREM” AT THE GKS
+THRESHOLD BETWEEN TWO AND THREE DIMENSIONS}
+
+\ednote{Places the theorem at the GKS threshold. Omitted here: the history of geometry from Euclid
+to relativity and the discussion of the free-will theorems.}
+
+A preliminary notice is necessary about the kind of generalization since both theorems mean ``the
+same'', but in quite different, even opposite contexts: Hilbert arithmetic/ mathematics for the
+former versus the standard (Gödel) mathematics for the latter. One can utilize an analogy (which is
+more than a superficial comparison), about the way of how non-Euclidean geometry generalizes
+Euclidean geometry after Riemann's ``space curvature'' versus yes/ no for Euclid's ``fifth
+postulate'' (in Euclidean/ Lobachevsky geometry).
+
+So, the topological%
+\footnote{Meant to be much more general than metrical as if needing additional axiom(s) for at least
+a definite metric to be introduced.} two-dimensionality in the case of the four-color theorem is
+accidental and occasional originating from the initial, historical and traditional formulation of
+the problem about ``geographical maps'' (due to which fractal structures such as boundaries of an
+infinite number of segments or ``infinitely embedded enclaves'' are not allowed just as in real
+geographical maps). So, and as for the standard mathematics, it is not a fundamental theorem, but
+the serial puzzle, difficult enough for proving.
+
+\omitted
+
+As for the distinction of topology versus geometry (but only in the framework of the standard,
+i.e.,``Gödel'' mathematics), the former answers ``no'', and the latter ``yes'' to the metric
+question (thus essentially generalizing the particular case of Riemann's ``space curvature'').
+Hilbert arithmetic/ mathematics unlike the standard mathematics introduces universal metrizability
+and in fact even the geometrization of the foundations of mathematics after Hilbert arithmetic in a
+wide sense identical with the qubit Hilbert space of quantum information and closely linkable to the
+separable complex Hilbert space of ``classical'' quantum mechanics. Anyway, one can question: is
+reality universally metrizable as Hilbert arithmetic/ mathematics posits (thus conventionally)
+versus the partial metrizability of the standard mathematics where topology is a more general
+discipline than geometry since the latter needs additional axioms of metric (regardless of which
+metric would be chosen):
+
+\omitted
+
+By the way, just that universal and fundamental Boolean metrizability is formalized in the
+Kochen-Specker theorem as the ``hidden variable'' condition so that it can be interpreted also to
+reject that universal logical metrizability postulated by classical physics and science due to the
+inherent quantum contextuality (holism) for three- (or more-) dimensional Hilbert spaces. Since any
+apparatus belongs to the usual three-dimensional (Euclidean) physical space%
+\footnote{No two-dimensional or one-dimensional apparatuses not only in quantum mechanics, but in
+physics and practice at all.}, it implies that universal quantum contextuality though being
+approximately removable as for macroscopic entities exceeding the Planck constant by decades of
+exponents.
+
+\omitted
+
+Now, the EPR (counter-)argument can be interpreted in the present context as appealing to the
+``third dimension of entanglement'' in relation to the former two ones of the two dual (or
+complementary) Hilbert spaces not allowing any universal metrizability being mutually and
+idempotently anti-isometric. Indeed (though rather unexpectedly), one can build a meta-
+two-dimensional Hilbert space on the two dual Hilbert spaces of ``classical'' quantum mechanics thus
+proving that complementarity is a specific property due to that meta-twodimensionality, in turn
+easily surmountable (in the EPR article called ``incompleteness of quantum mechanics'') only
+involving that third dimension of entanglement.
+
+As for the just afore-put problem about the yes/no universal metrizability of reality after quantum
+contextuality, it turns out to be again dependent on the $H_{d\geq 3}/H_{1,2}$ meta-Hilbert space on
+the qubit/ separable complex Hilbert space of quantum information/ ``classical'' quantum mechanics:
+furthermore, in a partly confusing, i.e. ostensibly paradoxical way since passing to the metalevel
+``exchanges'' the Boolean metrizability as follows. On the proper level (let it be notated as
+``level 1'') universal metrizability is linked to $H_{1,2}$, but suspended for $H_{d\geq 3}$. On the
+contrary, on the metalevel (let it be notated as ``level 2''), $H_{1,2}$ is linked to
+complementarity and thus, to suspending universal Boolean metrizability versus $H_{d\geq 3}$ in turn
+restoring that universal metrizability.
+
+\stmt{st:levels}{Boolean metrizability as a relation of two levels}The way out the sketched seeming
+paradox is the following. Boolean metrizability is not a property, but a relation between ``level
+1'' and ``level 2'', which in turn can be granted to be idempotent (instead of building a hierarchy
+of levels). In other words, one can introduce a generalized (``doubled'') symmetry so that the
+direction of the GKS threshold is reversed on ``level 2'' to that on ``level 1''. That is,
+$(H_{d=1,2} \to H_{d\geq 3})_{\mathit{level}\,1}\to (H_{d\geq 3} \to
+H_{d=1,2})_{\mathit{level}\,2}$; and respectively, vice versa due to the postulated idempotency of
+``level 1'' and ``level 2'': the direction of passing the GKS threshold is not an ``absolute''
+property, but a relation between ``level 1'' and ``level 2'' thus implying its reverse after
+exchanging the levels.
+
+\omitted
+
+Its ``straight'' counterpart, i.e. through the GKS threshold in the ``straight'' direction:
+$H_{d=1,2} \to H_{d\geq 3}$, accordingly, the usual axiom of choice and well-ordering ``theorem'',
+respectively, the usual function successor, is the record of any (however, certain) value in an
+empty qubit, respectively its choice under the axiom of choice thus involving the following logical
+and philosophical subtlety. In the standard mathematics, it is absolutely admissible, but only and
+within the solid framework of mathematics and thus not corresponding to reality in any way, and
+particularly to physical reality (needing any nonzero and non-infinitesimal, therefore only finite
+energy). That choice is the definitive privilege of humans (respectively, God's or divine as for
+religion and theology, from which the former supposedly originates) only gifted by free will unlike
+nature thoroughly deprived of that ``valuable commodity'' (at least after classical German
+philosophy and oppositely to the ``free will theorems'': \textit{Conway, Kochen 2006; 2009}).
+\xr{\ref{st:ac-wot}, \ref{st:successor}}
+
+\omitted
+
+The crucial opposition and thus disagreement between them consists in the alternative reflections on
+the ``straight'' transition through the GKS threshold: $H_{d=1,2} \to H_{d\geq 3}$. The former
+allows that only for humans (eventually for ``God Himself'' as for religion and theology) thus being
+categorically and definitively forbidden for nature by itself and thus for reality. In other words,
+choice or free will can be only human (eventually God's): in that taboo imposed by Modernity, a
+partial exception under an additional condition is allowed only for mathematics. It introduces a
+kind of ``subjectless choice'' after the axiom of choice (respectively, the well-ordering theorem)
+admissible only under the requirement that ``subjectless choice'' and ``free will'', implied by it,
+is strictly within mathematics still divided from reality by the unavoidable Cartesian abyss%
+\footnote{In turn implying the dichotomy of either incompleteness or contradiction of mathematics to
+reality (articulated by Gödel within mathematics).})
+
+\omitted
+
+\stmt{st:subjectless}{Subjectless choice}As for the case at issue, the single difference of Hilbert
+arithmetic/ mathematics consists in the formal introduction of ``subjectless choice'': $\exists
+_{1}(x), (x, y): (H_{d=1,2 }\to H_{d\geq 3}) \Rightarrow (x), (x, y)$ So, the distinction is rather
+on the next, meta-mathematical or philosophical level as for the standard (``Gödel'') mathematics,
+but in turn within ontomathematics and thus, within Hilbert mathematics. As for the former, the
+distinction consists in the yes/ no answer about the obligatory human (divine) decision about the
+correspondence (or not) of any mathematical model to reality (mathematically formalized as the
+necessary framework of two-dimensionality) so that Modernity following the Socratic tradition adopts
+unambiguously the ``yes'' option (even tabooed not to be a serial human convention what it is, of
+course). \xr{\ref{st:gks}}
+
+\omitted
+
+\stmt{st:fct}{The four-color theorem as a corollary}Consequently, the elementary proof of the
+four-color theorem as an immediate corollary from the four-letter theorem due to Hilbert arithmetic/
+mathematics's universal metrizability in turn implies their slogan ``No insoluble statement!'' for
+the realization of which they have been introduced in other papers (e.g., Penchev
+\yc{penchev2023jul16}{2023 July 16}).
+
+\section{THE UNIVERSAL REPRESENTATION OF DUALITY AS TWO-DIMENSIONALITY: THE FOUR-LETTER THEOREM}
+
+\ednote{Formulates the hypothesis that duality is two-dimensionality. Omitted here: the illustration
+by Poincar\'e's conjecture.}
+
+The four letter theorem exploits intentionally and thus consciously the equivalent representation of
+duality as two-dimensionality (as both vector two-dimensionality and complex numbers
+two-dimensionality which imply different algebras, but nonetheless sharing the same representation
+of duality as two-dimensionality). In fact, standard mathematics also utilizes it widely but rather
+without expressly articulating it and thus not being able to formulate the problem (or conjecture)
+whether duality is \textit{always} equivalent to two-dimensionality (respectively: if not, under
+which additional restrictions it will be so representable).
+
+\omitted
+
+\stmt{st:duality}{Hypothesis: duality is two-dimensionality}The hypothesis about the duality/
+two-dimensionality equivalency refers to an underlying operation of doubling (in the above example
+with Poincaré's conjecture visualized by doubling Euclidean space as its covariant/ contravariant
+counterparts), which can be formally notated as $\forall a, \exists (a_{0}, a^{0}): (a_{0}, a^{0})
+\Leftrightarrow  a_{0} \otimes a^{0}$, where ``$\otimes$'' notates ``Cartesian product''%
+\footnote{Obviously, that construction is closely linked to the axiom of choice via Whitehead and
+Russell's multiplicative axiom: which will be discussed in detail below.}. Indeed, if one grants for
+``$a$'' to be one-dimensional, the so-constructed Cartesian product is two-dimensional, and the pair
+$(a_{0}, a^{0})$ notates the idempotent duality of $a_{0}$ and $a^{0}$ (as for vector spaces meant
+to be the two covariant/ contravariant counterparts).
+
+\stmt{st:bit2}{Bit and qubit from doubling}Then, one immediately notes that the doubling $\forall a,
+\exists (a_{0}, a^{0})$ defines a bit of information under the natural additional assumption for
+$a_{0}$ and $a^{0}$ to be equally probable; and the hypothesis states for any set ``$a$'' to exist
+the derivative Cartesian product: $a_{0} \otimes a^{0}$ so that if ``$a$'' is finite and consists of
+``$n$'' elements, $a_{0} \otimes a^{0}$ defines $n^{2}$ bits of information since each cell of the
+Cartesian product involves a different bit. For the countable cardinal number $\aleph _{0}$ or any
+greater cardinal number the corresponding cardinal number of bits is the same (i.e. $\aleph _{0}$
+and so on correspondingly). \xr{\ref{st:bit}}
+
+For $\aleph _{0}$ of bits, one can introduce conventionally the definition of ``qubit'' (which is
+proved (Penchev \yc{penchev2020jul10}{2020 July 10}) to correspond unambiguously to the usual
+definition of qubit); and after ``$a$'' = qubit in $\forall a, \exists (a_{0}, a^{0}): (a_{0},
+a^{0}) \Leftrightarrow  a_{0} \otimes a^{0}$ to construct the qubit Hilbert space and to introduce
+both entanglement and quantum information after (or under the condition of) the equivalence at issue
+as an (even definitively featuring) the qubit Hilbert space (since the violation of Bell's equation
+is possible for it but not for bits of classical information directly%
+\footnote{Though entanglement can be anyway introduced secondarily and derivatively even for bits of
+classical information under the (nonstandard) bijection of Hilbert arithmetic in a narrow sense and
+Hilbert arithmetic in a wide sense.})
+
+Returning back to the initial hypothesis about the equivalency of duality and two-dimensionality
+through the lens of the distinction of Hilbert arithmetic/ mathematics versus the standard
+(``Gödel'') mathematics, it is equivalent to that distinction in the following sense. It is granted
+in the former as a postulate therefore excluding any option to be violated. On the contrary, the
+option to be violated is embedded in the latter definitively since any Gödel insoluble statement
+violates it after the following elementary observation. That insoluble statement is definitively not
+able to be logically metrizable since it excludes the unambiguous answer of the yes/ no question
+about it (about the ``statement -- liar'' involved by Gödel in his proof, the corresponding yes/ no
+question asks whether it is true or not).
+
+\stmt{st:flt-cor}{The four-letter theorem as a corollary}As for the four-letter theorem valid in the
+former, but not in the latter, it is a trivial corollary from the hypothesis after its obvious
+transitivity: it is repeated for each of both $a_{0}$ and $a^{0}$ again so that only four
+``letters''are sufficient for the two-dimensional case in turn reasoned to be fundamental after the
+GKS argument (since it is ``before'' the straight GKS threshold: and passing it in the
+three-dimensional case, one enters the unambiguity of reality of whether "no hidden variables'' or a
+single ``probability measure'' is possible).
+
+\section{ADDING THE THIRD DIMENSION OF REALITY TO BOTH DUALITY AND TWO-DIMENSIONALITY: FRACTALS}
+
+\ednote{Reads the third dimension as fractal structure. Omitted here: the analogy with Riemann's
+curvature, the remarks on free will and ecology, and the proposed measure of fractal intensity.}
+
+Obviously, the third dimension in the GKS context can be added directly only to
+``two-dimensionality''. However, the above inferred (or rather postulated) equivalence of duality
+and two-dimensionality allows for a ``third dimension'' to complement duality always in turn
+reflecting back to the GKS argument to elucidate whether ``hidden variables'' or ``many
+probabilistic measures'' as a direct corollary from duality. On the contrary, the newly introduced
+``third dimension'' implies in turn unambiguity inherently featuring reality (which never ``gets
+stuck'' or ``hangs'' at the cost of a fundamentally random choice) versus the corresponding
+two-dimensional uncertainty of duality, as for physical complementarity articulated in Heisenberg's
+uncertainty (two paradoxical and suspicious for common sense or classical physics and science as if
+ostensibly suspending rationality).
+
+\omitted
+
+This means that the so-appearing third dimension following the literal sense of the GKS theorems is
+that of entanglement implying the decoherence of the microscopic quantum entity (being in a coherent
+superposition of all possible states ``by itself'' or ``before measurement''), which the macroscopic
+apparatus always makes. So, that description of quantum mechanics (or rather, of quantum information
+since it involves ``entanglement'') allows for nature itself to choose ``outside'', i.e. out of
+what%
+\footnote{That is ``quantum entity's coherent state''.} is chosen by virtue of that it is joint to
+the determining wholeness of the apparatus, as entering ``inside'' it (``its wholeness'') at the
+cost of the fundamentally random choice.
+
+So, the GKS threshold after that reflection of quantum measurement in general is to be understood as
+passing from the coherent superposition of all possible ``hidden variables'' (respectively,
+``probability measures'') allowed by two-dimensionality, observed as if ``outside'', to the single
+one chosen in a fundamentally random way as if incorporating the quantum entity in the wholeness of
+the apparatus, i.e. observed ``inside'', within the newly introduced three-dimensionality after
+adding the third dimension of entanglement to the former two ones of (1) the quantum entity; and (2)
+the apparatus. In other words, the third dimension can be equivalently realized by ``quantum
+relativity''%
+\footnote{Rigorously defined in detail in another paper (Penchev \yc{penchev2021jun9}{2021 June
+8}).}, being ``more general than general relativity'' after generalizing the concept of reference
+frame from the smooth motions of classical mechanics or Einstein's special and general relativity to
+discrete (or quantum) ones being proper for quantum mechanics. \xr{\ref{st:gks}}
+
+\omitted
+
+However, the interesting case is the four-letter one because it allows for fractal boundaries,
+infinitely embedded enclaves, or fussy regions outlined by ``twilight zones'', or admissibly,
+infinitely embedded enclaves. So, ``entering those regions is rather complicated and sophisticated,
+in fact, impossible in the framework of the standard mathematics, in the framework of which crossing
+them is a Gödel insoluble statement: it does not allow an unambiguous yes/ no answer of the
+``corresponding ``inside / outside question'' thus bridging fractal structures (fractal boundaries,
+fussy regions, infinitely embedded enclaves, etc.) with quantum contextuality since no hidden
+variables featured by the corresponding unambiguous yes/ no answer about the inside / outside
+question.
+
+\stmt{st:fractal}{The GKS third dimension as fractal structure}Consequently, one states reasonably
+and provably that the GKS ``third dimension'' is equivalent to fractal structure%
+\footnote{The relation between fractal structures/ Hausdorff dimensionality and (topological)
+compactness is discussed: e.g., Balka, Buczolich, Elekes (\yc{balka2015}{2015}); Besicovitch
+(\yc{besicovitch1929}{1929}); Besicovitch, Ursell (\yc{besicovitch1937}{1937}); Dodson, Kristensen
+(\yc{dodson2004}{2004}); Falconer (\yc{falconer2003}{2003}; \yc{falconer1985}{1985});
+Fernández-Martínez, Sánchez-Granero (\yc{fernandezmartinez2014}{2014}); Hausdorff
+(\yc{hausdorff1919}{1919}); Hurewicz, Wallman (\yc{hurewicz1948}{1948}); Hutchinson
+(\yc{hutchinson1981}{1981}); Mandelbrot (\yc{mandelbrot1982}{1982}); Marstrand
+(\yc{marstrand1954}{1954}); Mattila (\yc{mattila1995}{1995}); Moran (\yc{moran1946}{1946}); Nechba,
+Ouyaaz, El Afia, El Arrouchi (\yc{nechba2025}{2025}); Samayoa, Garcia-Otamendi, Balankin
+(\yc{samayoa2025}{2025}); Schleicher (\yc{schleicher2007}{2007}); Selmi (\yc{selmi2025}{2025});
+Szpilrajn (\yc{szpilrajn1937}{1937}). However, one cannot discover those considerations in the
+context of the GKS threshold forcing noncompactness for three or more dimensions in turn implying
+diverging fractalness (unlike the case one or two dimensions where fractal structure can be yet
+compact after eventual converging).}; or in other words, the third dimension is always fractal, thus
+infinitely mixing the quantum entity's region and the apparatus's region, in particular (oppositely
+to classical physics and science, in the ground of which is the clear distinguishability of compact
+regions, philosophically justified by ``human finitude''). \hc{5}
+
+\omitted
+
+\stmt{st:ent-fractal}{Conjecture: entanglement as fractal dimension}An idea not available or
+developed in literature can be formulated. Entanglement, respectively quantum information as a
+physical quantity linkable to the former or quantum holism, can be represented as a fractal
+``boundary'' (or other mediating fractal structure) between any measured or measurable quantum
+entity and the apparatus. On the contrary, and alternatively, classical physics and science (even
+Modernity's philosophy) consider ``subject'' and ``object'' to be compact regions (otherwise the
+Cartesian abyss might not divide them).
+
+Obviously, that fractal boundary erases or bridges the Cartesian two-dimensionality adding necessary
+a fractal third dimension mediating the former two ones. If a certain mediating fractal structure is
+established (whether postulated theoretically or experimentally inferred), one conjectures a
+corresponding degree of entanglement intuitively visualizable as the depth of the mutual penetration
+of the quantum entity and the apparatus or the philosophical subject and object so that penetration
+smoothly decreases in each counterpart as far as the considered subregion is more remote from the
+fractal boundary (respectively, from the other neighboring region).
+
+\omitted
+
+In other words, a hidden variable (namely that able to describe exhaustively the mediating fractal
+structure) can be and is really introduced avoiding the contradiction with the Kochen--Specker
+theorem since it is always nonlocal being inherently ``fractal'' i.e. describing a geometrical or
+topological structure of fractional (i.e. Hausdorf) dimensionality even allowing for it to
+correspond immediately to the degree of entanglement proportionally: the closer to 1 is that
+fractional dimensionality, the stronger is the entanglement between the regions mediated by the
+fractal structure (boundary) between them (intuitively, their mutual penetration is ``deeper'').
+Since the idea (or hypothesis) seems to be far-reaching, creative, able to synthesize the theories
+of neural networks, fractal structures and quantum information, its further elaboration in detail
+will be postponed for a forthcoming paper restricting it here to the following observation:
+
+If one admits the two alternatives of a bit to be ``fractally divided'', it implies a qubit where
+the complex coefficients (frequently or even standardly notated as $\alpha , \beta : |\alpha  |^{2}+
+| \beta |^{2}= 1$) would correspond unambiguously to the fractal density (Hausdorff dimensionality)
+of the newly introduced fractal boundary between the alternatives of a bit of (classical versus
+quantum) information%
+\footnote{About fractal structures and Hausdorff dimensionality: Balka, Buczolich, Elekes
+(\yc{balka2015}{2015}; \yc{balka2012}{2012}); Dodson, Kristensen (\yc{dodson2004}{2004}); Falconer
+(\yc{falconer1988}{1988}); Falconer (\yc{falconer1987}{1987}); Fernández-Martínez, Sánchez-Granero
+(\yc{fernandezmartinez2012}{2012}); Garnett (\yc{garnett1988}{1988}); Grassberger
+(\yc{grassberger1985}{1985}); Hausdorff (\yc{hausdorff1919}{1918}); Mandelbrot
+(\yc{mandelbrot1980}{1980}; \yc{mandelbrot1967}{1967}); McMullen (\yc{mcmullen1984}{1984}); Pengjian
+(\yc{pengjian2001}{2001}); Przytycki, Urbański (\yc{przytycki1989}{1989}); Schleicher
+(\yc{schleicher2007}{2007}); Schmutz (\yc{schmutz1986}{1986}); Simsekli, Sener, Deligiannidis,
+Erdogdu (\yc{simsekli2020}{2020}); Skums, Bunimovich, Podkolodnyy, Podkolodnaya, Mukhin,
+(\yc{skums2020}{2020}); Soltanifar (\yc{soltanifar2021}{2021}); Tsukamoto
+(\yc{tsukamoto2022}{2022}); etc.}. Respectively, one can illustrate the opposition between classical
+(i.e. proper modern) epistemology/ ontology and ontomathematics merging them as generalizing the
+``classical bit of subject versus object'' into their ``quantum (coherent) superposition''
+describable whether by quantum information measurable in qubits or by the ``nonlocal hidden
+variable'' unambiguously representing a fractal structure (thus excluding for them to be compact and
+classically distinguishable from each other).
+
+\section{THE FUNDAMENTALITY OF ENTANGLEMENT AND QUANTUM INFORMATION AS THE THIRD DIMENSION OF REALITY}
+
+\ednote{Treats the Bohmian and Copenhagen readings as one class. Omitted here: the elaboration of
+``concave'' and ``convex''.}
+
+Meaning the previous section, two equivalent ``tools'' are able to represent the third dimension
+following two main and opposite viewpoints for the interpretation of quantum mechanics which can be
+notated as: (1) ``classical'' or ``Copenhagen'', concentrated on the the Kochen--Specker theorem
+about the absence of hidden variables in quantum mechanics thus agnostically abstaining from any
+discussion about them (as an experimentally meaningless and thus purely metaphysical in a bad
+sense); (2) Bohmian, referring to the exception about nonlocal hidden variables, which introduces
+some fractal structure implicitly as this is convincingly demonstrated above. However, the Bohmian
+perspective implies nonlocal quantum metaphysics versus the Copenhagen ``agnostic'' redundancy of
+any (including nonlocal and holistic) metaphysics.
+
+\stmt{st:bohm-cph}{Equivalence of the Bohmian and Copenhagen interpretations}Now, one considers the
+concept of quantum information (and thus its theory) as the class of equivalence of both
+interpretations realizing the yes (Bohmian)/ no (Copenhagen) answers to the ``question about quantum
+metaphysics'' as naturally and inherently unified in the equivalence of Hilbert mathematics
+(corresponding to the Copenhagen approach) and ontomathematics (for Bohmian) since both are the same
+formally, but opposed in the dispute about quantum metaphysics and its Bohmian/ Copenhagen poles%
+\footnote{The ``Copenhagen interpretation'' (being rather fussy as a term) is here meant in an
+opposition to Bohm's ``nonlocal metaphysics'' of quantum mechanics; thus in an ``agnostic,
+a-metaphysics, or anti-metaphysic reading'': Bohr (\yc{bohr1949}{1949}; \yc{bohr1935}{1935};
+\yc{bohr1928}{1928}); Born (\yc{born1926}{1926}; \yc{born1926a}{1926a}); Camilleri, Schlosshauer
+(\yc{camilleri2015}{2015}); Faye (\yc{faye2016}{2016}); Hanson (\yc{hanson1959}{1959}); Heisenberg
+(\yc{heisenberg1955}{1955}; \yc{heisenberg1927}{1927}); Howard (\yc{howard2004}{2004}); Jedlička
+(\yc{jedlicka2025}{2025}); Kober (\yc{kober2009}{2009}); Margenau (\yc{margenau1958}{1958});
+Mehlberg (\yc{mehlberg1958}{1958}); Petersen (\yc{petersen1963}{1963}); Pickl
+(\yc{pickl2014}{2014}); Rosenfeld (\yc{rosenfeld1960}{1960}); Schlosshauer, Kofler, Zeilinger
+(\yc{schlosshauer2013}{2013}); Stapp (\yc{stapp1972}{1972}); etc.; about the metaphysics of quantum
+mechanics (especially to the Copenhagen and Bohmian interpretations): e.g., Arroyo, Ronde
+(\yc{arroyo2022}{2022}); Boge (\yc{boge2019}{2019}; \yc{boge2018}{2018}); Cuffaro, Hartmann
+(\yc{cuffaro2024}{2024}); Duerr, Ehmann (\yc{duerr2021}{2021}); Faye, Jaksland
+(\yc{faye2021}{2021}); Faye, (\yc{faye2002}{2002}); Fraser, Vickers (\yc{fraser2025}{2025});
+Halvorson (\yc{halvorson2025}{2025}); Hanson (\yc{hanson1959}{1959}); Howard
+(\yc{howard2007}{2007}); Huber (\yc{huber2023}{2023}); Kallio-Tamminen
+(\yc{kalliotamminen2002}{2002}); Krizek (\yc{krizek2024}{2024}); Loewer (\yc{loewer1998}{1998});
+McQueen (\yc{mcqueen2019}{2019}); Ronde (\yc{ronde2021}{2021}); Schmid, Ying, Leifer
+(\yc{schmid2025}{2025}); Smerlak, Rovelli (\yc{smerlak2007}{2007}); Sznajderhaus
+(\yc{sznajderhaus2017}{2017}); Williams (\yc{williams2019}{2019}); etc.}.
+
+\omitted
+
+\stmt{st:concave}{Philosophy as the concave twin of mathematics}Indeed, philosophy is not more than
+the ``concave'' twin of the ``convex'' mathematics, and the concept of both ontomathematics and
+Hilbert arithmetic/ mathematics only reveal their kinship of identical twins as if adopted by two
+quite different ``families'' (those of humanities and mathematics, accordingly) though in the
+historical birth in Pythagoreanism in Elada their relationship was very well known, however
+``falling in oblivion'', especially after Socratic revolution in philosophy (opposing it to
+mathematics even only due to humankind's huge troubles with mathematics in general and thus needing
+specific and extremely rare ``mathematical capabilities'' versus linguistic ones possessed naturally
+by any normal human child%
+\footnote{One can easily admit that eventual future ``after-humans'' (superhumans) will possess
+those mathematical capabilities in birth along with linguistic ones: Penchev 2016.}).
+
+So, returning back to the proper subject of the present section, one can naturally conclude that the
+``third dimension of reality'' is not more than the ``concave'' counterpart of the ``convex'' third
+dimension of Hilbert space, and the ``convex'' GKS threshold is the mirror image of the analogical
+but ``concave'' threshold of reality forced by the category of the totality being fundamental and
+initial for philosophy.
+
+\section{THE FOUR-LETTER THEOREM AT AND THROUGH THE GKS THRESHOLD}
+
+\ednote{Illustrates the theorem by the four letters of DNA. Omitted here: the side questions on
+genetic difference, genetic engineering and heat death.}
+
+The present section is concentrated on the ``concave'' twin of the four-letter theorem after the GKS
+threshold is identified to be the ``convex'' counterpart of that of reality (or speaking
+figuratively, from where ``reality starts''). One can question: why nature always following the
+minimally possible and simple way does not reduce the genetic ``four letters'' (for example, ``A, C,
+G, T'' for DNA) to two ones being absolutely sufficient for binary representation of any (classical)
+information. Or in the language of biology: why the so complicated and sophisticated sexual
+reproduction is conceived and conserved as extremely successful evolutionarily just not being
+reduced to cell division exactly needing only ``two letters''.
+
+\omitted
+
+\stmt{st:bell-dna}{Bell correlations and reproduction}Now, and comparatively, one considers the
+sexual reproduction of two individuals of the same specie so being almost (but never absolutely)
+identical to each other genetically, and thus supposedly so ``entangled'' to provide the violation
+of Bell's equations: $C_{(A_{1},B_{1})} -C_{(A,B)} > 0$ unlike the case of classical correlation
+thus satisfying them: $C_{(A_{1},B_{1})} -C_{(A,B)} \leq 0$ also interpretable thermodynamically
+(since the ``children'' follow the ``parents'' in time: $t_{1} > t$): the (non-sexual) reproduction
+entropy cannot but increase from the parent generation to the children.
+
+However, the case of sexual reproduction of genetically almost identical (and thus ``entangled''
+enough) individuals overcomes that thermodynamic law just due to violation of Bell's equations, and
+this the exact meaning in which the children are more than identical to the parent pair after sexual
+reproduction in an obvious and even trivial sense: the two children are more similar to each other
+than their parents. The differences are necessarily decreased thus overcoming the law of increasing
+entropy.
+
+\omitted
+
+So, though formulated as for quantum mechanics, the violation/ non-violation of Bell's inequalities
+is proper ontomathematical and thus, Hilbert-mathematical, resultatively explaining sexual
+reproduction in a fundamental (non-biological, non-genetical) way. The initial condition for
+violating them is the (sufficient) premise of any holistic wholeness generating the option for
+eventual entanglement and opposing increasing entropy in classical thermodynamics:
+
+\omitted
+
+Let one consider the reflection of that explanation to the four-letter theorem including its
+ontomathematical (i.e., ``concave'' or ``fractal'') and Hilbert-mathematical (i.e., ``convex'')
+interpretation. Restricting to two letters (thus excluding any holistic wholeness), the increasing
+entropy law is unavoidable since any violation of Bell's equation is impossible to be formulated by
+``two letters'' (and thus, in particular, as for any Turing machine computers as all contemporary
+ones: they are not able to self-learn by themselves, so they have to be learned externally through
+the very expensive procedure of initial learning by humans). In other words, the anti-entropic
+evolution needs as a necessary condition any holistic wholeness, able to be formulated at the level
+of its elements only by a dual pair of letters, so totally ``four letters'' for decreasing entropy
+involving a sufficient condition for Bell's inequalities to be violable.
+
+\section{THE FOUR-LETTER THEOREM APPLIED TO THE CLASSICAL FOUNDATIONS OF MATHEMATICS: ARITHMETIC,
+SET THEORY, AND PROPOSITIONAL LOGIC}
+
+\ednote{Applies the theorem to arithmetic, set theory and propositional logic. Omitted here: the
+analogy with general covariance, the reading of cardinals as dimensions, and the detail on
+arithmetic operations.}
+
+The present section will discuss the ``convex'', i.e. Hilbert-mathematical ``twin'' of the theorem
+on the background of its ``concave'' i.e. ontomathematical consideration in the previous section:
+and thus, in relation to the foundations of mathematics, comparatively to the standard (``Gödel'')
+mathematics. The starting point in the standard mathematics is the observation that propositional
+logic and set theory share the same structure of Boolean algebra, on the one hand, and the principle
+of abstraction (e.g., as after Russell) merges them bijectively, on the other hand. That absolute
+coincidence is so ``self-evident'' that nobody questions why they coincide anyway,
+
+\omitted
+
+One more tenet for that generalization can be extracted from Russell's paradox about the set of all
+sets not belonging to themselves and its ``ad hoc'' prevention in ``classical'' set theory by the
+(also inexplicable) additional postulate for any set to be a true subset of another. Indeed, why?!
+To answer, let one consider the way for it to prevent Russell's paradox: the set of all sets is thus
+not a set since it does not belong to another definitively. However, one can interpret the same
+(``ad hoc'') restriction otherwise and reasoning it therefore fundamentally:
+
+Russell's paradox follows not from the admission of the set of all sets, but from the proper
+allowance of sets not belonging to it quite relevant to any usual set. So, if one postulate for the
+universal set of all sets to be the philosophical ``totality'' (or physically, the universe after
+the ontomathematical ``fundamental theorem of the universe''), and thus unique since it is defined
+to be the single one for which all sets external to which are necessary its subsets (in other words,
+involving proper ``quantum covariance'' in its definition), that prevents Russell's paradox as well
+(since the set of all sets not belonging to themselves is the dual and identical counterpart of the
+set of all sets), but in a crucially weaker way: since the very set of all sets and thus
+mathematically understood totality is neither prohibited nor tabooed, and the ontomathematical unity
+of physics and mathematics at the ``beginning of the universe'' appeals for Pythagoreanism though in
+its contemporary and ontomathematical version (rather than its original ancient one) with the bonus
+of expelling the mythical ``Big Bang'' out of science.
+
+Further, and approaching the four-letter theorem, one can consider how the concept of the totality,
+respectively the universal set of all sets wrongly alleged to be self-contradictory ostensibly by
+itself, thus, in particular generating a ``concave'' mirror image of the ``convex'' set theory
+(i.e., in a standard reading in Cantor's manner): where a ``convex'' meta-hierarchy of cardinal
+numbers doubling natural numbers ($\aleph _{0}, \aleph _{1}, \aleph _{2}, ..., \aleph _{n}, ...)$
+appears, at the cost of ``inaccessible cardinals'' (in fact, postulatable as well to be anyway
+``accessible'', but only beyond the standard mathematics, e,g., in Grothendieck's universe).
+
+\stmt{st:qord}{Quantum ordinals}So, it can be naturally depicted mirrorly and ``concavely''
+introducing quantum ordinal (cardinal) numbers: $\aleph _{0}, \aleph _{-1}, \aleph _{-2}, ...,
+\aleph _{-n}, ...$ where the ``concave'' cardinal number successor means that set, the all subsets
+of which constitute the initial set. After that mirror metamorphosis, the Grothendieck universe is
+to be the countable set itself, i.e., that of cardinality $\aleph _{0}$ and it is ``quantum
+covariant'' since any set not belonging to it coincides with its dual counterpart of set belonging
+to itself; and here is how in detail: \xr{\ref{st:twin-pa}, \ref{st:complement}}
+
+One considers the (countable, $\aleph _{0}$) actual infinity to be the initial totality
+(respectively, the quantum wholeness, or the universe in the sense of the ``fundamental theorem of
+the universe''). Following Cantor's inheritance (as well as his mental and psychological
+peculiarities imprinted in today's set theory like a ``QWERTY effect''), one involves the convex
+hierarchy of cardinal numbers implying inaccessible cardinals (or respectively, limit ordinals to
+the totality, granted to be the stigmatized ``set of all sets'', however not reasonably since it is
+admissible as the ``mathematical totality'').
+
+\omitted
+
+However (and returning to the present context), the fundamental equivalence of concavity/ convexity
+is applied to the homomorphism of the ``concave'' propositional logic to the ``convex'' set theory
+for being reasoned the absolute symmetry of Boolean algebra (traditionally interpreted as its
+``mirror'' dualism, historically after ``de Morgan's laws''). Now, one can demonstrate for those
+laws to be inferable from the ontomathematical (i.e., both philosophical and mathematical) concept
+of ``the totality'' since its externality is definitively ``internal'' unlike any other entity (or
+mathematically, ``set''%
+\footnote{That is, a unique single set notated as ``the universal set'' is postulated for which is
+true that its externality (extension) coincides with its internality (intension) so that the shared
+Boolean structure of the ``concave'' propositional logic and the ``convex'' set theory can be
+deduced from it.}):
+
+\omitted
+
+Addition ($a+ b)$ is defined as a short record for applying ``$b$ times'' function successor
+starting from $a$, and multiplication ($a. b$), as applying $b$ times addition starting from $a$.
+Following the same approach one can involve further meta-operations unlimitedly however not sharing
+the commutativity of the former two ones. The relevant conclusion in the present context is that the
+analogy of addition $\to$ disjunction/ union, and multiplication $\to$ conjunction / intersection is
+quite misleading though distinguishable from each other algebraically as if ``only'' by the
+``second'' distributive law:
+
+\omitted
+
+Now, and finally, one notices that both members of the dual pair of Peano arithmetics are idempotent
+to each other just as the absolute ``de Morgan'' symmetry implies for Boolean algebra originating
+from the countable "mathematical totality''. Indeed, the dual counterpart is able to represent all
+the Cantor hierarchy including the inaccessible cardinal numbers (though represented ``concavely'',
+as ``quantum'' ordinal or cardinal numbers), and thus: the mathematical totality of Grothendieck's
+universe. That construction in particular emphasizes and visualizes that the transition from all
+natural numbers to the set of all natural numbers respectively extending arithmetic induction to
+set-theoretical induction (far beyond transfinite induction) is strictly prohibited in the standard
+(Gödel) mathematics needing to cross through all inaccessible quantum ordinal numbers or therefore,
+confronting with the Gödel objection.
+
+\section{ARITHMETIC AS THE “HALF” OF LOGIC AND SET THEORY'S BOOLEAN ALGEBRA AFTER HILBERT ARITHMETIC}
+
+\ednote{Presents arithmetic as the ``half'' of Boolean algebra and draws consequences for spin.
+Omitted here: the transfer to Hilbert space, spin as rotation, the Higgs mechanism and the
+statistics.}
+
+The present section will discuss that Gödel's objection about transiting from all natural numbers
+(in arithmetic) to the set of all natural numbers (in set theory) from the relation of Boolean
+algebra to both dual Peano arithmetics, not only figuratively notated by the expression that Peano
+arithmetic is the ``half'' of Boolean algebra. So, the first objective is one to understand the
+meaning of that ``half'': just the same as the each of both alternatives (being equally probable)
+are the ``half'' of a bit of information; indeed if one of both will be necessarily realized (i.e.
+100\%) either of them, being 50\% probable, is the ``half'' of the corresponding bit of information.
+
+\stmt{st:half}{Peano arithmetic as the half of Boolean algebra}So, and analogically, each Peano
+arithmetic is the ``half'' of Boolean algebra, or formally represented: $|P_{1}^{n+1}| \equiv
+|P_{1}^{n-1}| \wedge [|P_{1}^{n+1}| \wedge |P_{1}^{n-1}| = \emptyset ] \wedge [|P_{1}^{n+1}| \vee
+|P_{1}^{n-1}|]\equiv \mathit{BA}$\eqmark{eq:BA} (``BA'' for Boolean algebra). In other words, the
+absolute symmetry of Boolean algebra originating from the totality for which, and definitively, its
+externality coincides ``dually'' with internality depicted in Boolean algebra as de Morgan's
+absolute symmetry is in turn mapped within it as the two dual Peano arithmetics additionally
+supported by the fact that each of them complements idempotently the other one to the totality as a
+``concave'' image of the totality's externality since its externality is necessarily within the
+totality (definitively). \xr{\ref{st:twin-pa}}
+
+\omitted
+
+\stmt{st:planck-flt}{The Planck constant implies the four-letter theorem}In particular, the sense of
+the Planck constant in that context implies the four-letter theorem as follows: the constant
+prevents as for any entity claiming to be physical (i.e. with some finite nonzero energy) to be
+reducible to a single dimension and thus, to ``two letters'' alone, on the one hand. On the other
+hand, the limit of the Planck constant implies quantum holism immediately, and then involves
+necessarily the concept of the totality in physics: no action constant (such as the Planck constant)
+would follow from no totality; so, and after modus tollens, the Planck constant implies the totality
+in a proper physical meaning of nonzero energy. The four-letter theorem can be seen also from the
+perspective of Emmy Noether's first theorem (\yc{noether1918}{1918})%
+\footnote{By the way, it is a trivial corollary in Hilbert arithmetic: if one considers the
+Cartesian product of the two dual Peano arithmetics/ qubit Hilbert spaces for any row/ column (the
+first theorem), furthermore noticing (after transforming it as ``parameters'' of any function) that
+the cardinal number of that parametrized row/column is the same as the initial one (the second
+theorem).}: the Lie group quantity needs a pair of ``two letters'' (to be notated or measured as a
+finite binary value), and its conserving counterpart, another pair of two letters; i.e., totally:
+four letters. \xr{\ref{st:planck}, \ref{eq:EhI}}
+
+One can consider briefly%
+\footnote{Its consideration in detail is to be postponed for a forthcoming standalone paper.} the
+spin distinction of ``bosons'' versus ``fermions'' (including between their statistics both tending
+to the Maxwell-Boltzmann one%
+\footnote{The key papers about the Maxwell--Boltzmann, Bose--Einstein, Fermi--Dirac statistics:
+Belinfante (\yc{belinfante1939}{1939}); Boltzmann (\yc{boltzmann1877}{1877};
+\yc{boltzmann1872}{1872}); Bose (\yc{bose1924}{1924}); Dirac (\yc{dirac1926}{1926}); Einstein
+(\yc{einstein1925}{1925}; \yc{einstein1925a}{1925a}; \yc{einstein1924}{1924}); Fermi
+(\yc{fermi1926}{1926}); Fowler, Nordheim (\yc{fowler1928}{1928}); Fowler (\yc{fowler1926}{1926};
+\yc{fowler1926a}{1926a}); Heisenberg (\yc{heisenberg1926}{1926}); Maxwell (\yc{maxwell1860}{1860});
+Planck (\yc{planck1901}{1901}); Pauli (\yc{pauli1940}{1940}; \yc{pauli1927}{1927};
+\yc{pauli1925}{1925}); Sommerfeld (1028: 1927); etc.} for macroscopic bodies consisting of a huge
+number of ``elementary'' particles) via the lens of Hilbert arithmetic (in both senses) and the
+above observation about quantum holism involving it via the Planck constant%
+\footnote{The interpretation of spin as entanglement is rather implicit in today's papers about
+``spin entanglement'': e.g., Bai (\yc{bai2024}{2024}); Bao, Wu (\yc{bao2026}{2026}); Belzig, Bednorz
+(\yc{belzig2014}{2014}); Burkard (\yc{burkard2007}{2007}); Dai et al. (\yc{dai2016}{2016}); Dolde et
+al. (\yc{dolde2014}{2014}); Duch, Strumia, Titov (\yc{duch2025}{2025}); Furman, Meerovich,
+Sokolovsky (\yc{furman2017}{2017}); Kouzakov, Chotorlishvili, Wätzel, Berakdar, Ernst
+(\yc{kouzakov2019}{2019}); Ma, Chang, Chen, Zou, Wu, Wang (\yc{ma2022}{2022}); Sakai, Satou, Saito,
+Tamii (\yc{sakai2003}{2003}); Sciarretta (\yc{sciarretta2021}{2021}); Soltani, Amini
+(\yc{soltani2020}{2020}); Ström, Johannesson, Recher, (\yc{strom2015}{2015}); Switzer, Reina-Gálvez,
+Giedke, Rahman, Wolf, Choi, Lorente, (\yc{switzer2025}{2025}); Szabo, Trivedi
+(\yc{szabo2022}{2022}); Szałowski (\yc{szaowski2022}{2022}); Uysal, Thompson (\yc{uysal2024}{2024});
+Zhao, Zhong, Zhu, Sun (\yc{zhao2006}{2006}).}. Two preliminary notices are necessary: (1) about the
+macroscopic visualization ``by rotation'', from which the name of ``spin'' originates; and (2) about
+the Pauli principle distinguishing additionally fermions (for which it holds) from bosons (for which
+it does not hold). \hc{6}
+
+\omitted
+
+So, the Pauli principle for a pair of two electrons with opposite spins (+1/2 versus -1/2 ) in the
+same energetic state is to be illustrated by the strange rotation ``in $4\pi$'' so that the $[0,
+2\pi ]$ corresponds to the one electron in that pair, and $[2\pi , 4\pi ]$, to the other one, as if
+the same electron only rotating extraordinarily ``from 0 to $4\pi$''. Any pair of ``valent
+electrons'' can be considered to be the same electron ``ridiculously'' spinning from ``from 0 to 4''
+thus conditioning the existence of chemical compounds and hence, chemistry at all.
+
+\omitted
+
+One gazes at bosons for which and only for which the Pauli principle fails. Indeed, Boolean
+structure means classes of equivalence ``before the axiom of choice'' (after involving which all
+natural numbers are distinguishable from each other) so that ``disobedience to Pauli'' is easily
+explainable: any class of equivalence cannot be in general restricted to two members: and it
+consists of $\aleph _{0}$ elements in the given case of the set of all natural numbers. In other
+words, the whole spin of all bosons corresponds unambiguously to the (quantum) wholeness of Boolean
+structure. Please reflect and pay special attention to how the \textit{physical} quantity of spin is
+thoroughly elucidated \textit{mathematically} via ontomathematics (thus daring to abandon
+Modernity's taboo). In particular, the traditional visualization for ``spinning quantum entities''
+is clearly demonstrated to be so nonsense as ``rotating numbers'' (or ``rotating logical
+variables'')
+
+\omitted
+
+In other words, given a usual wave function in the separable complex Hilbert space of ``classical''
+quantum mechanics it admits both isometric (boson) and anti-isometric (fermion) solutions due to the
+equation of its squares. Indeed, Fourier transform means as if the coherent quantum
+\textit{simultaneity} of all spectra of frequencies thus cancelling the well-ordering of time
+inherent for the differential equations of classical mechanics referring to \textit{smooth}
+manifolds. However, its qubit counterpart (by the way, only conventionally corresponding
+unambiguously) is a bridge to well-ordering where the link is by means of the equivalency of ``Bloch
+three-dimensional sphere'' (rather on the side of well-ordering) and the normed superposition of any
+two subspaces of the separable complex Hilbert space (rather on the opposite side of simultaneous
+quantum coherence). Thus, the initial ontomathematical ``phase'' of the Higgs mechanism (as needing
+well-ordering) can be identified at the transition of the separable complex Hilbert space of
+``classical'' quantum mechanics to the qubit Hilbert space of quantum information thus already
+though rather implicitly involving entanglement.
+
+\omitted
+
+So, the ``binocular sight'' involved by Hilbert arithmetic in both senses implies the four-letter
+theorem as an almost trivial corollary from the totality since, metaphorically speaking, each of
+both eyes needs at least two ``colors'' to distinguish what is observed; so, totally, four.
+
+\section{INSTEAD OF CONCLUSION: ARITHMETIC AS THE “HALF” OF LOGIC IMPLIES THE FUNDAMENTAL THEOREM OF
+THE UNIVERSE AND THUS, “CREATIO EX NIHILO”}
+
+\ednote{Kept in full.}
+
+\stmt{st:ftu-from-flt}{The fundamental theorem deduced from the four-letter theorem}The four-letter
+theorem allows for the fundamental theorem of the universe to be in turn reinterpreted and even
+deduced from the viewpoint of the former. The ontomathematical essence of the fundamental theorem of
+the universe consists in inferring the permanent ``creation from nothing'' to be internal to the
+universe (understanding it as an absolute wholeness due to which its ``externality'' is within it
+though being idempotently dual to its ``internality'').
+
+In particular, the ``Big Bang'' is rejected as inconsistent and incompatible with that understanding
+of the universe. One can generalize further general relativity in that way to include the invariance
+of physical laws to discrete (quantum) motions in ``quantum covariance'' after which all tenets,
+arguments, observations, and experiments in favour of the Big Bang can be reinterpreted
+ontomathematically as equivalent to their unambiguous counterparts after quantum covariance.
+\xr{\ref{st:qrel}, \ref{st:qinv}}
+
+One can use the equivalence of the geocentric and heliocentric systems under general relativity as a
+starting point which is now generalized to ``quantum covariance'' and the originating equivalence of
+the interpretations of all empirical confirmations of the Big Bang and those after the fundamental
+theorem of the universe. One can speak of two rival paradigms producing two fundamentally equivalent
+theories, so that the superiority of one of them consists in a much wider horizon for the future
+development of cognition rather than in a better correspondence to all available observations and
+experiments. One can parallelize with the Copernican paradigm which initially produced a worse
+correspondence to astronomical data due to the suggestion of circular, not elliptical, orbits of the
+planets around the sun.
+
+Now, the arithmetical ``creation from nothing'' after the ontomathematical paradigm (the permanent
+action of the function successor, originating from the well-ordering of all natural numbers and
+corresponding to the physical quantity of time under the axiom of induction providing their
+finiteness forever regardless of their constant growth) is seen from the viewpoint of the dual
+counterpart and its different (or dual) two letters. The always finite growth of the ``straight''
+function-successor as any (currently reached) natural number is representable by only two letters
+(traditionally notated as the digits ``0'' and ``1''). However, its potentiality as an always
+continuable process needs the ``eternal'' and never reachable horizon of its dual pair (thus and
+figuratively said, for the dual ``0'' and ``1'' for which any established notation does not exist
+yet). \xr{\ref{st:ftu}, \ref{st:causa-sui}}
+
+In other words, and more formally, the dual pair of letters is equivalent to the class of limit
+ordinals (which cannot be a set in the standard mathematics in order to be avoided the paradox of
+Burali-Forti) which in turn represent the never reachable horizon of permanent growth due to the
+irremediable difference between all natural numbers and the set of all natural numbers and meant by
+the Gödel dichotomy about the relation of arithmetic to set theory: either incompleteness or
+contradiction. So and speaking loosely, the consistency of the universe thus excluding it to be
+contradictory implies its permanent creation from nothing without any other cause (in particular the
+external cause of the mythical ``Big Bang) being inherently ``causa sui'' just as the understanding
+of the universe to be absolute and ultimate wholeness and singularity needs. \xr{\ref{st:twin-pa}}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\theHsection}{app.\Alph{section}}
+\setcounter{section}{0}
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
+
+\section{Labelled statements}
+{\small
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.52\textwidth}l>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+No. & Statement (editor's name) & Page & Linked to\\
+\midrule
+\endhead
+\ref{st:gks} & The GKS threshold as choice & \pageref{st:gks} & \ref{st:levels}, \ref{st:subjectless}\\
+\ref{st:peano-conj} & Conjecture: the Peano axioms from GKS and choice & \pageref{st:peano-conj} & --\\
+\ref{st:twin-pa} & The twin (dual, anti-isometric) Peano arithmetics & \pageref{st:twin-pa} & \ref{st:half}, \ref{st:qord}\\
+\ref{st:complement} & Postulate of Hilbert arithmetic in a narrow sense & \pageref{st:complement} & --\\
+\ref{st:peano-gks} & The conjecture restated & \pageref{st:peano-gks} & --\\
+\ref{st:successor} & Successor and anti-successor from GKS & \pageref{st:successor} & --\\
+\ref{st:ac-wot} & AC = WOT and its reverse & \pageref{st:ac-wot} & \ref{st:levels}\\
+\ref{st:set} & A set doubles its elements & \pageref{st:set} & \ref{st:duality}\\
+\ref{st:bit} & Bit and qubit from the twin arithmetics & \pageref{st:bit} & \ref{st:bit2}, \ref{st:duality}\\
+\ref{st:dark} & Conjecture: quantum information as dark energy & \pageref{st:dark} & --\\
+\ref{st:ftu} & The fundamental theorem of the universe & \pageref{st:ftu} & \ref{st:flt-ftu}, \ref{st:ftu-from-flt}\\
+\ref{st:planck} & The Planck constant ascribed to each unit of counting & \pageref{st:planck} & \ref{st:planck-flt}\\
+\ref{st:causa-sui} & The universe as causa sui & \pageref{st:causa-sui} & --\\
+\ref{st:qrel} & Principle of quantum relativity & \pageref{st:qrel} & --\\
+\ref{st:qinv} & Quantum invariance & \pageref{st:qinv} & \ref{st:ftu-from-flt}\\
+\ref{st:bottle} & Modernity's bottle & \pageref{st:bottle} & \ref{st:flt-proof}\\
+\ref{st:flt} & The four-letter theorem & \pageref{st:flt} & --\\
+\ref{st:flt-ftu} & How the two theorems are linked & \pageref{st:flt-ftu} & \ref{st:ftu}, \ref{st:twin-pa}\\
+\ref{st:flt-proof} & Geometric (metric) proof & \pageref{st:flt-proof} & --\\
+\ref{st:levels} & Boolean metrizability as a relation of two levels & \pageref{st:levels} & --\\
+\ref{st:subjectless} & Subjectless choice & \pageref{st:subjectless} & \ref{st:gks}\\
+\ref{st:fct} & The four-color theorem as a corollary & \pageref{st:fct} & --\\
+\ref{st:duality} & Hypothesis: duality is two-dimensionality & \pageref{st:duality} & --\\
+\ref{st:bit2} & Bit and qubit from doubling & \pageref{st:bit2} & \ref{st:bit}\\
+\ref{st:flt-cor} & The four-letter theorem as a corollary & \pageref{st:flt-cor} & --\\
+\ref{st:fractal} & The GKS third dimension as fractal structure & \pageref{st:fractal} & --\\
+\ref{st:ent-fractal} & Conjecture: entanglement as fractal dimension & \pageref{st:ent-fractal} & --\\
+\ref{st:bohm-cph} & Equivalence of the Bohmian and Copenhagen interpretations & \pageref{st:bohm-cph} & --\\
+\ref{st:concave} & Philosophy as the concave twin of mathematics & \pageref{st:concave} & --\\
+\ref{st:bell-dna} & Bell correlations and reproduction & \pageref{st:bell-dna} & --\\
+\ref{st:qord} & Quantum ordinals & \pageref{st:qord} & \ref{st:twin-pa}, \ref{st:complement}\\
+\ref{st:half} & Peano arithmetic as the half of Boolean algebra & \pageref{st:half} & \ref{st:twin-pa}\\
+\ref{st:planck-flt} & The Planck constant implies the four-letter theorem & \pageref{st:planck-flt} & \ref{st:planck}, \ref{eq:EhI}\\
+\ref{st:ftu-from-flt} & The fundamental theorem deduced from the four-letter theorem & \pageref{st:ftu-from-flt} & --\\
+\bottomrule
+\end{longtable}
+
+\noindent Tagged formulas: \ref{eq:EhI} (p.~\pageref{eq:EhI}), energy and information;
+\ref{eq:Ehratio} (p.~\pageref{eq:Ehratio}), energy as the ratio of reversible to irreversible transitions;
+\ref{eq:Ibits} (p.~\pageref{eq:Ibits}), information in bits;
+\ref{eq:BA} (p.~\pageref{eq:BA}), Peano arithmetic as the half of Boolean algebra.\par}
+
+\section{Possible points of contact with Hartshorn (2026)}
+{\small
+\noindent These markers were placed by the editor from the abstract of Hartshorn, ``Holographic Bit Threads on
+Aperiodic Joints: A Geometric Origin for the Area Law'' (\yc{hartshorn2026}{2026}). They flag passages
+worth comparing; they do not claim that the two works agree. Penchev cites that paper once (H\,2).
+\begin{description}
+\item[\textbf{H\,1}]\label{hc:1} (p.~\pageref{hcsrc:1}) Information as the ratio of reversible to irreversible crossings of the threshold. Compare: an arrow of time defined by growing shape complexity.
+\item[\textbf{H\,2}]\label{hc:2} (p.~\pageref{hcsrc:2}) The source cites Hartshorn (2026) at this point, among the literature on the holographic principle.
+\item[\textbf{H\,3}]\label{hc:3} (p.~\pageref{hcsrc:3}) A bit as an elementary pair drawn from the two arithmetics. Compare: bit threads as the carriers of entanglement across a surface.
+\item[\textbf{H\,4}]\label{hc:4} (p.~\pageref{hcsrc:4}) A universe without a Big Bang that generates itself by counting. Compare: the Janus-point picture taken over from Barbour.
+\item[\textbf{H\,5}]\label{hc:5} (p.~\pageref{hcsrc:5}) Fractal boundaries and non-integer dimension as the ``third dimension''. Compare: aperiodic order and the joint (boundary) terms of a discrete action.
+\item[\textbf{H\,6}]\label{hc:6} (p.~\pageref{hcsrc:6}) Bosons, fermions and the Pauli principle read off the twin arithmetics. Compare: gauge fields and fermions as hinge and corner modes.
+\end{description}\par}
+
+\renewcommand{\refname}{References}
+{\small
+\bibliographystyle{plainnat}
+\bibliography{penchev-combined}
+}
+\end{document}
