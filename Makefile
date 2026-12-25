@@ -1,5 +1,5 @@
 # The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
-.PHONY: book book_alt book_tiny book_micro book_simple appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean paper-noclock
+.PHONY: book book_alt book_tiny book_micro book_simple book_penchev appendix import graph stats clean figures models paper paper-figures paper-models paper-runs paper-clean paper-noclock
 
 book: appendix
 	python3 tools/build_book.py
@@ -27,6 +27,14 @@ book_micro:
 book_simple:
 	python3 tools/micro_refs.py simple
 	python3 tools/build_book.py --simple
+
+# The Penchev edition: book/book_penchev.tex. The simple edition's chapters unchanged, plus chapters/*_penchev.tex:
+# three new chapters (one per Part) and back-matter additions that bring in God through Vasil Penchev's two papers.
+# Every quotation of Penchev is checked word for word against the LaTeX ports in Vasil_Penchev/.
+book_penchev:
+	python3 tools/check_penchev_quotes.py
+	python3 tools/micro_refs.py penchev
+	python3 tools/build_book.py --penchev
 
 # Regenerate chapters/appendix_checks.tex from kb/equations.json (the checked equations the chapters cite)
 appendix:
