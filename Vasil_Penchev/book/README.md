@@ -5,7 +5,10 @@
 - Part I: `../ssrn-6147368-latex.tex` (the fundamental theorem of the universe)
 - Part II: `../the-four-letter-theorem-latex.tex` (the four-letter theorem; CC BY-NC-SA 4.0)
 
-Build: `latexmk -xelatex penchev-combined` (XeLaTeX or LuaLaTeX, BibTeX, natbib/plainnat). 47 pages.
+Build: `latexmk -xelatex penchev-combined` (XeLaTeX or LuaLaTeX, BibTeX, natbib/plainnat). 42 pages.
+
+The title is that of the first paper. The front matter, abstracts, chapter notes, appendices and
+references are set in `\footnotesize`; the author's running text is 11 pt.
 
 ## How it was made
 - **Cut only.** Paragraphs are kept whole or omitted; none is rewritten. 165 of 350 paragraphs are kept

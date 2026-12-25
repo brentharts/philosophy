@@ -1,5 +1,6 @@
 % !TeX program = xelatex
 % A concise combined edition of two preprints by Vasil Penchev, cut from the LaTeX ports in ../
+% Title: that of the first paper, at the editor's request.
 %   Part I : ssrn-6147368-latex.tex            (SSRN 6147368, doi:10.2139/ssrn.6147368)
 %   Part II: the-four-letter-theorem-latex.tex (Cambridge Open Engage, doi:10.33774/coe-2026-zgxtr, CC BY-NC-SA 4.0)
 % The text is the author's; whole paragraphs are kept or omitted, none rewritten. See README.md.
@@ -50,7 +51,7 @@ Serif}}{\newfontfamily\cyrfont{DejaVu Serif}}}
 % \hc{n}: point of contact with Hartshorn (2026), listed in Appendix B.
 \newcommand{\hc}[1]{\phantomsection\label{hcsrc:#1}\hyperref[hc:#1]{\small\textbf{[H\,#1]}}}
 % \ednote{text}: editor's note at the head of a chapter.  \omitted: one or more paragraphs left out.
-\newcommand{\ednote}[1]{{\small\itshape\noindent[Ed.: #1]\par}\smallskip}
+\newcommand{\ednote}[1]{{\footnotesize\itshape\noindent[Ed.: #1]\par}\smallskip}
 \newcommand{\omitted}{{\centering\small[\,\dots\,]\par}}
 
 \setlength{\parindent}{0.4in}
@@ -60,9 +61,10 @@ Serif}}{\newfontfamily\cyrfont{DejaVu Serif}}}
 \begin{document}
 
 \begin{center}
-{\LARGE\bfseries The Fundamental Theorem of the Universe\\[0.3ex] and the Four-Letter Theorem\par}
+{\LARGE\bfseries \textit{In the beginning was the Word, and the Word was with God,\\[0.3ex]
+and the Word was God}: The fundamental theorem of the universe\par}
 \vspace{1.2ex}
-{\large A concise combined edition\par}
+{\large A concise combined edition, with the four-letter theorem\par}
 \vspace{2.5ex}
 {\large Vasil Penchev}\\[0.5ex]
 Bulgarian Academy of Sciences: Institute of Philosophy and Sociology\\
@@ -71,7 +73,7 @@ Bulgarian Academy of Sciences: Institute of Philosophy and Sociology\\
 \vspace{1ex}
 
 \subsection*{About this edition}
-{\small
+{\footnotesize
 This is an abridged, cross-referenced edition of two preprints by Vasil Penchev:
 ``In the beginning was the Word, and the Word was with God, and the Word was God: The fundamental theorem of
 the universe'' (SSRN, \url{https://doi.org/10.2139/ssrn.6147368}), here Part~\ref{part:ftu}, and
@@ -96,11 +98,11 @@ stated for Part~I; rights in it remain with the author.\par}
 
 \setcounter{tocdepth}{1}
 \makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.8em}}\makeatother
-{\small\sloppy\tableofcontents}
+{\footnotesize\sloppy\tableofcontents}
 
 \part{The Fundamental Theorem of the Universe}\label{part:ftu}
 
-{\small\noindent
+{\footnotesize\noindent
 \textit{Abstract}: If one replaces the standard (Gödel) mathematics with Hilbert arithmetic/
 mathematics thus able to merge ontomathematically reality and mathematics (in the former case, being
 prevented by the Gödel objection), ``creatio ex nihilo'' can be rigorously inferred only from the
@@ -1192,7 +1194,7 @@ since it hinders redundantly science and technique exceptionally much!''
 \part{The Four-Letter Theorem}\label{part:flt}
 \setcounter{footnote}{0}
 
-{\small\noindent
+{\footnotesize\noindent
 \textit{Abstract}. The four-color theorem in standard mathematics and the four-letter theorem in
 Hilbert mathematics are juxtaposed. The former is a topological theorem thus not allowing for its
 elementary metric proof as the latter. This is interpreted as an example of ``Modernity's bottle''
@@ -2087,7 +2089,7 @@ of the universe to be absolute and ultimate wholeness and singularity needs. \xr
 \addcontentsline{toc}{part}{Appendices}
 
 \section{Labelled statements}
-{\small
+{\footnotesize
 \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.52\textwidth}l>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
 \toprule
 No. & Statement (editor's name) & Page & Linked to\\
@@ -2136,7 +2138,7 @@ No. & Statement (editor's name) & Page & Linked to\\
 \ref{eq:BA} (p.~\pageref{eq:BA}), Peano arithmetic as the half of Boolean algebra.\par}
 
 \section{Possible points of contact with Hartshorn (2026)}
-{\small
+{\footnotesize
 \noindent These markers were placed by the editor from the abstract of Hartshorn, ``Holographic Bit Threads on
 Aperiodic Joints: A Geometric Origin for the Area Law'' (\yc{hartshorn2026}{2026}). They flag passages
 worth comparing; they do not claim that the two works agree. Penchev cites that paper once (H\,2).
@@ -2150,7 +2152,7 @@ worth comparing; they do not claim that the two works agree. Penchev cites that 
 \end{description}\par}
 
 \renewcommand{\refname}{References}
-{\small
+{\footnotesize\setlength{\bibsep}{1pt plus 1pt}
 \bibliographystyle{plainnat}
 \bibliography{penchev-combined}
 }
