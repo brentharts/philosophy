@@ -1,0 +1,92 @@
+% PENCHEV EDITION, Part I (level 1). New chapter. From Vasil Penchev, "In the beginning was the Word ...: The
+% fundamental theorem of the universe" (SSRN 6147368), section I. Quotations are verbatim from the LaTeX port in
+% Vasil_Penchev/ (tools/check_penchev_quotes.py checks them). No equations at this level, except inside one quotation.
+The last chapter checked five sayings from my home town. This chapter checks one that is much older. It is the first sentence of the Gospel of John, and it was written about nineteen hundred years ago:
+
+\begin{quote}
+``In the beginning was the Word, and the Word was with God, and the Word was God.''\par\hfill John 1:1, King James Version
+\end{quote}
+
+The title of this book ends with \emph{Only the Words We Left}. So a book about particles as lists of what happened to them has been one step away from that sentence the whole time, and the simple edition never said so. This edition does.
+
+I am not going to tell you whether there is a God. Rule one of Chapter~\ref{ch:counting} says that science is about what somebody else can check, and nobody has found a way to check that. What I can do is the same thing the last chapter did: take the saying, find the exact version of it, and see which parts survive. For this one I have help. A philosopher in Bulgaria, Vasil Penchev, has written a long paper that takes John's sentence as its title and tries to turn it into mathematics~\cite{Penchev2026Word}. I will quote him in his own words, in boxes like the one below, and I will say each time whether I think he has shown a thing or only said it.
+
+\section{Names before numbers}
+Start with what a number is for. You use the number seven in two different ways. Sometimes it is a \emph{name}: bus number seven is not ``more'' than bus number six, it is just a different bus. Sometimes it is a \emph{place in a line}: the seventh person in the queue stands behind the sixth.
+
+\Idea\ Penchev asks you to imagine the numbers before they were put in a line, when they were only names. He calls them \term{proto-numbers}.
+
+\begin{penchev}{The Fundamental Theorem of the Universe, section~I}
+In other words, the natural proto-numbers are all numbers only as ``names'' without any ordering.
+\end{penchev}
+
+\noindent Every thing has a name that no other thing has. That is all. Nothing is first, nothing is next, and nothing is bigger than anything else. He compares it to a soup, and says that this soup of names is what John meant by the Word:
+
+\begin{penchev}{the same section}
+One considers a primordial semantic ``broth'' where any item $A$ in the universe can obtain its true name $N$ by the fundamentally random choice function $C(A) = N$.
+\end{penchev}
+
+\noindent In plain words: each thing gets one true name, and which name it gets is settled by a choice that nothing forces.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}, nm/.style={draw=accent!70, fill=accent!7, rounded corners=1.5pt, minimum width=0.95cm, minimum height=0.5cm, inner sep=1pt}]
+  \node[font=\small\bfseries] at (1.7,1.75) {Names with no order};
+  \node[nm, rotate=14] at (0.3,0.9) {Ada};
+  \node[nm, rotate=-20] at (1.6,1.15) {Bo};
+  \node[nm, rotate=8] at (2.9,0.75) {Cy};
+  \node[nm, rotate=-9] at (0.9,0.1) {Di};
+  \node[nm, rotate=22] at (2.3,0.0) {Eve};
+  \node[anchor=north] at (1.7,-0.45) {Nobody is first. Nobody is next.};
+  \draw[->, very thick, accent] (4.0,0.6) -- node[above, text=black] {choosing} (5.6,0.6);
+  \begin{scope}[xshift=6.3cm]
+    \node[font=\small\bfseries] at (2.6,1.75) {The same names in a line};
+    \foreach \x/\n/\k in {0/Di/1,1.3/Ada/2,2.6/Eve/3,3.9/Bo/4,5.2/Cy/5} {\node[nm] at (\x,0.6) {\n}; \node[text=guesscolor, font=\scriptsize\bfseries] at (\x,0.08) {\k};}
+    \node[anchor=north] at (2.6,-0.45) {Now there is a first, and a next, and a count.};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering Left: names only. Right: the same names after somebody has chosen them one at a time. The numbers underneath did not exist until the choosing was done.}
+\end{center}
+
+\begin{tryit}{a bag of names}
+Write the names of five friends on five slips of paper and put them in a bag. While they are in the bag, ask: who is first? There is no answer. Now pull the slips out one at a time and lay them in a row. Suddenly there is a first, a second and a fifth. You did not add anything to the slips. The order came from the \emph{pulling}. Do it again and you will get a different order from the same names.
+\end{tryit}
+
+\Idea\ That is the first exact thing inside the old sentence. \emph{Order is not there to begin with. Order is made by choosing.} You have met this before. Chapter~\ref{ch:order} said that what happened to a particle matters, and that the order in which it happened matters too. Chapter~\ref{ch:particle} said that a particle \emph{is} an ordered list. Penchev is asking the question underneath those two chapters: where does any order come from at all? His answer is that it comes from choices, one at a time, and that before the choices there were only names.
+
+\Fact\ One piece of this is ordinary mathematics and nobody disputes it. Mathematicians have a rule called the \term{axiom of choice}, and it has been proved that this rule is the same thing as saying that \emph{any} collection, however large, can be put in a line with a first member. Choosing and lining up are two ways of saying one thing.
+
+\section{A count that cannot stop}
+Once the names are in a line, something new appears: after each one there is a next one. After 5 comes 6. After a million comes a million and one. There is no last number, and yet every number you ever reach is an ordinary, finite number that you could write down.
+
+\Idea\ Penchev thinks this is not only how counting works. He thinks it is how the universe works. The universe, he says, counts.
+
+\begin{penchev}{The Fundamental Theorem of the Universe, section~V}
+Actually, the universe as if counts, ticks ``tick-tock'' permanently just as the physically interpreted function successor needs therefore creating time by virtue of that ``tick-tock'' \omitdots
+\end{penchev}
+
+\noindent ``Function successor'' is the mathematician's name for \emph{add one}. On this picture, time is not a river that the universe floats in. Time is the adding of one.
+
+Be careful here, because this sounds like rule two of Chapter~\ref{ch:counting} and it is a different claim. Rule two says a thing left alone \emph{keeps} its count: eight ways stay eight ways. Penchev says the universe as a whole \emph{raises} its count, forever. The two fit together only if the raising happens exactly where things are not left alone, which is where something is chosen. The next Part comes back to this, in Chapter~\ref{ch:counts}.
+
+\section{So is the Word God?}
+Here is the part that surprised me. Penchev begins with John and ends somewhere else.
+
+\begin{penchev}{The Fundamental Theorem of the Universe, section~V}
+So, the universe is ``causa sui'' since it causes its own creation of itself in itself, and by itself, definitively being all, the single wholeness: that ``Genesis'' needs neither ``God'' nor the ``Big Bang'', but only ontomathematics and thus being thoroughly within human cognition.
+\end{penchev}
+
+\noindent \emph{Causa sui} is Latin for ``its own cause''. \emph{Ontomathematics} is his word for treating mathematics and reality as one thing and not as a picture and the thing pictured. So his reading of John is this: the Word is real, it is the soup of names, and the world does come out of it. But nobody stands outside and speaks it. The universe names itself and counts itself, because the universe is everything and there is no outside for a speaker to stand in.
+
+You can agree with the first half and not the second. Many people who pray would say the names are God's and the choosing is God's. Many people who do not pray would say there are no true names at all, only labels that people made up. Penchev's mathematics does not settle it between them, and neither does anything else in this book.
+
+\begin{saying}{In the beginning was the Word.}
+\textbf{The exact version.} Before things had an order they had only names, and putting them in order is the same act as choosing. \Idea\par
+\textbf{What survives.} \Fact\ Choosing and ordering really are one thing in mathematics. \Idea\ That the world's order began as names is a way of looking, not yet a result. Whether anyone spoke the names is outside what can be checked, so this book leaves it open.
+\end{saying}
+
+Three ways of reading the sentence are now on the table, and the rest of this edition keeps all three in view.
+\begin{itemize}
+  \item \textbf{A speaker outside.} The Word is spoken by a God who is not part of the world. This is the oldest reading. Nothing in physics rules it out, and nothing in physics can test it.
+  \item \textbf{The Word alone.} The names are the bottom layer, and the world is what the names add up to. This is close to what this book has been saying about particles since Chapter~\ref{ch:particle}.
+  \item \textbf{Its own cause.} The universe names and counts itself, and needs no speaker. This is where Penchev ends.
+\end{itemize}
