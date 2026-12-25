@@ -82,9 +82,9 @@ The `_micro` files are hand-edited forks of the `_tiny` files. `tools/fork_micro
 
 ## The simple edition
 
-`make book_simple` builds `book/book_simple.pdf` from `book/book_simple.tex` and the `chapters/*_simple.tex` sources: about 50 pages, for readers of all ages. It is not a fork. It is written from the author's sketch and the micro edition, and it gets harder as it goes; the line above each chapter title shows the level.
+`make book_simple` builds `book/book_simple.pdf` from `book/book_simple.tex` and the `chapters/*_simple.tex` sources: about 60 pages, for readers of all ages. It is not a fork. It is written from the author's sketch and the micro edition, and it gets harder as it goes; the line above each chapter title shows the level.
 
-- **Part I, Start Here** (six chapters, for everyone). Readers starting in elementary school can keep up; there are no equations. A particle as an ordered list of events, why order matters, keeping count, the boundary, the falling tree, and checking what people say.
+- **Part I, Start Here** (nine chapters, for everyone). Readers starting in elementary school can keep up; there are no equations. Three primer chapters come first (the four forces, the atom, and the particles the book uses, with the neutron and the neutron star). Then a particle as an ordered list of events, why order matters, keeping count, the boundary, the falling tree, and checking what people say.
 - **Part II, Going Further** (eleven chapters, for high school). Barbour, Adlam and the monotiles, clocks and the light clock, bits and horizons, the perfect glass, Kastner's handshake and the zero-capacity rule, the cost of a bit, Big Bangless, objective reduction and the cell, the census of dead stars, and AI in a box.
 - **Part III, The Deep End** (five chapters, for the advanced reader). The event horizon of the self, registers, the Alpha and Omega closure, gravity from a divergence, and the ledger, stated as the longer editions state them.
 - **Tags and boxes.** The tags are `[FACT]`, `[IDEA]` and `[GUESS]` (the `[E]`, `[C]`, `[F]` of the other editions). `tryit` and `trymath` boxes give something to do or a short sum; `saying` passages are the California passages. All are defined in `book/book_simple.tex`, with the figures drawn in TikZ in the chapter files.
