@@ -9,7 +9,18 @@ A \term{register} is a row of bits, or of their quantum cousins, qubits. The cou
 \begin{equation}
 S_{m,n}=\sum_{k=n+1}^{mn}\frac1k-\frac{m-1}{2n}.
 \end{equation}
-A small part of a pure whole is almost exactly thermal. Now let a pure register of $n$ qubits hand its qubits to the outside one at a time. The entropy of what has left rises as $k\ln2$, peaks at $k=n/2$ (the Page time) and falls as $(n-k)\ln2$ back to zero. This \term{Page curve} is what a black hole's radiation must follow if nothing is lost, and in 2019 the turnover was obtained from the gravitational path integral. Nothing shrinks. Contents are moved across a cut and counted from the far side. \Idea\ The moral is the one Chapter~\ref{ch:counting} gave for the cocoa: the count is conserved, and it is kept nowhere that anyone inside can read. The whole stays pure while every part is thermal to every other part.
+A small part of a pure whole is almost exactly thermal. Now let a pure register of $n$ qubits hand its qubits to the outside one at a time. The entropy of what has left rises as $k\ln2$, peaks at $k=n/2$ (the Page time) and falls as $(n-k)\ln2$ back to zero. This \term{Page curve} is what a black hole's radiation must follow if nothing is lost, and in 2019 the turnover was obtained from the gravitational path integral.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{axis}[width=11cm, height=4.4cm, axis lines=left, xmin=0, xmax=21, ymin=0, ymax=11, xlabel={qubits emitted, $k$ (of $n=20$)}, ylabel={entropy / $\ln2$ (bits)}, xtick={0,5,10,15,20}, ytick={0,5,10}, clip=false]
+  \addplot[neutronc!80!black, densely dashed, thick, domain=0:10.8] {x};
+  \addplot[very thick, accent, mark=*, mark size=1.1pt] table[row sep=\\] {0 0\\ 1 1\\ 2 2\\ 3 3\\ 4 4\\ 5 4.999\\ 6 5.997\\ 7 6.989\\ 8 7.955\\ 9 8.820\\ 10 9.279\\ 11 8.820\\ 12 7.955\\ 13 6.989\\ 14 5.997\\ 15 4.999\\ 16 4\\ 17 3\\ 18 2\\ 19 1\\ 20 0\\};
+\end{axis}
+\end{tikzpicture}
+\figcap{\centering The Page curve for a register of 20 qubits, computed from Page's formula. The dashed line is what a truly thermal source would do. At the peak the two differ by only $0.72$ of a bit.}
+\end{center}
+ Nothing shrinks. Contents are moved across a cut and counted from the far side. \Idea\ The moral is the one Chapter~\ref{ch:counting} gave for the cocoa: the count is conserved, and it is kept nowhere that anyone inside can read. The whole stays pure while every part is thermal to every other part.
 
 \section{Rational states}
 \Idea\ Tim Palmer argues that the continuum of Hilbert space is the source of the puzzles of quantum mechanics, and proposes to keep only those states of a qubit whose squared amplitude and phase are rational with a common denominator $L$. \Fact\ The engine is Niven's theorem: an angle that is a rational fraction of a turn has a rational cosine only at multiples of $60^\circ$ and $90^\circ$. So a state that is rational in one basis is generally not rational in another, and complementarity becomes number theory. The level-$L$ sphere has $L(L-1)+2$ points, on a grid whose cells have equal symplectic area: the same measure the counting principle reaches from the other side. Palmer locates the violation of Bell's inequality in a failure of measurement independence. The preprint is not peer reviewed, and the longer editions check only the mathematics.

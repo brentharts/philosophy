@@ -47,6 +47,24 @@ A play has a list of characters at the front, so that you know who is who when t
 
 \textbf{The neutrino.} The \term{neutrino} is the shy one. It has no charge and almost no weight, and it does not feel the strong force or the electric force. It feels only the weak force and gravity, so it passes through nearly everything as if nothing were there. Trillions of neutrinos from the Sun go through your body every second, day and night, and you never notice.
 
+\section{Who feels which force?}
+You can tell the six apart by asking one question: which of the four forces does each one feel?
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\yes}{\tikz[baseline=-0.6ex]\fill[accent] (0,0) circle (2.6pt);}
+\newcommand{\no}{\textcolor{neutronc}{--}}
+\begin{tabular}{@{}>{\bfseries}l c c c c l@{}}
+\toprule
+ & \textbf{Gravity} & \textbf{Electromagnetism} & \textbf{Strong} & \textbf{Weak} & \\ \midrule
+Quark, proton & \yes & \yes & \yes & \yes & feel all four\\
+Neutron & \yes & a little & \yes & \yes & no charge, but it is a tiny magnet\\
+Electron & \yes & \yes & \no & \yes & never held by the glue of the nucleus\\
+Neutrino & \yes & \no & \no & \yes & which is why it is so hard to catch\\
+Photon & \yes & carries it & \no & \no & gravity bends light\\ \bottomrule
+\end{tabular}
+\end{center}
+Everything has a dot under gravity. It is the only force that leaves nobody out.
+
 \section{A closer look at the neutron}
 One member of the cast has a large part to play later in this book, so here it is again, close up.
 
@@ -105,6 +123,8 @@ A star is a tug of war. Gravity pulls all of the star's matter inward. The heat 
 
 \Fact\ Then the fuel runs out. In a star more than about eight times as heavy as the Sun, the fire in the middle goes out quite suddenly, and gravity wins. The centre of the star, a ball as wide as the Earth, falls in on itself in less than one second.
 
+As the centre falls in, the atoms in it are crushed. The electrons are forced into the nuclei, and there the weak force joins each electron to a proton and makes a neutron. In a moment, a ball of ordinary matter becomes a ball of almost nothing but neutrons. The neutrinos rush out, the outer layers of the star are blown off into space in an explosion called a \term{supernova}, and what is left behind is a \term{neutron star}.
+
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize, >={Stealth}]
   % 1. the giant star
@@ -145,9 +165,21 @@ A star is a tug of war. Gravity pulls all of the star's matter inward. The heat 
 \figcap{\centering How a neutron star is made. The three pictures are not to the same scale: the core in the first is already as wide as the Earth.}
 \end{center}
 
-As the centre falls in, the atoms in it are crushed. The electrons are forced into the nuclei, and there the weak force joins each electron to a proton and makes a neutron. In a moment, a ball of ordinary matter becomes a ball of almost nothing but neutrons. The neutrinos rush out, the outer layers of the star are blown off into space in an explosion called a \term{supernova}, and what is left behind is a \term{neutron star}.
-
 \Fact\ A neutron star has more matter in it than the Sun, pressed into a ball about twenty kilometres across. You could fit it inside a big city. It holds about a thousand million million million million million million million million million neutrons: a 1 with 57 zeros. A teaspoon of it would weigh a few billion tonnes.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \foreach \x/\r/\n/\d in {1.5/0.95/{an ordinary star}/{about 2 million km},5.7/0.5/{a white dwarf}/{a few thousand km},9.7/0.24/{a neutron star}/{about 20 km},13.4/0.13/{a black hole}/{about 8 km}} {
+    \node[font=\footnotesize\bfseries] at (\x,1.2) {\n};
+    \node at (\x,-1.2) {\d};}
+  \shade[inner color=guesscolor!30, outer color=guesscolor!12] (1.5,0) circle (0.95); \draw[guesscolor!60] (1.5,0) circle (0.95);
+  \draw[draw=accent!70, fill=accent!12] (5.7,0) circle (0.5);
+  \draw[draw=neutronc!90!black, fill=neutronc!45] (9.7,0) circle (0.24);
+  \fill (13.4,0) circle (0.13);
+  \draw[->, thick, accent] (3.0,0) -- (4.6,0); \draw[->, thick, accent] (6.8,0) -- (8.7,0); \draw[->, thick, accent] (10.6,0) -- (12.5,0);
+\end{tikzpicture}
+\figcap{\centering The same amount of matter, 1.4 times the Sun, squeezed harder each time. If the pictures were to scale, only the first could be seen.}
+\end{center}
 
 All four forces had a hand in making it.
 \begin{itemize}

@@ -12,12 +12,36 @@ Put a book on the table in front of you, cover up, the right way round to read. 
 Do A and then B. Look at which way the top of the book points. Now put the book back the way it started and do B and then A. The top of the book points the opposite way. Same two moves, different order, different ending.
 \end{tryit}
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  % a book lying on the table: #1 = which way its top points (degrees), #2 = fill, #3 = word on it
+  \newcommand{\bk}[3]{\begin{scope}[rotate=#1-90]
+      \draw[fill=#2, draw=accent, line width=0.6pt, rounded corners=1pt] (-0.42,-0.58) rectangle (0.42,0.58);
+      \draw[accent, line width=1.6pt] (-0.42,0.5) -- (0.42,0.5);
+      \draw[->, thick, guesscolor] (0,0.62) -- (0,1.0);
+    \end{scope}
+    \node[font=\scriptsize] at (0,0) {#3};}
+  \foreach \y/\one/\two/\ma/\fa/\wa/\ab/\res in {0/A/B/90/{white}/{back}/0/{the top points right},-2.35/B/A/0/{accent!18}/{cover}/180/{the top points left}} {
+    \begin{scope}[yshift=\y cm]
+      \bk{90}{accent!18}{cover}
+      \draw[->, thick, accent] (1.3,0) -- node[above, text=black] {\textbf{\one}} (2.3,0);
+      \begin{scope}[xshift=3.7cm]\bk{\ma}{\fa}{\wa}\end{scope}
+      \draw[->, thick, accent] (5.1,0) -- node[above, text=black] {\textbf{\two}} (6.1,0);
+      \begin{scope}[xshift=7.6cm]\bk{\ab}{white}{back}\end{scope}
+      \node[anchor=west] at (9.0,0) {\res};
+    \end{scope}}
+\end{tikzpicture}
+\figcap{\centering Flip then turn, and turn then flip. The arrow shows where the top of the book points.}
+\end{center}
+
 \section{A walk around the world}
 Here is the same thing on a bigger scale. You can do it with a finger on a ball.
 
 \Fact\ Start at the North Pole and walk straight south until you reach the equator. Turn left, a square corner, and walk a quarter of the way around the world. Turn left again, another square corner, and walk straight on. You arrive back at the North Pole.
 
 Try that on a flat playground. Walk, turn left, walk, turn left, walk. You never get home with only two turns. On the round Earth you do, and when you get there you are facing a quarter turn away from the way you set off. You have walked a triangle with \emph{three} square corners, which no flat triangle can have.
+
+The ball remembered your path. Nothing was written down, and no clock was needed. The \emph{order} of your walks and turns left a mark, and the mark is the direction you are facing at the end. Scientists have a big word for a mark like that. They call it \term{holonomy}. You do not need the word yet. You need the idea: \emph{a path can leave a memory}.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0, font=\small]
@@ -42,8 +66,6 @@ Try that on a flat playground. Walk, turn left, walk, turn left, walk. You never
 \end{tikzpicture}
 \figcap{\centering Three straight walks and two left turns bring you home, facing a new way.}
 \end{center}
-
-The ball remembered your path. Nothing was written down, and no clock was needed. The \emph{order} of your walks and turns left a mark, and the mark is the direction you are facing at the end. Scientists have a big word for a mark like that. They call it \term{holonomy}. You do not need the word yet. You need the idea: \emph{a path can leave a memory}.
 
 \section{Bumps are like turns}
 \Fact\ Down in the world of the very small, order matters in just this way. Measure where a particle is and then how fast it is going, and you get one answer. Measure how fast it is going and then where it is, and you get a different one. Scientists say the two measurements \term{do not commute}, which only means that they are a socks-and-shoes pair.

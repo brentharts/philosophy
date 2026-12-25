@@ -27,6 +27,21 @@ What survives all three is \term{shape}. Think of three stars at the corners of 
 
 Barbour calls the collection of all possible shapes \term{shape space}. One point in shape space is one arrangement of the whole universe, with its position, its direction and its size thrown away. A history of the universe is a curve through shape space. What we call time is read off from how the shape changes: a clock is just a part of the universe whose shape changes in a regular way.
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \draw[rounded corners=6pt, draw=accent!45, fill=accent!4] (-0.6,-1.05) rectangle (13.4,1.75);
+  \node[anchor=north west, text=accent, font=\footnotesize\bfseries] at (-0.45,1.7) {shape space};
+  \draw[very thick, accent!60, ->] plot[smooth] coordinates {(0.3,-0.65) (1.3,-0.27) (4.6,0.0) (7.8,0.05) (11.0,0.26) (12.9,0.0)};
+  \foreach \x/\y/\ax/\ay/\bx/\by/\cx/\cy in {1.3/-0.27/0/0/0.8/0/0.4/0.69,4.6/0.0/0/0/0.95/0/0.3/0.55,7.8/0.05/0/0/1.1/0/0.2/0.42,11.0/0.26/0/0/1.2/0/0.13/0.24} {
+    \fill[accent] (\x,\y) circle (2pt);
+    \begin{scope}[shift={(\x-0.45,\y+0.3)}]
+      \draw[thin, neutronc!80!black] (\ax,\ay) -- (\bx,\by) -- (\cx,\cy) -- cycle;
+      \foreach \u/\v in {\ax/\ay,\bx/\by,\cx/\cy} \fill[guesscolor] (\u,\v) circle (1.8pt);
+    \end{scope}}
+\end{tikzpicture}
+\figcap{\centering A universe of three stars. Each point is one shape, and its history is the curve that joins them. No clock is shown, and none is needed.}
+\end{center}
+
 \Fact\ This is not only a picture. Over about twenty years Barbour and his co-workers showed that Newton's theory of gravity, applied to the whole universe, can be rewritten using shapes alone. (The universe as a whole must have zero total energy and zero total spin for this to work.) The stage turns out to be needed only when you describe one part of the universe against the rest.
 
 \section{An arrow that points both ways}

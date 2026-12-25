@@ -28,6 +28,27 @@ Adlam calls a complete history of the universe a \term{mosaic}: everything that 
   \item \textbf{Einstein's gravity.} A solution of Einstein's equations is a whole spacetime, not a film. You can slice it into moments, but there are many ways to slice it and none of them is special.
   \item \textbf{Rules about what is impossible.} Several of the deepest facts in quantum physics are stated as things no process can ever do, such as copying an unknown quantum state. They are not rules for what happens next.
 \end{itemize}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \node[font=\small\bfseries] at (1.75,2.35) {Frame by frame};
+  \foreach \x/\y/\n in {0/0.45/1,1.2/1.0/2,2.4/1.2/3} {
+    \draw[accent, thick, fill=accent!4] (\x,0) rectangle (\x+1.0,1.7);
+    \fill[guesscolor] (\x+0.5,\y) circle (2.6pt);}
+  \foreach \x in {1.0,2.2} \draw[->, thick] (\x-0.12,1.88) to[bend left=45] (\x+0.32,1.88);
+  \node[anchor=west] at (3.45,0.85) {\ldots};
+  \node[anchor=north] at (1.75,-0.1) {this frame makes the next one};
+  \begin{scope}[xshift=7.2cm]
+    \node[font=\small\bfseries] at (2.9,2.35) {All at once};
+    \draw[accent!50] (0,0) -- (5.8,0);
+    \foreach \h in {0.35,0.8,2.5,3.1} \draw[neutronc, densely dashed] plot[domain=0:5.6, samples=30] (\x,{\h*4*(\x/5.6)*(1-\x/5.6)*0.65});
+    \draw[very thick, guesscolor] plot[domain=0:5.6, samples=30] (\x,{1.65*4*(\x/5.6)*(1-\x/5.6)*0.65});
+    \fill (0,0) circle (2pt) (5.6,0) circle (2pt);
+    \node[anchor=north] at (0.2,-0.1) {your hand}; \node[anchor=north] at (5.4,-0.1) {the catch};
+    \node[anchor=north, text=guesscolor] at (2.8,-0.1) {one path is allowed};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering Two ways to state a law for the same thrown ball. Both give the same curve.}
+\end{center}
 What is new in Adlam's proposal is not the examples. It is the claim that this all-at-once form is the basic one, and the frame-by-frame form is the special case. That claim is a live idea, not a result.
 
 \section{A floor that decides all at once}

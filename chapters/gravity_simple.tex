@@ -4,6 +4,20 @@ Chapters~\ref{ch:stopwatch} and~\ref{ch:puzzles} presented laws that are not rul
 \section{Gravity as bookkeeping on a horizon}
 A \term{horizon} is a surface one cannot see past. A black hole has one, and so does the expanding universe. \Fact\ In 1995 Ted Jacobson showed that Einstein's equations can be read as bookkeeping on such surfaces: demand that the energy crossing every small patch of horizon be paid for in the patch's area, as heat is paid for in entropy, $\delta Q = T\,\delta S$ with $S = A/4$ in Planck units, and Einstein's equations follow. Gravity becomes an equation of state, like the gas law.
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \foreach \xs/\w/\l in {0/1.5/{before: area $A$},9.4/1.95/{after: area $A+\delta A$}} {
+    \begin{scope}[xshift=\xs cm]
+      \draw[thick, accent, fill=accent!10] (-\w,-0.3) -- (\w-0.45,-0.3) -- (\w,0.35) -- (-\w+0.45,0.35) -- cycle;
+      \node[anchor=north] at (0,-0.4) {\l};
+    \end{scope}}
+  \foreach \x in {-0.7,0,0.7} \draw[->, thick, guesscolor] (\x,1.15) -- (\x,0.1);
+  \node[guesscolor, anchor=west] at (0.8,0.95) {energy $\delta Q$ crosses};
+  \draw[->, very thick, accent] (2.6,0) -- node[above, text=black] {$\delta Q=T\,\delta S,\quad S=A/4$} (6.7,0);
+\end{tikzpicture}
+\figcap{\centering Jacobson's bookkeeping on one small patch of horizon. Ask this of every patch, and Einstein's equations follow.}
+\end{center}
+
 Jacobson's argument leans on an analogy with heat. \Fact\ In 2026 Dorau and Much gave it without the analogy, using the \term{relative entropy} between two states of the quantum fields on the horizon. Relative entropy is the quantum version of the divergence $D(\rho\,\|\,\sigma)$ of Chapter~\ref{ch:self}: a measure of how well one state can be told from another. Their horizon is flat and has infinite area, so only changes in area make sense.
 
 \section{The one horizon where everything is finite}
@@ -17,10 +31,40 @@ S_{\rm rel}=\frac{\delta A}{4}
 \end{equation}
 is between two finite numbers. And the temperature of the horizon state is fixed by the geometry, $\beta=2\pi/\sqrt\Lambda$, with no freedom to rescale it.
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{axis}[width=12.5cm, height=5.0cm, axis x line=middle, axis y line=left, xmin=0, xmax=2.05, ymin=-0.75, ymax=0.75, xlabel={$r\sqrt\Lambda$}, ylabel={$f(r)$}, xlabel style={at={(axis cs:2.05,0)}, anchor=west}, ylabel style={at={(axis description cs:-0.03,0.5)}}, xtick={2}, ytick={-0.5,0,0.5}, clip=false, samples=120]
+  \addplot[thick, accent!55, domain=0.17:1.95] {1-0.2/x-x^2/3};
+  \addplot[thick, accent, densely dashed, domain=0.31:1.95] {1-0.44/x-x^2/3};
+  \addplot[very thick, guesscolor, domain=0.47:1.95] {1-0.6666667/x-x^2/3};
+  \addplot[only marks, mark=*, mark size=1.7pt, accent] coordinates {(0.20283,0) (1.62153,0) (0.47594,0) (1.44433,0)};
+  \addplot[only marks, mark=*, mark size=2.4pt, guesscolor] coordinates {(1,0)};
+  \node[anchor=west, accent!80] at (axis cs:0.80,0.62) {small hole, $M=0.3\,M_{\max}$};
+  \node[anchor=south, accent] at (axis cs:0.93,0.235) {$0.66\,M_{\max}$};
+  \node[anchor=north, guesscolor, align=center] at (axis cs:1.0,-0.06) {Nariai, $M=M_{\max}$:\\ $r_b=r_c=r_\star$};
+\end{axis}
+\end{tikzpicture}
+\figcap{\centering A black hole in a universe with $\Lambda$: $f(r)=1-2M/r-\Lambda r^2/3$. Horizons are where $f=0$. As $M$ grows to $M_{\max}=1/(3\sqrt\Lambda)$, the hole's horizon $r_b$ (left dots) and the cosmological horizon $r_c$ (right dots) meet at $r_\star$.}
+\end{center}
+
 \section{What is not derived}
 \Fact\ \emph{The quarter is not derived.} The kinematics of a horizon gives $\delta A\propto S_{\rm rel}$ with an undetermined constant. The $1/4$ is put in, and putting it in is what \emph{defines} Newton's constant. Anyone who says that the black-hole entropy formula falls out of information theory is describing a hope.
 
 \Fact\ \emph{The sign is a boundary condition.} The equations are symmetric in time. With ordinary boundary conditions, positive energy falling in gives ordinary focusing, and the area changes one way. The opposite sign, which Jacobson's argument uses, needs a condition imposed at the end. Which way the area moves is an \emph{input}. \Idea\ This is the horizon's version of Barbour's point about the arrow of time, and of the second puzzle of Chapter~\ref{ch:counting}: a law obtained from reversible dynamics cannot supply an arrow by itself.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Ingredient} & \textbf{Status} & \textbf{Where it comes from} \\ \midrule
+$\delta A\propto S_{\rm rel}$ & comes out & the kinematics of the horizon \\
+the temperature, $\beta=2\pi/\sqrt\Lambda$ & comes out & the geometry at the Nariai limit \\
+both sides finite & comes out & the horizon is a sphere, with $A=4\pi/\Lambda$ \\
+the factor $1/4$ & put in & it defines Newton's constant \\
+the sign of $\delta A$ & put in & a boundary condition, at the start or at the end \\
+the value of $\Lambda$ & put in & observation \\ \bottomrule
+\end{tabular}
+\end{center}
+The table is the honest summary of the chapter. Read down the middle column and you can see how much of gravity this argument earns, and how much it borrows.
 
 \section{What survives}
 What survives is an exact statement of this book's recurring claim. On a horizon there is no entropy that counts bits: the ordinary (von Neumann) entropy of the horizon's fields is not infinite but undefined. The only entropy that exists is \emph{relational}, the divergence of one state from another, the same kind of quantity that measured the self against the world. And gravity responds to it.

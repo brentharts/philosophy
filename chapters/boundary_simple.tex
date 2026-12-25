@@ -41,6 +41,23 @@ The people inside cannot float over the wall to look at the countryside. Everyth
   \item A \textbf{computer program} runs inside a list of permissions that says which files it may open and what it may send.
 \end{itemize}
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \foreach \x/\t/\in/\wall/\i/\o in {0/{A cell}/{the living\\ jelly}/{membrane}/{food}/{waste},5.4/{A person}/{your\\ thoughts}/{skin, eyes, ears, voice}/{sights, sounds}/{words, deeds},10.8/{A program}/{the running\\ code}/{list of permissions}/{files it may read}/{what it may send}} {
+    \begin{scope}[xshift=\x cm]
+      \node[font=\small\bfseries, text=accent] at (0,1.35) {\t};
+      \draw[line width=3pt, accent!55, fill=accent!6] (0,0) ellipse (1.15 and 0.85);
+      \node[align=center] at (0,0) {\in};
+      \draw[->, thick, accent] (-2.05,0.3) -- (-0.95,0.3);
+      \draw[->, thick, accent] (0.95,-0.3) -- (2.05,-0.3);
+      \node[anchor=north] at (0,-0.95) {wall: \wall};
+      \node[anchor=north] at (0,-1.32) {in: \i};
+      \node[anchor=north] at (0,-1.69) {out: \o};
+    \end{scope}}
+\end{tikzpicture}
+\figcap{\centering Three very different things, and one pattern: an inside, an outside, and a wall that everything has to cross.}
+\end{center}
+
 \Idea\ Here is the step that connects the castle to ``I am because you are.'' A \term{self} is whatever is \emph{inside} a boundary. Take away the outside and the word ``inside'' means nothing. A castle with no countryside is not a castle. It is just a pile of stones. You are an inside, and you can only be an inside because there is an outside, with other people in it.
 
 \section{The rule of the doorway}
@@ -53,5 +70,23 @@ You are in one room and a friend is in the next. Your friend thinks of a number 
 
 You can. Ask ``Is it bigger than 4?'' Then cut what is left in half again, and again. Three yes-or-no answers pick one thing out of $2\times2\times2=8$. That is the coin count from Chapter~\ref{ch:counting}, and it is why the answer to one yes-or-no question is called one \term{bit}. With a doorway that only passes knocks, three knocks carry three bits and not one bit more.
 \end{tryit}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}, bx/.style={draw=accent!60, fill=accent!5, rounded corners=2pt, minimum height=0.48cm, inner xsep=5pt, inner ysep=1pt}, hit/.style={bx, draw=accent, fill=accent!25, line width=0.9pt}]
+  \node[hit] (r) at (0,0) {1 2 3 4 5 6 7 8};
+  \node[bx] (a) at (-3.6,-1.0) {1 2 3 4}; \node[hit] (b) at (3.6,-1.0) {5 6 7 8};
+  \node[bx] (a1) at (-5.4,-2.0) {1 2}; \node[bx] (a2) at (-1.8,-2.0) {3 4}; \node[hit] (b1) at (1.8,-2.0) {5 6}; \node[bx] (b2) at (5.4,-2.0) {7 8};
+  \foreach \n/\x in {1/-6.3,2/-4.5,3/-2.7,4/-0.9,5/0.9,7/4.5,8/6.3} \node[bx] (l\n) at (\x,-3.0) {\n};
+  \node[hit] (l6) at (2.7,-3.0) {6};
+  \foreach \p/\q in {r/a,a/a1,a/a2,a1/l1,a1/l2,a2/l3,a2/l4,b/b2,b1/l5,b2/l7,b2/l8} \draw[neutronc] (\p) -- (\q);
+  \draw[very thick, accent] (r) -- node[above right, text=black] {bigger than 4? \textbf{yes}} (b);
+  \draw[very thick, accent] (b) -- node[above left=-1pt, text=black] {bigger than 6? \textbf{no}} (b1);
+  \draw[very thick, accent] (b1) -- (l6);
+  \node[anchor=north] at (2.7,-3.25) {bigger than 5? \textbf{yes}};
+\end{tikzpicture}
+\figcap{\centering Your friend is thinking of 6. Each knock throws away half of what is left.}
+\end{center}
+
+How big is your own doorway? Your eyes let in a great deal, and even so they miss nearly everything. They cannot see radio waves, or the heat glowing from a warm wall, or the neutrinos of Chapter~\ref{ch:cast} streaming through the room. A bee sees colours that you do not. A dog lives in a world of smells that you walk straight past. Each of them stands in the same garden, behind a different wall with a different gate, and each knows a different garden.
 
 There is one last thing to notice, and it is a little sad and a little wonderful. Being inside has a direction. You are inside the world. The world is not inside you. The world has room for a great many things you will never be or see, so you can never hold all of it. But everything you are is something the world has room for. You fit in it. It does not fit in you.

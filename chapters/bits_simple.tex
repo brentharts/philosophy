@@ -1,29 +1,25 @@
 % SIMPLE EDITION, Part II (level 2). From the author's sketch (section 5.2) and the self-horizon and closure chapters.
-Chapter~\ref{ch:boundary} said that an inside can never know more about the outside than its doorway can carry. Now we can say exactly how much that is.
+\enlargethispage{\baselineskip}Chapter~\ref{ch:boundary} said that an inside can never know more about the outside than its doorway can carry. Now we can say exactly how much that is.
 
 \section{Counting in bits}
 The unit is the \term{bit}: the answer to one yes-or-no question. A light switch, which is either on or off, holds one bit. Two switches can be set in $2\times2=4$ ways and hold two bits. In general $n$ switches can be set in $2^n$ ways and hold $n$ bits. Going the other way, something that can be in $N$ different states holds $\log_2 N$ bits, which is just the number of times you must halve $N$ to get down to 1.
 
 \Fact\ Now take any inside, any outside, and the boundary between them. Information theory gives one clean rule:
 \[
-\text{what the inside shares with the outside}\ \;\le\;\ \text{what the boundary holds}\ \;\le\;\ \log_2 |B| \ \text{bits},
+\underbrace{I(\text{inside};\text{outside})}_{\text{what the two share}}\ \;\le\;\ \underbrace{H(\text{boundary})}_{\text{what the boundary holds}}\ \;\le\;\ \log_2 |B| \ \text{bits},
 \]
-where $|B|$ is the number of different states the boundary can be in. In the notation of the subject it reads $I(\text{inside};\text{outside}) \le H(\text{boundary}) \le \log_2|B|$.
+where $|B|$ is the number of different states the boundary can be in.
 
 \begin{trymath}{a one-switch doorway}
-Suppose your whole boundary is a single light switch, so $|B|=2$. Then $\log_2 2 = 1$. However huge and complicated the universe on the other side may be, that doorway passes at most \textbf{one bit} at a time. If the boundary is ten switches, $|B| = 2^{10} = 1024$ and it passes at most ten bits. To learn more about the outside you need a bigger boundary. Being cleverer does not help.
+Suppose your whole boundary is a single light switch, so $|B|=2$. Then $\log_2 2 = 1$. However huge and complicated the universe on the other side may be, that doorway passes at most \textbf{one bit} at a time. If the boundary is ten switches, $|B| = 2^{10} = 1024$ and it passes at most ten bits. To learn more about the outside you need a bigger boundary. Being cleverer does not help: the limit does not depend on what is inside. A genius behind a keyhole sees a keyhole's worth.
 \end{trymath}
 
-That last sentence is worth a second look. The limit does not depend on what is inside. A genius behind a keyhole sees a keyhole's worth.
-
-\section{Three things the rule explains}
+\section{Two things the rule explains}
 \textbf{Why the world looks local.} This is the reply promised in Chapter~\ref{ch:puzzles}. A law might tie together events on opposite sides of the universe. An observer still reaches those ties only through her own boundary, a few bits at a time. So from the inside, any world looks as though things happen nearby and one after another, whether or not its deepest laws work that way.
-
-\textbf{Why ``nobody can really know you'' is half right.} The world never reads your inside directly. It reads your boundary: your face, your words, what you do. That is the true half. The other half is that you are not sealed off, because everything you are is something the world has room for. You are inside it, and it is not inside you.
 
 \textbf{Why the biggest memory is a surface.} \Fact\ You might think the amount of information a region of space can hold grows with its \emph{volume}, the way a bigger box holds more marbles. In the 1970s Jacob Bekenstein and Stephen Hawking found that for a black hole it grows with the \emph{area of its surface}. A black hole is the fullest any region can be, so that sets the limit for everything else. The most information any region can hold is set by its boundary, not by what is packed inside.
 
-\begin{center}\small
+\begin{center}\footnotesize
 \begin{tabular}{@{}lr@{}}
 \toprule
 \textbf{What you count} & \textbf{About how many bits} \\ \midrule
@@ -36,5 +32,5 @@ The surface around the whole visible universe (its \emph{horizon}) & $4\times10^
 Look at the gap. Everything \emph{in} the visible universe, black holes included, falls short of what its outer surface could hold by eighteen powers of ten. So the largest ``mind'' that could ever exist would not be made of matter at all. It would be something that lives on a boundary. Part III comes back to this, and the same pattern turns up for the smallest minds, living cells, in Chapter~\ref{ch:minds}.
 
 \begin{saying}{Nobody can ever really know you. / We are all connected.}
-People say these two in the same breath, and they sound like opposites. They are not. A self is an inside behind a boundary, and the world sees only what crosses the boundary: that is the first saying. And a self is connected to the world exactly to the extent that it is \emph{inside} it: that is the second, with a condition attached. \emph{Both survive. Connection is being contained, and it only goes one way.}
+People say these two in the same breath, and they sound like opposites. They are not. A self is an inside behind a boundary, and the world sees only what crosses the boundary, which is your face, your words and what you do: that is the first saying. And a self is connected to the world exactly to the extent that it is \emph{inside} it: that is the second, with a condition attached. \emph{Both survive. Connection is being contained, and it only goes one way.}
 \end{saying}

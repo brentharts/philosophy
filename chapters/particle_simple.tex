@@ -16,10 +16,26 @@ Here is a way to picture it. Add up a long row of numbers, a hundred of them. Th
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
+  \foreach \y/\l/\c/\t in {0/{7,3,5,2,8,4,1,6}/0/36,-0.75/{7,3,5,9,8,4,1,6}/1/43} {
+    \foreach \n [count=\i from 0] in \l {
+      \node[draw=accent!50, fill=accent!5, minimum size=0.52cm, inner sep=0pt] (c\i) at (\i*1.05,\y) {\n};
+      \ifnum\i>0 \node at (\i*1.05-0.525,\y) {$+$}; \fi}
+    \node at (7.95,\y) {$=$};
+    \node[draw=accent, fill=accent!15, minimum size=0.6cm, inner sep=1pt, font=\small\bfseries] at (8.6,\y) {\t};
+    \ifnum\c=1 \node[draw=guesscolor, fill=guesscolor!15, line width=1pt, minimum size=0.52cm, inner sep=0pt] at (3*1.05,\y) {9}; \node[draw=guesscolor, fill=guesscolor!15, line width=1pt, minimum size=0.6cm, inner sep=1pt, font=\small\bfseries] at (8.6,\y) {\t}; \fi}
+  \node[anchor=west] at (9.2,0) {the history that happened};
+  \node[anchor=west] at (9.2,-0.75) {one old bump changed};
+\end{tikzpicture}
+\figcap{\centering Change one number, anywhere in the row, and the total at the end is different.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[yscale=0.95, font=\footnotesize]
   % the textbook picture
   \node[font=\small\bfseries] at (-4.2,2.0) {The textbook picture};
   \fill[accent] (-4.2,0.9) circle (4pt);
   \node[align=center] at (-4.2,0.1) {where: here\\ when: now};
+  \node[align=center, font=\footnotesize\itshape] at (-4.2,-0.95) {A dot tells you where and when.\\ A list tells you how it got there.};
   % the list picture
   \node[font=\small\bfseries] at (3.1,2.0) {The picture in this book};
   \draw[rounded corners=2pt, fill=accent!4, draw=accent!50] (0.2,-1.15) rectangle (6.0,1.65);
@@ -31,7 +47,6 @@ Here is a way to picture it. Add up a long row of numbers, a hundred of them. Th
   \node[anchor=west] at (0.4,-0.90) {last.\quad part of your hand};
   \draw[-{Stealth}, thick, accent] (-3.0,0.6) -- (0.0,0.6);
 \end{tikzpicture}
-\figcap{\centering A dot tells you where and when. A list tells you how it got there.}
 \end{center}
 
 \section{The big idea of this book}
@@ -43,6 +58,44 @@ So here is the thought experiment this whole book is built on.
 \Guess\ \textbf{Do not imagine a particle as a tiny dot moving past a ticking clock. Imagine it as an ordered list of events}: first this happened, second that, third the next thing. And when you put all the particles and all their lists together, you get a huge web of who bumped whom, and in what order.
 \end{quote}
 
-This book asks whether that web is what space and time really are. If it is, then space and time are not a hard stage that particles stand on. They are more like a net, and a net can stretch: it can be pulled tight in one place and hang loose in another. That would give us a new reason for something Albert Einstein discovered a hundred years ago, which is that clocks in different places tick at different rates. Chapter~\ref{ch:clocks} is about that.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}, bp/.style={circle, fill=guesscolor, inner sep=2.1pt}]
+  \foreach \c/\pts in {accent/{(0,0) (0.9,0.8) (0.5,1.8) (1.1,2.7) (0.4,3.6)},
+                       protonc!80!black/{(1.8,0) (0.9,0.8) (1.9,1.35) (1.1,2.7) (2.0,3.6)},
+                       neutronc!70!black/{(3.6,0) (3.2,0.55) (1.9,1.35) (3.0,2.2) (3.5,3.6)},
+                       factcolor/{(5.2,0) (3.2,0.55) (4.6,1.6) (3.0,2.2) (5.0,3.6)}}
+    \draw[line width=1.3pt, \c, ->] plot[smooth, tension=0.5] coordinates {\pts};
+  \node[bp] at (0.9,0.8) {}; \node[bp] at (1.9,1.35) {}; \node[bp] at (1.1,2.7) {}; \node[bp] at (3.2,0.55) {}; \node[bp] at (3.0,2.2) {};
+  \foreach \x/\y/\n in {3.2/0.55/1,0.9/0.8/2,1.9/1.35/3,3.0/2.2/4,1.1/2.7/5} \node[anchor=west, font=\footnotesize\bfseries, text=guesscolor] at (\x+0.1,\y) {\n};
+  \foreach \x/\n in {0/A,1.8/B,3.6/C,5.2/D} \node[anchor=north] at (\x,-0.05) {\textbf{\n}};
+  \draw[->, thick] (-0.9,0.2) -- node[rotate=90, above] {earlier to later} (-0.9,3.4);
+  \node[anchor=west, align=left, text width=6.6cm] at (6.7,1.9) {Each line is one particle, and each dot is a bump.\\[4pt] Read \textbf{B}'s own list from the web: first it bumped \textbf{A} (2), then \textbf{C} (3), then \textbf{A} again (5).\\[4pt] \textbf{D} has never met \textbf{A}. But D bumped C (1) before C bumped B (3), and B bumped A after that (5), so something of D's story has reached A all the same.};
+\end{tikzpicture}
+\figcap{\centering Four lists, joined wherever two particles met, make a web.}
+\end{center}
+
+\begin{tryit}{the life of a coin}
+Take a coin out of a pocket and look at it closely. Write down everything you can work out about what has happened to it, in order. The year it was made is stamped on it. Is it worn smooth? Then it has been through thousands of hands. Is there a scratch? Something hit it. Does the scratch run \emph{over} a stain, or under it? Then you know which came first.
+
+You will only find a few lines of the list. The coin has had a great many more, and every one of them helped to bring it to your hand.
+\end{tryit}
+
+This book asks whether that web is what space and time really are. If it is, then space and time are not a hard stage that particles stand on. They are more like a net, and a net can stretch: it can be pulled tight in one place and hang loose in another.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25, font=\footnotesize]
+  \begin{scope}
+    \foreach \i in {0,...,8} \draw[accent!70] (\i*0.6,0) -- (\i*0.6,1.5);
+    \foreach \j in {0,...,3} \draw[accent!70] (0,\j*0.5) -- (4.8,\j*0.5);
+    \node[anchor=north] at (2.4,-0.1) {a hard stage: the same everywhere};
+  \end{scope}
+  \begin{scope}[xshift=6.4cm]
+    \foreach \x in {0,0.95,1.75,2.3,2.65,2.95,3.3,3.85,4.8} \draw[accent!70] (\x,0) -- (\x,1.5);
+    \foreach \j in {0,...,3} \draw[accent!70] plot[smooth, domain=0:4.8, samples=30] (\x,{\j*0.5+0.16*exp(-(\x-2.8)*(\x-2.8)*1.6)*(1.5-\j)});
+    \node[anchor=north] at (2.4,-0.1) {a net: tight here, loose there};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+That would give us a new reason for something Albert Einstein discovered a hundred years ago, which is that clocks in different places tick at different rates. Chapter~\ref{ch:clocks} is about that.
 
 Remember the tag, though. This is a \Guess. We are going to take it seriously, see where it shines, and see where real physics pushes back. It does push back, and I will show you where.

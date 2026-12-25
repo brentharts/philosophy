@@ -17,9 +17,44 @@ You already have both halves of the reasoning. Chapter~\ref{ch:counting}: a thin
 \[ \text{how fast the universe grows} \;=\; \text{a constant} \times \text{how fast things are being decided} \]
 The information thrown away by each decision is paid for in \emph{room}. A universe in which nothing chooses does not expand. A universe with life in it does. On this view the mysterious ``dark energy'' that astronomers say is pushing the universe apart is not a property of empty space. It is the shock wave of living things starting to choose.
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \foreach \xs/\ttl in {0/{The standard story},8.2/{My guess}} {
+    \begin{scope}[xshift=\xs cm]
+      \node[font=\small\bfseries] at (3.1,2.5) {\ttl};
+      \draw[->] (0,0) -- (6.4,0) node[below left=1pt and -4pt] {time};
+      \draw[->] (0,0) -- (0,2.3);
+      \node[rotate=90, anchor=south] at (-0.05,1.1) {size};
+      \draw[densely dashed, neutronc] (5.6,0) -- (5.6,2.2); \node[anchor=north] at (5.3,0) {now};
+    \end{scope}}
+  \draw[very thick, accent] plot[smooth] coordinates {(1.6,0) (1.7,0.35) (2.1,0.68) (2.8,0.98) (3.6,1.22) (4.6,1.55) (5.6,2.05)};
+  \fill[accent] (1.6,0) circle (2pt); \node[anchor=north, align=center] at (1.7,-0.02) {13.8 billion\\ years ago};
+  \begin{scope}[xshift=8.2cm]
+    \draw[very thick, guesscolor] plot[smooth] coordinates {(0.05,0.55) (1.5,0.55) (2.9,0.56) (3.7,0.66) (4.6,1.1) (5.6,2.05)};
+    \node[anchor=south, align=center] at (1.7,0.6) {steady state:\\ nothing being decided};
+    \draw[gray, thin] (3.4,0.56) -- (3.4,-0.12); \node[anchor=north] at (3.3,-0.08) {choosing begins};
+  \end{scope}
+\end{tikzpicture}
+\figcap{\centering The two stories side by side. These are sketches and not calculations, and the second one is a \Guess.}
+\end{center}
+
 \Guess\ I also think we live near the middle of that wave. When astronomers look far away they see simpler galaxies: smaller, less orderly, made of simpler stuff. The standard reading is that looking far away is looking back in time, so those galaxies are young. My reading is that it is also just looking far away. Complexity spreads outward from where the deciding is going on, the way a crystal grows outward from a seed. Past the edge of the wave is the old steady state, and its glow is the microwaves.
 
 And the end, on this view, is not everything flying apart into the cold. It is the \term{perfect glass} of Chapter~\ref{ch:glass}: a universe in which everything that could be decided has been, and time has nothing left to count. That would be the one place where a tree falling with nobody there makes a sound with no ifs or buts.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \fill[neutronc!14] (0,0) ellipse (7.0 and 1.75);
+  \fill[accent!10] (0,0) ellipse (4.8 and 1.2);
+  \fill[accent!22] (0,0) ellipse (2.6 and 0.62);
+  \fill[guesscolor] (0,0) circle (2.5pt);
+  \node[anchor=north] at (0,-0.05) {us: complex galaxies};
+  \draw[->, thick, accent] (2.7,0) -- (3.3,0); \draw[->, thick, accent] (-2.7,0) -- (-3.3,0);
+  \node at (0,0.89) {simpler galaxies};
+  \node at (0,1.45) {the old steady state, seen as microwaves};
+\end{tikzpicture}
+\figcap{\centering How I read the sky: looking outward is looking past the edge of a wave, and not only back in time. \Guess}
+\end{center}
 
 \section{What is wrong with it}
 Nearly everything, and this book would be worthless if it did not say so.

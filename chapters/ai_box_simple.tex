@@ -1,5 +1,5 @@
 % SIMPLE EDITION, Part II (level 2). From the chapter "It Thinks, in a Box".
-We have looked for minds in brains, in single cells and in dead stars. This chapter looks where everybody else is looking: at the machines.
+\enlargethispage{\baselineskip}We have looked for minds in brains, in single cells and in dead stars. This chapter looks where everybody else is looking: at the machines.
 
 Most people want to know one thing about artificial intelligence. \emph{Is it going to get out of control?} My answer begins with a question that sounds like a change of subject. \emph{What may the program on your computer touch?}
 
@@ -8,9 +8,7 @@ Most people want to know one thing about artificial intelligence. \emph{Is it go
 
 You have met that before. It is the castle wall of Chapter~\ref{ch:boundary}, a Markov blanket. For a cell, evolution drew the boundary. For a program, \emph{a person} draws it, and can redraw it. Keeping an AI safe begins with the craft of writing somebody else's boundary. The usual name for it is a \term{sandbox}, or just a box.
 
-The doorway rule of Chapter~\ref{ch:bits} carries straight over. If the box may send out $n$ symbols, each chosen from $A$ possibilities, then
-\[ \text{what leaks out} \;\le\; n \times \log_2 A \ \text{ bits,} \]
-whatever is inside the box and however clever it is. A box that may only answer yes or no gives away one bit per answer. A box with no way to send anything gives away nothing. The limit does not depend on intelligence.
+The doorway rule of Chapter~\ref{ch:bits} carries straight over. If the box may send out $n$ symbols, each chosen from $A$ possibilities, then what leaks out is at most $n \times \log_2 A$ bits, whatever is inside the box and however clever it is. A box that may only answer yes or no gives away one bit per answer. A box with no way to send anything gives away nothing. The limit does not depend on intelligence.
 
 Two footnotes make the subject hard.
 

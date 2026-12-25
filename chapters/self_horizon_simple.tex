@@ -17,6 +17,34 @@ is never negative, is zero only when the two agree, and is finite exactly when e
 
 The divergence is not symmetric, and that is the content of the chapter. When the self's support lies strictly inside the world's, $D(\rho_{\rm self}\|\rho_{\rm world})$ is finite while $D(\rho_{\rm world}\|\rho_{\rm self})$ is infinite. A self concentrated on one allowed state $x$ sits at distance $-\ln\rho_{\rm world}(x)$, the surprise of that state. The world, which has states the self never occupies, is infinitely far from the self. \Idea\ Being inside is a relation with a direction. Descartes's \emph{I} was to be certain of itself alone; this \emph{I} is defined by a divergence with the world in its denominator. Whether that is the right model of a self is a philosophical claim. That the model has the structure the thesis asked for is a theorem.
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  % world: 1/4 1/4 1/4 1/4 0 ; self (left) 1/2 1/2 0 0 0 ; self (right) .45 .45 0 0 .1    height 2.6cm = 1
+  \foreach \xs/\ttl/\a/\b/\e/\la/\lb in {0/{Inside the horizon}/1.3/1.3/0/{D(\rho_{\rm self}\|\rho_{\rm world})=\ln 2\approx0.69}/{D(\rho_{\rm world}\|\rho_{\rm self})=\infty},8.3/{Across it}/1.17/1.17/0.26/{D(\rho_{\rm self}\|\rho_{\rm world})=\infty}/{one tenth sits where the world has none}} {
+    \begin{scope}[xshift=\xs cm]
+      \node[font=\small\bfseries] at (3.0,1.75) {\ttl};
+      \draw[neutronc!80!black] (0,0) -- (6.0,0);
+      \foreach \i in {0,1,2,3} \draw[fill=neutronc!35, draw=neutronc!90!black] (\i*1.2+0.15,0) rectangle ++(0.42,0.65);
+      \draw[fill=accent!60, draw=accent] (0.57,0) rectangle ++(0.42,\a);
+      \draw[fill=accent!60, draw=accent] (1.77,0) rectangle ++(0.42,\b);
+      \ifdim\e pt>0pt \draw[fill=guesscolor!60, draw=guesscolor] (5.37,0) rectangle ++(0.42,\e); \fi
+      \foreach \i in {1,...,5} \node[anchor=north] at (\i*1.2-0.63,-0.02) {$x_\i$};
+      \node[anchor=north] at (3.0,-0.42) {$\la$};
+    \end{scope}}
+  \node[anchor=north] at (3.0,-0.82) {$D(\rho_{\rm world}\|\rho_{\rm self})=\infty$};
+  \node[anchor=north] at (11.3,-0.82) {one tenth of the self is where the world has none};
+  \draw[fill=neutronc!35, draw=neutronc!90!black] (3.0,1.1) rectangle ++(0.28,0.22); \node[anchor=west] at (3.3,1.21) {world}; 
+  \draw[fill=accent!60, draw=accent] (4.5,1.1) rectangle ++(0.28,0.22); \node[anchor=west] at (4.8,1.21) {self};
+\end{tikzpicture}
+\figcap{\centering The one-sided horizon on five states. The world allows only the first four, with probability $\frac14$ each.}
+\end{center}
+
+\begin{trymath}{the divergence by hand}
+Let the world give $\frac14$ to each of four states and nothing to a fifth. Let the self give $\frac12$ to each of the first two. Then
+\[ D(\rho_{\rm self}\|\rho_{\rm world})=2\times\tfrac12\ln\frac{1/2}{1/4}=\ln2 , \]
+exactly one bit: to say which half of the world this self lives in takes one yes-or-no question. The other way round, the terms for $x_3$ and $x_4$ contain $\ln\frac{1/4}{0}$ and the sum diverges. Now move a tenth of the self onto $x_5$. One term becomes $0.1\ln\frac{0.1}{0}$, and the first divergence is infinite as well. It does not matter how small the tenth is made. Any amount is enough.
+\end{trymath}
+
 \section{Message and dictionary}
 \Fact\ A communication is a pair: a context $c$ (the dictionary) and a content $m$ (the message). The chain rule for divergence splits the disagreement between speaker $p$ and listener $q$ accordingly:
 \begin{equation}
@@ -26,5 +54,17 @@ If the listener adopts the speaker's distribution over contexts, the first term 
 
 \section{Described relative to what}
 The thesis has a counterpart in physics that is older and more exact: a state is a description of one system \emph{relative to another}. Velocity is the familiar case. \Idea\ Relational quantum mechanics holds that a quantum state is like that too, and Adlam develops a version in which a ``collapse'' is the jump in a description when a system interacts with the very reference system relative to which it is described, because a reference system is not described relative to itself. The price is that quantum mechanics does not then describe all physical facts.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \draw[line width=2.5pt, accent!55, fill=accent!5, rounded corners=3pt] (0,0) rectangle (6.2,1.5);
+  \node[draw=guesscolor, circle, fill=guesscolor!15, inner sep=2pt] (s) at (1.0,0.75) {system};
+  \node[draw=accent, rounded corners=2pt, fill=white, inner sep=4pt] (f) at (4.6,0.75) {friend: ``it is up''};
+  \draw[<->, thick] (s) -- node[above] {measures} (f);
+  \node[draw=accent, rounded corners=2pt, inner sep=4pt, align=center] (w) at (11.4,0.75) {Wigner: ``friend and system are\\ entangled, no result yet''};
+  \draw[->, thick, densely dashed] (w) -- node[above] {describes} (6.35,0.75);
+\end{tikzpicture}
+\figcap{\centering Two correct descriptions, relative to two different systems. The wall of the laboratory is a boundary.}
+\end{center}
 
 The standard test is Wigner's friend. A friend in a sealed laboratory measures a system and finds a definite result. Wigner, outside, describes friend and system together and finds an entangled state with no definite result yet. The predictions each can check come out the same on either reading; what differs is whether the friend's result is an absolute fact. The counting principle of the longer editions can accept that an observer's record is relative to what she can access. It cannot explain it.

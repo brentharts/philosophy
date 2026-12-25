@@ -3,6 +3,19 @@ Take a piece of anything, a crumb of bread or a drop of water, and cut it in hal
 
 You cannot. \Fact\ After about seventy cuts you are down to a single \term{atom}, and if you cut that, what you have is no longer bread or water. Atoms are the smallest pieces of ordinary stuff. They are very small indeed: line up ten million of them and the row is one millimetre long.
 
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \draw[->, thick, accent] (0,0) -- (15.6,0);
+  \foreach \x/\what in {0.9/{a child},3.6/{a grain of sand},6.6/{a cell of your body},9.6/{\textbf{an atom}},12.3/{its nucleus},14.7/{a proton}} {
+    \fill[accent] (\x,0) circle (2pt);
+    \node[anchor=south] at (\x,0.08) {\what};}
+  \foreach \x/\size in {2.25/{1,000},5.1/{100},8.1/{100,000},10.95/{10,000 or more},13.5/{a few}}
+    \node[anchor=north, text=neutronc!50!black] at (\x,-0.08) {$\div$ \size};
+\end{tikzpicture}
+\figcap{\centering The road down. The numbers say how many times smaller each stop is than the one before it.}
+\end{center}
+
+
 For a long time people thought an atom was a tiny hard ball with nothing inside. It is not. It has parts, and the parts are held together by the forces of the last chapter.
 
 \section{Zooming in}

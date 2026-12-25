@@ -27,12 +27,45 @@ Draw the region that a flash of light could reach as time goes on. It is a cone,
 \figcap{\centering The sound cone lies deep inside the light cone. (Drawn to scale it would be too thin to see.)}
 \end{center}
 
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Sound travelling in\ldots} & \textbf{Speed} & \textbf{Compared with light} \\ \midrule
+air & 0.34 km a second & about 1 part in 900,000 \\
+water & 1.5 km a second & about 1 part in 200,000 \\
+steel & 5.9 km a second & about 1 part in 50,000 \\
+diamond & 18 km a second & about 1 part in 17,000 \\
+the most any ordinary material allows & 36 km a second & about 1 part in 8,000 \\
+\textbf{perfect glass} & 300,000 km a second & \textbf{equal} \\ \bottomrule
+\end{tabular}
+\end{center}
+Even in diamond, the stiffest thing you are likely to meet, sound is thousands of times slower than light. Between diamond and the last line of the table there is almost nothing on Earth. The only place where matter may come anywhere near it is the centre of a neutron star (Chapter~\ref{ch:stars}).
+
 \section{The perfect glass}
 There is one case where the gap closes.
 
 \Fact\ The laws of physics allow a material to be only so stiff. The limit is reached when its pressure is equal to its energy density, and in such a material sound would travel at exactly the speed of light. Nothing can be stiffer, because then a sound would outrun light.
 
 \Guess\ Imagine a tree, and a forest, made of that stuff. I call it a \term{perfect glass}. In it the sound cone and the light cone are the \emph{same cone}. There is no faster, finer layer underneath for the sound to be an average over. Mathematically, the sound waves in such a material are the basic waves themselves.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth}]
+  \foreach \xs/\w/\ttl/\sub in {0/0.2/{An ordinary forest}/{sound is an average over fast, fine detail},7.8/2.0/{A forest of perfect glass}/{no finer layer for sound to average over}} {
+    \begin{scope}[xshift=\xs cm]
+      \node[font=\small\bfseries] at (0,2.45) {\ttl};
+      \fill[accent!12] (0,0) -- (-2.0,2.0) -- (2.0,2.0) -- cycle;
+      \fill[guesscolor!30] (0,0) -- (-\w,2.0) -- (\w,2.0) -- cycle;
+      \draw[line width=1.6pt, accent] (-2.0,2.0) -- (0,0) -- (2.0,2.0);
+      \draw[thick, guesscolor, densely dashed] (-\w,2.0) -- (0,0) -- (\w,2.0);
+      \fill (0,0) circle (1.6pt);
+      \node[anchor=north] at (0,-0.1) {\sub};
+    \end{scope}}
+  \node[accent, anchor=west] at (1.55,1.0) {light};
+  \node[guesscolor, anchor=west] at (0.2,1.45) {sound};
+  \node[anchor=west] at (9.35,1.0) {\textcolor{accent}{light} $=$ \textcolor{guesscolor}{sound}};
+\end{tikzpicture}
+\figcap{\centering Left: the room between the cones is where the detail hides. Right: the two cones have become one.}
+\end{center}
 
 So the full answer to the riddle has two parts.
 \begin{enumerate}
