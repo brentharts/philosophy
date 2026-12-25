@@ -10,7 +10,7 @@
 
 % ---- simple edition only ---------------------------------------------------
 \geometry{margin=1in,headheight=15pt}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,decorations.pathmorphing}
 \usepackage{array}
 \definecolor{factcolor}{RGB}{22, 101, 52}
 \definecolor{ideacolor}{RGB}{30, 64, 175}
@@ -20,6 +20,20 @@
 \newcommand{\Idea}{\textcolor{ideacolor}{\textbf{[IDEA]}}}
 \newcommand{\Guess}{\textcolor{guesscolor}{\textbf{[GUESS]}}}
 \newcommand{\term}[1]{\textbf{#1}}
+% Particles in the figures: pball a proton, nball a neutron, eball an electron, qball a quark, nuball a neutrino.
+% Protons and neutrons differ in colour and are also lettered (p, n), so no figure leans on colour alone.
+\definecolor{protonc}{RGB}{190, 84, 40}
+\definecolor{neutronc}{RGB}{120, 125, 135}
+\tikzset{
+  pball/.style={circle, draw=protonc!85!black, fill=protonc!28, line width=0.5pt, inner sep=0pt, minimum size=#1, font=\scriptsize\bfseries, text=protonc!55!black},
+  pball/.default=13pt,
+  nball/.style={circle, draw=neutronc!90!black, fill=neutronc!30, line width=0.5pt, inner sep=0pt, minimum size=#1, font=\scriptsize\bfseries, text=neutronc!45!black},
+  nball/.default=13pt,
+  eball/.style={circle, fill=accent, inner sep=0pt, minimum size=#1},
+  eball/.default=5pt,
+  qball/.style={circle, draw=accent!80, fill=white, line width=0.5pt, inner sep=0pt, minimum size=#1, font=\scriptsize\bfseries, text=accent},
+  qball/.default=13pt,
+  nuball/.style={circle, draw=neutronc!90!black, fill=white, line width=0.5pt, inner sep=0pt, minimum size=4pt}}
 
 % Boxes. tryit: something to do with your hands. trymath: a short piece of arithmetic. saying: one thing people
 % say, its precise version, and whether it survives (the California passages of the other editions).
@@ -30,7 +44,7 @@
 \newenvironment{tryit}[1]{\begin{simpleboxed}{Try it yourself}{#1}}{\end{simpleboxed}}
 \newenvironment{trymath}[1]{\begin{simpleboxed}{Try the math}{#1}}{\end{simpleboxed}}
 \newenvironment{saying}[1]{\par\medskip\begin{quote}\small\noindent\textsc{People say:} \emph{``#1''}\par\smallskip\noindent\ignorespaces}{\end{quote}\medskip}
-\newcommand{\figcap}[1]{\par\smallskip{\small\itshape #1\par}}
+\newcommand{\figcap}[1]{\par\nobreak\smallskip{\small\itshape #1\par}}
 
 \makeatletter
 % A Part does not take a page. \simplepart{title}{label}{level}{who it is for} is held, and every chapter of the
@@ -87,47 +101,47 @@ Starting from that one change, the book visits some of the boldest ideas in phys
 \begin{aligned}
 &\underbrace{
   \overbrace{
-    \underbrace{I(\mathrm{in};\mathrm{out}) \le H(B) \le \ln |B|}_{\text{Markov blanket / doorway rule (Ch.\,4, 10, 17)}}
-  }^{\text{Self as boundary (Ch.\,18): } I(x;y\mid b)=0}
+    \underbrace{I(\mathrm{in};\mathrm{out}) \le H(B) \le \ln |B|}_{\text{Markov blanket / doorway rule (Ch.\,\ref{ch:boundary}, \ref{ch:bits}, \ref{ch:aibox})}}
+  }^{\text{Self as boundary (Ch.\,\ref{ch:self}): } I(x;y\mid b)=0}
   \;\longrightarrow\;
   \overbrace{
     D\!\left(\rho_{\mathrm{self}} \,\|\, \rho_{\mathrm{world}}\right)
     = \sum_{x} \rho_{\mathrm{self}}(x)\ln\!\frac{\rho_{\mathrm{self}}(x)}{\rho_{\mathrm{world}}(x)}
-  }^{\text{One-sided horizon of the self (Ch.\,18)}}
+  }^{\text{One-sided horizon of the self (Ch.\,\ref{ch:self})}}
 }_{\text{1. Relational Boundary \& Horizon}} \\[14pt]
 &\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
 &\underbrace{
   \overbrace{
     \underbrace{S_{\mathrm{rel}} = \frac{\delta A}{4}}_{\substack{\text{Nariai horizon}\\ r_{*}=1/\sqrt{\Lambda},\; A/4=\pi/\Lambda}}
-  }^{\text{Gravity from a difference (Ch.\,21)}}
+  }^{\text{Gravity from a difference (Ch.\,\ref{ch:gravity})}}
   \;\ge\;
   \overbrace{
-    \underbrace{\bigl(|\partial R|-1\bigr)\ln 2}_{\text{Monotile Gauss law (Ch.\,19)}}
+    \underbrace{\bigl(|\partial R|-1\bigr)\ln 2}_{\text{Monotile Gauss law (Ch.\,\ref{ch:registers})}}
   }^{\text{No locally readable bit}}
 }_{\text{2. Geometry as Boundary Bookkeeping}} \\[14pt]
 &\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
 &\underbrace{
   \overbrace{
-    \underbrace{I(S;X) = 0}_{\text{No-signalling lock (Ch.\,12)}}
+    \underbrace{I(S;X) = 0}_{\text{No-signalling lock (Ch.\,\ref{ch:handshake})}}
     \;\text{and}\;
-    \underbrace{\operatorname{Tr}_{R}\!\bigl[\mathcal{E}_{R}(\rho_{LR})\bigr] = \rho_{L}}_{\text{Alpha--Omega budget (Ch.\,20)}}
+    \underbrace{\operatorname{Tr}_{R}\!\bigl[\mathcal{E}_{R}(\rho_{LR})\bigr] = \rho_{L}}_{\text{Alpha--Omega budget (Ch.\,\ref{ch:closure})}}
   }^{\text{Correlations without backward signals}}
   \;\Longrightarrow\;
   \overbrace{
-    \underbrace{I(\alpha:\Omega) = 2S_{\alpha}}_{\text{All-at-once mosaic (Ch.\,8)}}
+    \underbrace{I(\alpha:\Omega) = 2S_{\alpha}}_{\text{All-at-once mosaic (Ch.\,\ref{ch:puzzles})}}
   }^{\text{Constraints have no address}}
 }_{\textbf{3. Retrocausal Closure Without Paradox}} \\[14pt]
 &\qquad\qquad\qquad\qquad\qquad \Big\Updownarrow \\[14pt]
 &\underbrace{
   \overbrace{
-    \underbrace{\tau \approx \frac{\hbar}{E_{G}}}_{\text{Penrose OR (Ch.\,15, 16)}}
+    \underbrace{\tau \approx \frac{\hbar}{E_{G}}}_{\text{Penrose OR (Ch.\,\ref{ch:minds}, \ref{ch:stars})}}
     \;\xleftrightarrow{\;\text{vs.}\;}\;
-    \underbrace{\text{Handshake}}_{\text{Kastner TI (Ch.\,12)}}
+    \underbrace{\text{Handshake}}_{\text{Kastner TI (Ch.\,\ref{ch:handshake})}}
   }^{\text{Non-bijective decision events}}
   \;\longrightarrow\;
   \overbrace{
-    \underbrace{\Delta Q \ge k_{B} T \ln 2}_{\text{Landauer cost (Ch.\,13)}}
-  }^{\text{Arrow of time \& expansion (Ch.\,14)}}
+    \underbrace{\Delta Q \ge k_{B} T \ln 2}_{\text{Landauer cost (Ch.\,\ref{ch:cost})}}
+  }^{\text{Arrow of time \& expansion (Ch.\,\ref{ch:bigbangless})}}
 }_{\textbf{4. From Reversible Shuffles to Actual Events}}
 \end{aligned}
 \]
@@ -151,6 +165,12 @@ Starting from that one change, the book visits some of the boldest ideas in phys
 \mainmatter
 
 \simplepart{Start Here}{part:start}{1}{for everyone}
+\chapter{The Four Forces}\label{ch:forces}
+\input{../chapters/forces_simple}
+\chapter{Inside the Atom}\label{ch:atom}
+\input{../chapters/atom_simple}
+\chapter{The Particles in This Book}\label{ch:cast}
+\input{../chapters/cast_simple}
 \chapter{A Particle Is Not Just a Dot}\label{ch:particle}
 \input{../chapters/particle_simple}
 \chapter{Why Order Matters}\label{ch:order}
